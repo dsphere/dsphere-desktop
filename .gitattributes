@@ -1,0 +1,2 @@
+# The Windows program and manifest keep their exact bytes on every checkout.
+skills/dsphere-desktop/assets/native/** -text

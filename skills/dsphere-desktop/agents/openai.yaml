@@ -1,0 +1,4 @@
+interface:
+  display_name: "DSphere Desktop"
+  short_description: "通过 dsphere-desktop MCP 操作 DSphere Desktop 的 Skill：经本机授权后观察并操作 Windows 或 macOS 桌面及所选应用窗口；浏览器任务使用 dsphere-agent"
+  default_prompt: "使用 $dsphere-desktop。桌面任务由你自己规划：先用 dsdesktop_get_runtime_status 和 dsdesktop_list_capabilities 读取运行状态与能力，再用 session.request 申请会话并等待我在本机点击允许；每一步先用 observe 读取最新截图和控件，再用 act 执行，并重新观察核验效果；结果不确定时不要自动重试，完成后用 session.close 关闭会话。本机授权、接管、恢复和停止由我本人处理。"
