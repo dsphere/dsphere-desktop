@@ -6,12 +6,12 @@
 
 同一批发布版本的官方来源：
 
-- OSS 安装包：`https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-desktop/`，含 `latest-version.json`、`releases/<tag>/release-index.json`、`releases/<tag>/<tag>-<platform>.zip` 和 `latest/dsphere-desktop-<platform>.zip`
+- OSS 安装包：`https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-desktop/`，含 `latest-<platform>.json`、`releases/<tag>/release-index.json`、`releases/<tag>/<tag>-<platform>.zip` 和 `latest/dsphere-desktop-<platform>.zip`
 - Git 仓库：`https://github.com/dsphere/dsphere-desktop.git`，分支 `main`，版本指针 `https://raw.githubusercontent.com/dsphere/dsphere-desktop/main/latest-version.json`
 - 另一个 Git 镜像：`https://gitee.com/dsphere/dsphere-desktop.git`，分支 `master`，版本指针 `https://gitee.com/dsphere/dsphere-desktop/raw/master/latest-version.json`
-- Skill ID：`dsphere-desktop`；tag：`dsphere-desktop-v<version>`；平台：`windows-x64`、`macos-arm64`
+- Skill ID：`dsphere-desktop`；tag：`dsphere-desktop-<platform>-v<version>` / `dsphere-desktop-v<version>`；平台：`windows-x64`、`macos-arm64`
 
-两个 Git 镜像发布相同版本和逐字节相同的文件；每个发布 tag 都包含 `skills/dsphere-desktop/` 和根级 `latest-version.json`。
+两个镜像发布相同的程序。从发布分支读取版本指针，仅从其指定的不可变 tag 下载安装包。
 
 ## 何时检查
 
@@ -19,10 +19,10 @@
 
 ## 安装
 
-1. 发现版本。先读取 OSS 的 `latest-version.json`；OSS 不可用时，各测一次两个 Git 镜像的 `git ls-remote` 耗时，读取更快镜像的版本指针。只解析 `version` 和 `tag`；`version` 必须是合法 SemVer，`tag` 必须精确等于 `dsphere-desktop-v<version>`。
+1. 先读取 OSS 的 `latest-<platform>.json`，不可用时从最快的可用 Git 镜像的版本指针同目录读取同名文件。仅在文件不存在时才回退到 `latest-version.json`，并校验版本索引或 tag 的原生清单包含当前平台。只接受 `version`（稳定 SemVer）和 `tag`（与上方本平台和版本的标签格式完全匹配）。
 2. 只下载该不可变 tag 的当前平台安装包：
    - OSS：读取 `releases/<tag>/release-index.json`，要求其中 `skillName` 为 `dsphere-desktop`，`version` 和 `tag` 与版本指针一致。下载 `releases/<tag>/<tag>-<platform>.zip`，要求其大小和 SHA-256 等于索引中的 `packages.<platform>`。`latest/dsphere-desktop-<platform>.zip` 跟随最新版本，只有与同一索引条目一致时才可安装。解压到新的空目录；压缩包内为 `skills/dsphere-desktop/`。
-   - Git：`git clone --depth 1 --filter=blob:none --no-checkout --branch dsphere-desktop-v<version> <repository> <download-directory>`，再执行 `git -C <download-directory> sparse-checkout set --no-cone 'skills/dsphere-desktop/' '!skills/dsphere-desktop/assets/native/*/' 'skills/dsphere-desktop/assets/native/<platform>/'` 和 `git -C <download-directory> checkout`。不得安装可变的 `main` 或 `master`，也不得接受任意仓库或 tag。
+   - Git：`git clone --depth 1 --filter=blob:none --no-checkout --branch <tag> <repository> <download-directory>`，再执行 `git -C <download-directory> sparse-checkout set --no-cone 'skills/dsphere-desktop/' '!skills/dsphere-desktop/assets/native/*/' 'skills/dsphere-desktop/assets/native/<platform>/'` 和 `git -C <download-directory> checkout`。不得安装可变的 `main` 或 `master`，也不得接受任意仓库或 tag。
 3. 核验下载的 `skills/dsphere-desktop/`：在该目录运行 `node scripts/verify-package.mjs --platform <platform>`，退出码必须为 0。它对照 `assets/release-channel.json` 检查 `SKILL.md`（`dsphere-desktop` 为正式通道；名称与通道不符的包必须拒绝），对照 `assets/native/manifest.json` 检查当前平台的程序（其他平台目录可以缺省），对照 `assets/promotion-manifest.json` 检查每个文件。`SKILL.md` 的 `metadata.version` 必须等于版本指针中的 `version`。任何一项失败都保留当前安装并报告错误。
 4. 说明将安装的版本、来源和变更摘要，获得用户明确确认后才写入。
 5. 备份：保留上一份已校验的 Skill 目录和每个客户端的 MCP 配置。把已校验目录安装到客户端支持的 Skill 目录中的新位置；不得移动已注册且正在使用的 Skill 目录，也不得覆盖正在运行的程序。桌面控制进行中时，安装或激活会被拒绝：先结束会话。

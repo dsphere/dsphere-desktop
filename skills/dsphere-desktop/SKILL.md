@@ -3,7 +3,7 @@ name: dsphere-desktop
 description: "Operate a locally approved Windows or macOS desktop or selected app windows via the dsphere-desktop MCP; use dsphere-agent for browser tasks."
 metadata:
   author: "dsphere"
-  version: "0.0.1"
+  version: "1.0.0"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -39,7 +39,7 @@ dsdesktop_invoke {method: "session.close", sessionId}
 ```
 
 - Status and capabilities first. More than one runtime: `dsdesktop_list_instances` and select the user's intended instance explicitly. Never guess or start another runtime.
-- `session.request` needs the actual evidence provider unless inference is local. On Windows, wait for the person to review the top bar and choose Yes or No. A window request proposes the foreground window or the sole eligible window. Request `foreground: true` only when focus is needed. Use `applicationControl: true` only with explicit desktop scope when app lifecycle operations are needed. Never approve a request yourself.
+- `session.request` needs the actual evidence provider unless inference is local. On Windows and macOS, wait for the person to review the top bar and choose Yes or No. A window request proposes the foreground window or the sole eligible window. Request `foreground: true` only when focus is needed. Use `applicationControl: true` only with explicit desktop scope when app lifecycle operations are needed. Never approve a request yourself.
 - Keep the returned `sessionId` and opaque target IDs. A desktop observation returns a PNG plus bounded foreground accessibility controls (`elements`): read both together.
 - Prefer a current `candidate` for click/type when its label, role, state and frame identify the intended enabled control; otherwise use image coordinates. Never combine candidate and coordinates. Accessibility may be partial, unavailable or timed out; the image remains usable.
 - Each action takes the exact observation ID and a new opaque operation ID, and consumes that observation. Read fresh evidence after every action, checking control values/states and visible effects. Never guess pixel positions, silently rescale images or reuse stale candidates. A refused or unknown action never authorizes automatic coordinate replay.
@@ -72,11 +72,18 @@ The macOS arm64 package is `assets/native/macos-arm64/DSphere Desktop.app`; its 
 
 ## Semantic workflow preview
 
+For a form demonstration or local skill export, use the recorder guide for
+[macOS](references/workflows.md#macos-form-recorder-preview) or
+[Windows](references/workflows.md#windows-form-recorder-preview).
+For alternating saved browser and desktop workflows, use the
+[hybrid client](references/hybrid-workflows.md) with independent connections.
+Keep all approvals with the corresponding owner.
+
 For recognition, bounded repair, guided recording or saved replay, read [Native semantic workflows](references/workflows.md). This local native-window preview is not natively qualified. Preserve unknown effects and do not confuse guided capture with passive recording.
 
 ## User control
 
-Desktop evidence and input need the person's local consent. Native consent expires after 60 seconds; a provider change needs renewed approval. A Windows Yes lasts 15 minutes and creates no standing grant. On macOS only, the person can choose Always allow for the displayed desktop scope and destination. Stop revokes saved grants on either platform. Dangerous steps (delete, remove, force-terminate, Shift+Delete, or `dangerous: true` from you) wait for the person's Confirm in a native dialog; mark every irreversible step `dangerous: true` ([task guide](references/desktop-automation.en.md#dangerous-actions-the-person-confirms)). Requests cannot approve windows, visual scope, foreground or a different provider. The violet desktop border and top bar identify active computer use. Respect takeover immediately. Only the person's Resume control resumes a paused session; observe afresh afterward. Stop does not undo input already delivered. Never use desktop input to click the component's consent, Resume or Stop controls.
+Desktop evidence and input need the person's local consent. Native consent expires after 60 seconds; a provider change needs renewed approval. On both platforms, Yes grants the displayed scope and destination for 15 minutes without saving permission. Stop revokes saved grants on either platform. Dangerous steps (delete, remove, force-terminate, Shift+Delete, or `dangerous: true` from you) wait for the person's Confirm on the Windows top bar or in the macOS native dialog; mark every irreversible step `dangerous: true` ([task guide](references/desktop-automation.en.md#dangerous-actions-the-person-confirms)). Requests cannot approve windows, visual scope, foreground or a different provider. The violet desktop border and top bar identify active computer use. Respect takeover immediately. Only the person's Resume control resumes a paused session; observe afresh afterward. Stop does not undo input already delivered. Never use desktop input to click the component's consent, Resume or Stop controls.
 
 The person hides private content before consenting and may take over or Stop at any time. Desktop evidence, input, window titles, paths and task content never go to the DSphere backend; send evidence only to the approved provider ([data and consent](references/data-and-consent.md)).
 

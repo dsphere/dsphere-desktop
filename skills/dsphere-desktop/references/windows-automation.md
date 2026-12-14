@@ -54,9 +54,27 @@ launch an application or use input to work around a refusal.
   `includeValue` only for the intended read through `native.inspect`.
   Stop on any context change. There is no execution or submit step.
 
-## Excel development pilot
+## Built-in Office operations
 
-Only use the pilot on disposable test workbooks when explicitly enabled. Request
+Standard Windows x64 builds include Office. Check the connected catalog for
+`office.version == 1` before using it. Request local window consent
+without a provider. Only use disposable test documents. Probe `read-text` or
+`replace-text` and inspect with `office.text.inspect`. Supply the approved
+`target`, `proof: "live"` and `location` such as `{"paragraph":2}` for Word
+or `{"slide":1,"shapeId":3}` for PowerPoint. Request `includeValues` only
+for an authorized read. Do not guess shape IDs. If the request requires a
+saved result, the text adapter cannot fulfill it.
+
+For an available replacement, use `office.text.replace` with a fresh operation
+ID, the returned target, observationId, resource and revision, the same proof
+and one literal text value in `values` such as `[["New title"]]`. The person
+confirms the change. Report verified text as unsaved. For an uncertain result,
+inspect again and use `office.text.reconcile` with the original ID and fresh
+binding only. Never send paths, macros, raw COM commands or a follow-up Save.
+
+## Excel operations
+
+Check that the runtime advertises `excelPilot`. Use disposable workbooks during qualification. Request
 local window consent and inspect the exact sheet and rectangle with
 `excel.range.inspect`. Preserve the requested proof level. A verified live edit
 can still be unsaved. Report a saved change only when persisted proof succeeds.
@@ -73,8 +91,9 @@ can resolve that receipt.
 ## Application and Explorer operations
 
 The Excel-only pilot proposes eligible Excel windows only. Verify the exact workbook shown on the top bar before choosing Yes.
-All pilot profiles require local consent without a provider and disable
-desktop-wide access and application lifecycle operations.
+Isolated pilot builds disable desktop-wide access and application lifecycle
+operations. Standard builds retain these controls. Live Office operations
+always require local window consent without a provider.
 
 When the catalog advertises `workflows.schema4.savedSequences`, save reviewed
 episode references with `workflow.save`. Each step has `kind`, `workflow`,

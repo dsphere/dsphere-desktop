@@ -6,12 +6,12 @@ The preferred path is the DSphere extension: side panel → More → Install com
 
 Official sources of the same releases:
 
-- OSS packages: `https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-desktop/` with `latest-version.json`, `releases/<tag>/release-index.json`, `releases/<tag>/<tag>-<platform>.zip` and `latest/dsphere-desktop-<platform>.zip`
+- OSS packages: `https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-desktop/` with `latest-<platform>.json`, `releases/<tag>/release-index.json`, `releases/<tag>/<tag>-<platform>.zip` and `latest/dsphere-desktop-<platform>.zip`
 - Git repository: `https://github.com/dsphere/dsphere-desktop.git`, branch `main`, version pointer `https://raw.githubusercontent.com/dsphere/dsphere-desktop/main/latest-version.json`
 - other Git mirror: `https://gitee.com/dsphere/dsphere-desktop.git`, branch `master`, version pointer `https://gitee.com/dsphere/dsphere-desktop/raw/master/latest-version.json`
-- skill ID: `dsphere-desktop`; tag: `dsphere-desktop-v<version>`; platforms: `windows-x64`, `macos-arm64`
+- skill ID: `dsphere-desktop`; tag: `dsphere-desktop-<platform>-v<version>` / `dsphere-desktop-v<version>`; platforms: `windows-x64`, `macos-arm64`
 
-Both Git mirrors publish the same releases with byte-identical files; each release tag holds `skills/dsphere-desktop/` and the root `latest-version.json`.
+Both mirrors carry the same programs. Read the pointer from the release branch and only download from the immutable tag it names.
 
 ## When to check
 
@@ -19,10 +19,10 @@ Check the version pointer only during first-time installation, an explicit Skill
 
 ## Install
 
-1. Discover the release. Read OSS `latest-version.json` first; if OSS is unavailable, time one `git ls-remote` of each Git mirror and read the faster mirror's version pointer. Resolve only `version` and `tag`; `version` must be valid SemVer and the tag must equal `dsphere-desktop-v<version>` exactly.
+1. Read OSS `latest-<platform>.json` first, then the same file beside the listed Git pointers on the fastest available mirror. Only if the file is absent, fall back to `latest-version.json` and check platform membership in the release index or tagged manifest. Require exactly `version` (stable SemVer) and `tag` (one of the exact names above for this platform and version).
 2. Download only this platform's package for that immutable tag:
    - OSS: read `releases/<tag>/release-index.json`; require its `skillName` `dsphere-desktop`, `version` and `tag` to match the pointer. Download `releases/<tag>/<tag>-<platform>.zip` and require its size and SHA-256 to equal `packages.<platform>` in the index. `latest/dsphere-desktop-<platform>.zip` follows the newest release; install it only when it matches that same index entry. Extract into a new, empty folder; the archive holds `skills/dsphere-desktop/`.
-   - Git: `git clone --depth 1 --filter=blob:none --no-checkout --branch dsphere-desktop-v<version> <repository> <download-directory>`, then `git -C <download-directory> sparse-checkout set --no-cone 'skills/dsphere-desktop/' '!skills/dsphere-desktop/assets/native/*/' 'skills/dsphere-desktop/assets/native/<platform>/'` and `git -C <download-directory> checkout`. Never install mutable `main` or `master`, an arbitrary repository, or an arbitrary tag.
+   - Git: `git clone --depth 1 --filter=blob:none --no-checkout --branch <tag> <repository> <download-directory>`, then `git -C <download-directory> sparse-checkout set --no-cone 'skills/dsphere-desktop/' '!skills/dsphere-desktop/assets/native/*/' 'skills/dsphere-desktop/assets/native/<platform>/'` and `git -C <download-directory> checkout`. Never install mutable `main` or `master`, an arbitrary repository, or an arbitrary tag.
 3. Verify the downloaded `skills/dsphere-desktop/`: `node scripts/verify-package.mjs --platform <platform>` in that folder must exit 0. It checks `SKILL.md` against `assets/release-channel.json` (a `dsphere-desktop` package is the production channel; refuse a package whose name and channel disagree), this platform's executable against `assets/native/manifest.json` (other platforms' folders may be absent), and every file against `assets/promotion-manifest.json`. `SKILL.md` `metadata.version` must equal the pointer's `version`. On any failure, keep the current installation and report the error.
 4. Show the version, source and change summary. Write only after explicit user confirmation.
 5. Back up: keep the previous verified Skill folder and each client's MCP configuration. Install the verified folder into a new location in the client's supported Skill directory; never move a live registered Skill folder or overwrite a running executable. Installation or activation refuses while desktop control is active: finish the session first.

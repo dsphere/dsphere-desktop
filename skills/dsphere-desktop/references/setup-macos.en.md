@@ -84,6 +84,6 @@ The installed package contains one executable; runtime, driver and overlay proce
 
 ## Status and removal
 
-More → Install computer use shows a local status snapshot. Refresh checks the runtime again. Export status report saves counts and version without task content. Stop works independently of subscription and revokes standing approval. On macOS the person may opt into Always allow for desktop scope. Dangerous actions always need separate confirmation.
+More → Install computer use shows a local status snapshot. Refresh checks the runtime again. Export status report saves counts and version without task content. Stop works independently of subscription and revokes standing approval. On both platforms the top bar offers Yes and No. Yes lasts 15 minutes without saving permission. Dangerous actions always need separate confirmation.
 
 Before removal, stop control and close the browser. From the verified copy run `integrations native-host uninstall --check` and confirm this is the registered copy. Only when removing this host is intended, run `integrations native-host uninstall`. This removes its matching user registration and manifest only. If Windows refuses the caller context, stop. Never edit browser registry keys by hand. Back up each client configuration. Remove only the matching Desktop server entry if it points to this copy. Retain any shared Skill still referenced by another client. Remove an unused copy only after checking its path and ownership. Preserve exports, local recovery records and any unresolved operation.

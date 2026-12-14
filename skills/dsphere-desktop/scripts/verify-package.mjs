@@ -12,16 +12,16 @@
 //
 // What is checked, and how each hash is computed (the manifests say the same):
 // - SKILL.md: name and metadata.version; the name must match the channel in
-//   assets/release-channel.json (dsphere-desktop ↔ production, dsphere-desktop-test ↔ test).
+//   assets/release-channel.json for the selected channel.
 // - assets/native/manifest.json: size and SHA-256 of each program present, as bytes:
-//   windows-x64/dsphere-desktop.exe and the executable inside the macOS app.
+//   the Windows program and the executable inside the app.
 // - assets/promotion-manifest.json: schema 3 `shipped` = SHA-256 of each file as
 //   published, with CRLF→LF for every file except those under assets/native/ (the
 //   programs, the signed macOS app with its Info.plist and CodeResources, and
 //   manifest.json), which are hashed as they are, so a Git checkout on any platform
 //   verifies.
 //
-// A copy the DSphere Extension updated in place: the browser's file API writes at an
+// For a copy updated in place: the browser's file API writes at an
 // offset but can't shorten, rename or delete a file, so two kinds of files are
 // accepted and listed (never silently):
 // - padded: a non-program file whose release text is shorter than the old copy is
@@ -29,10 +29,10 @@
 //   one trailing ` *\n` run is dropped and the hash taken again. Programs stay exact.
 // - removed: a file of the old release that this one dropped holds a note, padded
 //   the same way: `{"removedInDsphereDesktop":"<version>"}` in a JSON file, otherwise
-//   `Removed in dsphere-desktop <version>: this file is not part of the Skill. Ignore it.`
+//   or a versioned removal notice in a text file.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -99,8 +99,8 @@ function listFiles(root) {
 }
 
 // The platform the setup guides select: on Windows the OS architecture, whatever
-// the shell's bitness; on macOS Apple Silicon also when this process runs under
-// Rosetta. Null elsewhere. DSphere Desktop ships windows-x64 and macos-arm64 only;
+// the shell's bitness; on arm64 also when this process runs under
+// Rosetta. Null elsewhere. The package ships windows-x64 and macos-arm64 only;
 // any other ID fails the manifest check as an unsupported computer.
 export function hostPlatform({ platform = process.platform, arch = process.arch, env = process.env, translated } = {}) {
   if (platform === 'win32') {
@@ -206,7 +206,7 @@ export function verifyPackage(skillDir, { platform } = {}) {
   return { ok: checks.every(c => c.status !== 'fail'), skillDir: root, checks }
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file:///${resolve(process.argv[1]).replaceAll('\\', '/')}`).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2)
   const at = args.indexOf('--platform')
   const platform = at === -1 ? undefined : args[at + 1]

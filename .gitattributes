@@ -1,2 +1,4 @@
 # The Windows program and manifest keep their exact bytes on every checkout.
 skills/dsphere-desktop/assets/native/** -text
+# The programs and the signed macOS app keep their exact bytes on every checkout.
+skills/dsphere-desktop/assets/native/** -text

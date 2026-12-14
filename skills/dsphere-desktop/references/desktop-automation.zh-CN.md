@@ -12,7 +12,7 @@
 ## 申请会话与授权
 
 1. 调用 `dsdesktop_invoke`，`method: "session.request"`，`params: {"scope": "desktop", "provider": "<actual-provider-id>"}`；可选的 `reason` 为不超过 500 个字符的纯文本。`provider` 写证据的实际去向；只有确实在本机推理时才省略。旧客户端默认 scope 为 `windows`，因此始终显式写明。
-2. 在 Windows 上，等待用户在顶部控制栏选择 Yes 或 No。Yes 仅授权栏中显示的范围和证据接收方，有效期为 15 分钟。选择 No、按 Escape 或 60 秒未响应均拒绝请求。接管和停止按钮仅在授权后显示。以前保存的桌面授权在撤销前仍可能生效。禁止自行批准。申请窗口权限前，请用户将目标窗口置于前台。只有需要将获批窗口切换到前台时才申请 `foreground: true`。
+2. 在 Windows 和 macOS 上，等待用户在顶部控制栏选择是（Yes）或否（No）。Yes 仅授权栏中显示的范围和证据接收方，有效期为 15 分钟。选择 No、按 Escape 或 60 秒未响应均拒绝请求。接管和停止按钮仅在授权后显示。以前保存的桌面授权在撤销前仍可能生效。禁止自行批准。申请窗口权限前，请用户将目标窗口置于前台。只有需要将获批窗口切换到前台时才申请 `foreground: true`。
 3. 保留返回的 `sessionId` 和不透明的 target ID。
 
 `desktop` 范围（可视桌面）包括主显示器上可见内容的截图，以及向该显示器上新打开应用的前台输入。它比所选窗口授权更宽，从不自动授予。只需要已有的所选窗口时使用 `windows` 范围；窗口模式保留有界的 candidate 和保守的可选图像，前台操作仍需单独批准，超出所授窗口范围的弹窗需要重新批准。已批准的主显示器上出现的弹窗仍在可视范围内。
@@ -52,7 +52,7 @@
 
 ## 应用生命周期
 
-在 Windows 上，启动或强制结束应用需在申请桌面范围时额外传入 `applicationControl: true`，并在执行前确认返回的 `applicationControl` 已获批准。仅窗口授权的会话不能使用这些方法。
+在 Windows 和 macOS 上，启动或强制结束应用需在申请桌面范围时额外传入 `applicationControl: true`，并在执行前确认返回的 `applicationControl` 已获批准。仅窗口授权的会话不能使用这些方法。
 
 1. 调用 `dsdesktop_read`，`method: "application.list"`，获取新的 `observationId` 和不透明的 `process` 句柄。每次列出都会使之前的句柄失效；不接受任意 PID。
 2. 启动：用唯一的 `operationId` 调用 `dsdesktop_invoke` `application.launch {observationId, path}`，`path` 为已知且存在的绝对路径 `.app`（macOS）或 `.exe`（Windows）。不接受参数、URL、名称或 shell 命令。分别检查 `processRunning` 和 `windowReady`：进程在运行不代表窗口已就绪，操作前先观察。复用已有实例不能证明它归你所有。
@@ -64,7 +64,7 @@
 
 ## 危险动作：由用户确认
 
-执行危险动作之前，运行时会暂停，在这台电脑上弹出本机确认对话框；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；每一次 `application.kill`；以及 Shift+Delete。标签判定覆盖不到无标签图标和其他措辞，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、超时、接管或停止）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：对话框无法打开（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认对话框。
+执行危险动作之前，运行时会暂停，在 Windows 顶部控制条或 macOS 本机对话框中请求确认；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；每一次 `application.kill`；以及 Shift+Delete。标签判定覆盖不到无标签图标和其他措辞，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、超时、接管或停止）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：确认控件无法显示（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认控件。
 
 ## 接管、停止与恢复
 
