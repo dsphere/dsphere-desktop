@@ -15,28 +15,16 @@
       "shipped": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba"
     },
     "assets/build-provenance.json": {
-      "canonical": "ce04fcbf3951caefd294bef98e0c9c4889158ff6baa1c9853b6e26253bf492b9",
-      "shipped": "ce04fcbf3951caefd294bef98e0c9c4889158ff6baa1c9853b6e26253bf492b9"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/CodeResources": {
-      "canonical": "d4e4ce46503c960924113788385a855146a3415782f08bcfc57cc45e2914e87b",
-      "shipped": "d4e4ce46503c960924113788385a855146a3415782f08bcfc57cc45e2914e87b"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/Info.plist": {
-      "canonical": "36991c3a7fef186d1b654c8b4235d254cfa5196515ffa0325cc3a14c76d8cc83",
-      "shipped": "36991c3a7fef186d1b654c8b4235d254cfa5196515ffa0325cc3a14c76d8cc83"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop": {
-      "canonical": "c3e82d4703067a27d1bd790f2d180d547c37145f15d21f8fb24ed22ddc1f96bc",
-      "shipped": "c3e82d4703067a27d1bd790f2d180d547c37145f15d21f8fb24ed22ddc1f96bc"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/_CodeSignature/CodeResources": {
-      "canonical": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-      "shipped": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+      "canonical": "3bfab3fe9d17f15cbae43cdd2e6c9395a361bc8ec919046e6cc21c1a8941a7e7",
+      "shipped": "3bfab3fe9d17f15cbae43cdd2e6c9395a361bc8ec919046e6cc21c1a8941a7e7"
     },
     "assets/native/manifest.json": {
-      "canonical": "5a83a87f861989495fbc72edcc8fb837356f9a9468ef458d56c0a4ee90ecb4de",
-      "shipped": "5a83a87f861989495fbc72edcc8fb837356f9a9468ef458d56c0a4ee90ecb4de"
+      "canonical": "6137bb460ba11b9153a163e781f0d99d7513693055d56ca9733892ce11e0394c",
+      "shipped": "6137bb460ba11b9153a163e781f0d99d7513693055d56ca9733892ce11e0394c"
+    },
+    "assets/native/windows-x64/dsphere-desktop.exe": {
+      "canonical": "7f58c086673de76f4327ed5117fd3f9eab132ef37760ca45670f8e92f4fe7b09",
+      "shipped": "7f58c086673de76f4327ed5117fd3f9eab132ef37760ca45670f8e92f4fe7b09"
     },
     "references/capabilities.md": {
       "canonical": "70016d992694f07a7243e288f119e0d16823d50cbd9b49e57821c1b96fe17403",

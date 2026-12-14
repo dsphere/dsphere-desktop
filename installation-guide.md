@@ -1,5 +1,5 @@
-> **macOS arm64 only / 仅支持 Apple 芯片的 macOS**
-> This tag contains only the Apple Silicon app. For Windows, resolve its own platform pointer below.
+> **Windows x64 only / 仅支持 Windows x64**
+> This tag contains only the Windows executable. For a Mac, resolve its own platform pointer below.
 
 # dsphere-desktop 安装与更新 / Installation and update
 

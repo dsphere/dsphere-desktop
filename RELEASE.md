@@ -1,26 +1,28 @@
-# Release 1.0.0 - 2026-12-14
+# Release 1.0.0 - 2026-12-13
 
 Production distribution: https://github.com/dsphere/dsphere-desktop
 
-Platforms: macos-arm64
+Platforms: windows-x64
 
-Built from source commit 202194b (sourceDirty false, built 2026-12-14T06:49:56.089Z) and promoted with the source-owned channel packager (package-channel-release.mjs: test wrapper, then production for this repository's distribution). Gitee and GitHub carry identical programs and identical canonical content; only the installation and update references name their own repository first. The OSS release folder is https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-desktop/releases/dsphere-desktop-macos-arm64-v1.0.0/
+Built from source commit 34a0652 (sourceDirty false, built 2026-12-14T07:02:23.528Z) and promoted with the source-owned channel packager (package-channel-release.mjs: test wrapper, then production for this repository's distribution). Gitee and GitHub carry identical programs and identical canonical content; only the installation and update references name their own repository first. The OSS release folder is https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-desktop/releases/dsphere-desktop-windows-x64-v1.0.0/
 
-Changes since the 0.0.1 development build:
-- DSphere Desktop 1.0.0 brings the desktop Skill, MCP server and browser-managed native runtime to Apple Silicon Macs running macOS 13 or later.
-- The local consent bar lets you approve desktop control, take over or stop a session. Sensitive actions require separate confirmation.
-- The macOS download updates independently of the Windows package.
+Changes since 0.0.1:
+- Keep active desktop sessions running across valid subscription renewals while respecting consent expiry, inactivity and Stop.
+- Use the top control bar for Windows confirmations and display a violet cursor during tasks.
+- Improve accessibility reads for large Excel windows and report clicks that change foreground applications as requiring a fresh check.
+- Include built-in Office automation for Excel, Word and PowerPoint on Windows x64.
+- Wait briefly for the local clock to reach the start of a newly issued browser grant when the clocks differ slightly.
 
 Checks for this release:
-- macos-arm64 has a sealed app with hardened runtime, identifier com.dsphere.desktop, cdhash e3ba08a01c7e3c8fa2fe19de32d863c112a02b77 and an Apple notarization ticket.
+- windows-x64 has a valid timestamped Authenticode signature from CN=数影星球（杭州）科技有限公司, O=数影星球（杭州）科技有限公司, L=杭州市, S=浙江省, C=CN (6E3ADA071638A2A1FE6DD7915F601B97B410D2B7).
 - The selected programs and native manifest match across the candidate and both verified mirrors.
-- Apple accepted the notarization with no reported issues. Gatekeeper accepted the stapled app as Notarized Developer ID.
-- Native host registration, runtime startup, MCP discovery and shutdown passed with an isolated user directory.
-- Skill validation and Python checks passed. Node reported 144 passes, one skip and no failures.
+- Passed 94 enabled Rust checks covering the runtime, session lifecycle, MCP transport and Windows observations in a serial run.
+- Passed 25 extension runtime checks and 32 desktop installation checks.
+- Passed both Skill validators, 145 Node tests and the Python release suite.
 
-Known limits: Apple Silicon only. Desktop control requires a compatible DSphere browser, an eligible account, Accessibility and Screen Recording permissions, and local consent.
+Known limits: Windows x64 only. Desktop control requires DSphere Browser, a qualifying subscription and local consent. For large Excel workbooks the accessibility tree can be partial.
 
 Program SHA-256:
-- macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop c3e82d4703067a27d1bd790f2d180d547c37145f15d21f8fb24ed22ddc1f96bc
+- windows-x64/dsphere-desktop.exe 7f58c086673de76f4327ed5117fd3f9eab132ef37760ca45670f8e92f4fe7b09
 
-The immutable tag is dsphere-desktop-macos-arm64-v1.0.0. The version pointer moves only after remote tag verification. Existing tags are preserved.
+The immutable tag is dsphere-desktop-windows-x64-v1.0.0. The version pointer moves only after remote tag verification. Existing tags are preserved.
