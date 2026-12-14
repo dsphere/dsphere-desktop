@@ -9,7 +9,12 @@ English: the production release repository of the DSphere Desktop Skill. Install
 
 Current release: 1.0.0
 
-Release platforms: windows-x64
-
-Each release is an immutable tag `dsphere-desktop-v<version>`; `latest-version.json` names the newest one. The same
+Read `latest-<platform>.json` for the immutable tag for this computer. Older releases use `latest-version.json`. The same
 releases are published on GitHub, the other Git mirror and Aliyun OSS.
+
+Release platforms: windows-x64, macos-arm64
+
+| Platform | Version | Package | Release notes |
+| --- | --- | --- | --- |
+| windows-x64 | 1.0.0 | [Skill](skills/dsphere-desktop/) | [dsphere-desktop-windows-x64-v1.0.0](https://github.com/dsphere/dsphere-desktop/blob/dsphere-desktop-windows-x64-v1.0.0/RELEASE.md) |
+| macos-arm64 | 1.0.0 | [Skill](skills/dsphere-desktop/) | [dsphere-desktop-macos-arm64-v1.0.0](https://github.com/dsphere/dsphere-desktop/blob/dsphere-desktop-macos-arm64-v1.0.0/RELEASE.md) |

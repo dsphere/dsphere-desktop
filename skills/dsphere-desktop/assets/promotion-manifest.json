@@ -15,12 +15,12 @@
       "shipped": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba"
     },
     "assets/build-provenance.json": {
-      "canonical": "3bfab3fe9d17f15cbae43cdd2e6c9395a361bc8ec919046e6cc21c1a8941a7e7",
-      "shipped": "3bfab3fe9d17f15cbae43cdd2e6c9395a361bc8ec919046e6cc21c1a8941a7e7"
+      "canonical": "4085d0bb2e763aef907e61c0f0ec36e3f442d67ebee17cf33f355f7c0e8fd82d",
+      "shipped": "4085d0bb2e763aef907e61c0f0ec36e3f442d67ebee17cf33f355f7c0e8fd82d"
     },
     "assets/native/manifest.json": {
-      "canonical": "6137bb460ba11b9153a163e781f0d99d7513693055d56ca9733892ce11e0394c",
-      "shipped": "6137bb460ba11b9153a163e781f0d99d7513693055d56ca9733892ce11e0394c"
+      "canonical": "7a9f67d54a52204783012228663b39d0ce014c73504d8d3ce5763868ae733706",
+      "shipped": "7a9f67d54a52204783012228663b39d0ce014c73504d8d3ce5763868ae733706"
     },
     "assets/native/windows-x64/dsphere-desktop.exe": {
       "canonical": "7f58c086673de76f4327ed5117fd3f9eab132ef37760ca45670f8e92f4fe7b09",
@@ -133,6 +133,22 @@
     "scripts/verify-package.mjs": {
       "canonical": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357",
       "shipped": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357"
+    },
+    "assets/native/macos-arm64/DSphere Desktop.app/Contents/CodeResources": {
+      "canonical": "d4e4ce46503c960924113788385a855146a3415782f08bcfc57cc45e2914e87b",
+      "shipped": "d4e4ce46503c960924113788385a855146a3415782f08bcfc57cc45e2914e87b"
+    },
+    "assets/native/macos-arm64/DSphere Desktop.app/Contents/Info.plist": {
+      "canonical": "36991c3a7fef186d1b654c8b4235d254cfa5196515ffa0325cc3a14c76d8cc83",
+      "shipped": "36991c3a7fef186d1b654c8b4235d254cfa5196515ffa0325cc3a14c76d8cc83"
+    },
+    "assets/native/macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop": {
+      "canonical": "c3e82d4703067a27d1bd790f2d180d547c37145f15d21f8fb24ed22ddc1f96bc",
+      "shipped": "c3e82d4703067a27d1bd790f2d180d547c37145f15d21f8fb24ed22ddc1f96bc"
+    },
+    "assets/native/macos-arm64/DSphere Desktop.app/Contents/_CodeSignature/CodeResources": {
+      "canonical": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+      "shipped": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
     }
   }
 }
