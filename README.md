@@ -19,7 +19,7 @@
   <a href="LICENSE">MIT license</a>
 </p>
 
-<p align="center"><img src="docs/images/windows-control.png" width="572" alt="Windows control bar during a session, with Take over and Stop"></p>
+<p align="center"><img src="docs/images/windows-control.png" width="544" alt="Windows top bar showing Step 3 · Edit cells in progress, with Take over and Stop"></p>
 
 DSphere Desktop connects **DSphere Chat** and assistants such as **Codex, Claude Code and Cursor** to applications on your computer. The `dsphere-desktop` Skill teaches an assistant how to use the controls. Its local Model Context Protocol (MCP) server connects the assistant to the desktop service managed by DSphere Browser.
 
@@ -30,7 +30,7 @@ Use it to enter text in a document, check a dialog, or prepare a spreadsheet. Fo
 1. Open [DSphere Browser](https://work.dsphereai.com/download/index.html), sign in and keep it running. You need an active **Flagship or Exclusive** plan.
 2. Open **More → Install computer use** in the Agent side panel. Select the assistant you use and click **Connect Selected**. Follow the instructions for that client.
 3. When the status shows **Ready**, open a blank document in Notepad on Windows or TextEdit on Mac. Put the cursor in the document.
-4. Give your connected assistant this first task and review the permission request on your computer.
+4. Hide private content, then give your connected assistant this first task. Review any access request on your computer.
 
    > In the blank document I opened, type “Hello from DSphere” once. Check that it appears on its own line and stop. Leave the document open and unsaved.
 
@@ -77,7 +77,7 @@ Click **Connect Selected**. DSphere checks the package, backs up client settings
 Open the installer again and click **Refresh**. There are two things to check.
 
 - **Ready** at the top means the browser can reach the desktop service.
-- **Connected** beside an assistant means its configuration is present. The **Active** badge identifies the installed copy the browser is using. You still decide whether to allow each request for control.
+- **Connected** beside an assistant means its configuration is present. The **Active** badge identifies the installed copy the browser is using.
 
 <p align="center"><img src="docs/images/en-ready.png" width="480" alt="Ready next to the Desktop version, with Connected and Active badges on the Codex row"></p>
 
@@ -105,25 +105,43 @@ Press **Enter** or click **Send** when ready. **Shift+Enter** adds a line. Deskt
 
 ### 5. Review access and stop a session
 
-Before approving, hide private content. Read the **scope**, **destination** and any request to launch or close apps in the permission bar. Window access covers the proposed windows. Desktop access can include newly opened apps on the primary display. If a remote provider is named, screenshots and interface text can go to that provider. Screenshots can contain personal information.
+Hide private content before sending a task. Window access covers the proposed windows. Desktop access can include newly opened apps on the primary display. If a remote provider is named, screenshots and interface text can go to that provider.
 
-Choose **Yes** to allow the displayed access for 15 minutes. **No**, **Esc** or leaving the request unanswered for 60 seconds declines it. A change of provider requires another approval. Some actions, including deletion, can prompt for a separate confirmation.
+A connected outside assistant may immediately start a desktop task you explicitly requested. If a permission bar appears, check the **scope**, **destination**, and any request to launch or close apps.
+
+Choose **Yes** to allow the displayed access for 15 minutes. **No**, **Esc**, or leaving the request unanswered for 60 seconds declines it. A change of provider requires another approval.
 
 <p align="center"><img src="docs/images/en-active.png" width="550" alt="Active session showing the client, remaining time at the last check, one approved window and a red Stop button"></p>
 
-- **Take over** pauses input. On Windows, the top bar changes to **You have control**. Click **Resume agent** when you want the assistant to continue.
-- **Stop** on the desktop bar ends control. You can also use the red **Stop** button in the installer's status panel. Changes already made remain in the app.
-- If the assistant cannot tell whether a click or edit worked, inspect the result before trying again. Repeating a successful step can create a duplicate.
+#### Read the Windows top bar
 
-<p align="center"><img src="docs/images/windows-paused.png" width="572" alt="Windows bar after takeover showing You have control, Resume agent and Stop"></p>
+The bar shows the current step and its status. If it covers part of an app, drag it by the area outside the buttons. After typing, **Verified** means the assistant checked that step. Saving the document is a separate step.
+
+<p align="center"><img src="docs/images/en-windows-verified.png" width="544" alt="Step 2 · Type text marked Verified, with Take over and Stop still available"></p>
+
+When a step needs your review, the same bar expands. For example, you may be asked to review access to an existing file, a cell overwrite, or a deletion. Check what will change, then choose **Confirm** or **Cancel**. Approval applies only to that step. The request cancels when the timer runs out.
+
+If a save shows **Result unknown**, check the app and the destination file before retrying. The save may already have succeeded.
+
+<p align="center"><img src="docs/images/en-windows-unknown.png" width="544" alt="Step 4 · Save marked Result unknown, with a reminder to check before retrying"></p>
+
+- **Take over** pauses input. The bar changes to **You have control**. Click **Resume agent** when you want the assistant to continue.
+- **Stop** ends control. You can also use the red **Stop** button in the installer’s status panel. Changes already made remain in the app.
+
+<p align="center"><img src="docs/images/windows-paused.png" width="544" alt="Windows bar after takeover showing You have control, Resume agent and Stop"></p>
 
 ## More tasks to try
+
+Start with the [capability guide](skills/dsphere-desktop/references/capabilities.md). If your installed version includes `references/capability-index.md`, look up an operation there to find its group guide and JSON contract. Availability depends on the connected runtime, OS permissions and installed apps.
 
 | Goal | Example request |
 | --- | --- |
 | Review a dialog | “Read the options in the approved dialog. Explain what each does and wait for my choice.” |
 | Prepare a table on Windows | “In the blank Excel workbook, put Item, Quantity and Price in A1 through C1. Read those cells back and leave the workbook unsaved.” |
 | Check a document | “In this window, find the heading ‘Next steps’. Tell me the first item below it without changing the document.” |
+| [Files and spreadsheets](skills/dsphere-desktop/references/capabilities.md#local-desktop-utilities) | “Create Inventory.xlsx in Documents with Item, Quantity and Price in row 1. Stop if the file exists.” |
+| [PDFs and documents](skills/dsphere-desktop/references/capabilities.md#documents) | “Export the first page of the PDF I selected to a new PNG. Keep the original.” |
+| [Explorer and Finder](skills/dsphere-desktop/references/capabilities.md#foreground-object-operations) | “List the visible CSV files in this folder. Tell me if the list is incomplete.” |
 
 ## Troubleshooting
 
@@ -138,6 +156,8 @@ Choose **Yes** to allow the displayed access for 15 minutes. **No**, **Esc** or 
 For updates, finish any active session, reopen **Install computer use** and select the client marked for update. Check both connections again. For removal instructions, expand **Connection, updates and removal**.
 
 ## Packages and documentation
+
+Windows and macOS share one `skills/dsphere-desktop/` folder. Their programs live side by side in `assets/native/windows-x64/` and `assets/native/macos-arm64/`. The extension installs or updates only the program for your platform.
 
 Windows and Mac releases can advance independently. The links below identify the current version and immutable Git tag for each platform. Follow the [installation guide](installation-guide.md) to verify that tag before installing. `latest-version.json` is retained for older installers.
 
