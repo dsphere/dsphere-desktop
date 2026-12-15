@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "skillVersion": "1.0.0",
+  "artifacts": [
+    {
+      "path": "windows-x64/dsphere-desktop.exe",
+      "size": 43260888,
+      "sha256": "7f58c086673de76f4327ed5117fd3f9eab132ef37760ca45670f8e92f4fe7b09"
+    }
+  ]
+}

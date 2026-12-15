@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 3,
+  "channel": "production",
+  "hashing": {
+    "canonical": "SHA-256 of the file bytes, with every CRLF replaced by LF except under assets/native/, after rewriting the channel wrappers (SKILL.md, agents/openai.yaml and references/*.md) to the production identity; identical in the test and the production package of one release and in any Git checkout of them. Used by promotion.",
+    "shipped": "SHA-256 of the file bytes exactly as published in this package, with every CRLF replaced by LF except under assets/native/ (the programs, the signed macOS app and manifest.json), which are hashed as they are. Used to verify an installed copy."
+  },
+  "files": {
+    "SKILL.md": {
+      "canonical": "5e4d5a3a834a493dc6f9903b784dc585f99defa64aebec1dedd9673e522c4486",
+      "shipped": "5e4d5a3a834a493dc6f9903b784dc585f99defa64aebec1dedd9673e522c4486"
+    },
+    "agents/openai.yaml": {
+      "canonical": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba",
+      "shipped": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba"
+    },
+    "assets/build-provenance.json": {
+      "canonical": "3bfab3fe9d17f15cbae43cdd2e6c9395a361bc8ec919046e6cc21c1a8941a7e7",
+      "shipped": "3bfab3fe9d17f15cbae43cdd2e6c9395a361bc8ec919046e6cc21c1a8941a7e7"
+    },
+    "assets/native/manifest.json": {
+      "canonical": "6137bb460ba11b9153a163e781f0d99d7513693055d56ca9733892ce11e0394c",
+      "shipped": "6137bb460ba11b9153a163e781f0d99d7513693055d56ca9733892ce11e0394c"
+    },
+    "assets/native/windows-x64/dsphere-desktop.exe": {
+      "canonical": "7f58c086673de76f4327ed5117fd3f9eab132ef37760ca45670f8e92f4fe7b09",
+      "shipped": "7f58c086673de76f4327ed5117fd3f9eab132ef37760ca45670f8e92f4fe7b09"
+    },
+    "references/capabilities.md": {
+      "canonical": "70016d992694f07a7243e288f119e0d16823d50cbd9b49e57821c1b96fe17403",
+      "shipped": "70016d992694f07a7243e288f119e0d16823d50cbd9b49e57821c1b96fe17403"
+    },
+    "references/client-setup.en.md": {
+      "canonical": "b89a045b983e2a43b4e5bfa76c38f8a13d14c08954d2cd1711952875b1343656",
+      "shipped": "b89a045b983e2a43b4e5bfa76c38f8a13d14c08954d2cd1711952875b1343656"
+    },
+    "references/client-setup.zh-CN.md": {
+      "canonical": "33b76e8c71ec2d2ae68a696dfc3c51d3a42879c8fd76c7a122b38c19eacfc5d9",
+      "shipped": "33b76e8c71ec2d2ae68a696dfc3c51d3a42879c8fd76c7a122b38c19eacfc5d9"
+    },
+    "references/client-state.md": {
+      "canonical": "a0e8140173957b51f4bc6d6846cee58f26d8209a7c78492ce45578c690b9dfad",
+      "shipped": "a0e8140173957b51f4bc6d6846cee58f26d8209a7c78492ce45578c690b9dfad"
+    },
+    "references/data-and-consent.md": {
+      "canonical": "72d2ae6a635d34058756702a75818c371b4bd58e1a27935d979be95eaebd23d8",
+      "shipped": "72d2ae6a635d34058756702a75818c371b4bd58e1a27935d979be95eaebd23d8"
+    },
+    "references/desktop-automation.en.md": {
+      "canonical": "d74aae92dffe4a6c424dbe57bb3aa0c52fb27054be7e0eec2077a8d5076f2051",
+      "shipped": "d74aae92dffe4a6c424dbe57bb3aa0c52fb27054be7e0eec2077a8d5076f2051"
+    },
+    "references/desktop-automation.zh-CN.md": {
+      "canonical": "2f86e215c98a409ee9f98320ed69e79d8ecc44fc034612f2535663d68bb390d5",
+      "shipped": "2f86e215c98a409ee9f98320ed69e79d8ecc44fc034612f2535663d68bb390d5"
+    },
+    "references/documentation-memory.md": {
+      "canonical": "547e12351f00a0d652cdbcfb7c3c00acf4ad4d089a54f81a2e8121fe2b7bea49",
+      "shipped": "547e12351f00a0d652cdbcfb7c3c00acf4ad4d089a54f81a2e8121fe2b7bea49"
+    },
+    "references/guide.en.md": {
+      "canonical": "5b7b5a7a9cc26e49a8cc964975c7c10ecdf840bc7de35f9937321948b883e954",
+      "shipped": "5b7b5a7a9cc26e49a8cc964975c7c10ecdf840bc7de35f9937321948b883e954"
+    },
+    "references/guide.zh-CN.md": {
+      "canonical": "87c91cb72ccd833c592ff2f3ff6dbd7a0b66b889303efd3d1dbbb53614d00bf2",
+      "shipped": "87c91cb72ccd833c592ff2f3ff6dbd7a0b66b889303efd3d1dbbb53614d00bf2"
+    },
+    "references/hybrid-workflows.md": {
+      "canonical": "6235ae4cd0a869b6acb240176c8b9fa3878f47acb6662960a7a8954ed4d9b524",
+      "shipped": "6235ae4cd0a869b6acb240176c8b9fa3878f47acb6662960a7a8954ed4d9b524"
+    },
+    "references/readiness.md": {
+      "canonical": "75d8c9a685ac9e62af4ea154911a43a1537eb524560eb6a9f69d61e0c5927e14",
+      "shipped": "75d8c9a685ac9e62af4ea154911a43a1537eb524560eb6a9f69d61e0c5927e14"
+    },
+    "references/setup-macos.en.md": {
+      "canonical": "c831a2b994e12f97e0ebd89b1b3a35e1b39d83b94c51b1c649d030b81178d7ef",
+      "shipped": "c831a2b994e12f97e0ebd89b1b3a35e1b39d83b94c51b1c649d030b81178d7ef"
+    },
+    "references/setup-macos.zh-CN.md": {
+      "canonical": "09db372970935d81c78338f239d5ddfadad70f9abcccf456f8f54aee52cbe196",
+      "shipped": "09db372970935d81c78338f239d5ddfadad70f9abcccf456f8f54aee52cbe196"
+    },
+    "references/setup-windows.en.md": {
+      "canonical": "1995da6965cfaf7ad35864cf99251b1cfcbf63a348b2c9547a559dd03ee0d3a9",
+      "shipped": "1995da6965cfaf7ad35864cf99251b1cfcbf63a348b2c9547a559dd03ee0d3a9"
+    },
+    "references/setup-windows.zh-CN.md": {
+      "canonical": "3ffcab168ce974c08db2543ed7ca869277cff61f28891f553df785934ecfeaf1",
+      "shipped": "3ffcab168ce974c08db2543ed7ca869277cff61f28891f553df785934ecfeaf1"
+    },
+    "references/skill-install-update.en.md": {
+      "canonical": "a20bbcc6aae6049eeed5a42f8be4ec22e431335222764e4e1e65e57932fbe682",
+      "shipped": "267af796405543764647ed7e2583b117fbddb34abc88b5efb63c89b79776841e"
+    },
+    "references/skill-install-update.zh-CN.md": {
+      "canonical": "45b9c8703100f005a29a7cc49da9150668eb964ec550333b99af432e029c56fc",
+      "shipped": "fd37dc1d1f906b1974ba5e4dc21d7e2b4372e3c0aafe18a6c733660bc461cc59"
+    },
+    "references/windows-automation.md": {
+      "canonical": "5aa2206b783c61b3ceff1af56d17a1743c0843d085cde118c9797ef5a86f271a",
+      "shipped": "5aa2206b783c61b3ceff1af56d17a1743c0843d085cde118c9797ef5a86f271a"
+    },
+    "references/workflows.md": {
+      "canonical": "484c9eae1a621ae7242a3b5c9c6c00ec5f55888d60ebfaf36185392708130893",
+      "shipped": "484c9eae1a621ae7242a3b5c9c6c00ec5f55888d60ebfaf36185392708130893"
+    },
+    "scripts/checked_actions.py": {
+      "canonical": "ad2600d9fcf761ccb407ad29340761eb04287ca93186b15c871a2ef849e66087",
+      "shipped": "ad2600d9fcf761ccb407ad29340761eb04287ca93186b15c871a2ef849e66087"
+    },
+    "scripts/client_state.py": {
+      "canonical": "bc03272fdcb8a84eb22e9a9dc9ec41e42783171b905503f0819d2763bb14ee43",
+      "shipped": "bc03272fdcb8a84eb22e9a9dc9ec41e42783171b905503f0819d2763bb14ee43"
+    },
+    "scripts/hybrid_workflow.py": {
+      "canonical": "5598a78894b5b307f48412be43028f0313875ec66f7987ccc06c499d524c6f37",
+      "shipped": "5598a78894b5b307f48412be43028f0313875ec66f7987ccc06c499d524c6f37"
+    },
+    "scripts/operation_timing.py": {
+      "canonical": "2d935b3b3f91dc6709f96d13449a4d534a2e531ec65d3fdae10bda08d4a5104c",
+      "shipped": "2d935b3b3f91dc6709f96d13449a4d534a2e531ec65d3fdae10bda08d4a5104c"
+    },
+    "scripts/readiness.py": {
+      "canonical": "7710d4747c4f18406307b4c4f75b04d468795c3c69c80e3552f6768b014f76b7",
+      "shipped": "7710d4747c4f18406307b4c4f75b04d468795c3c69c80e3552f6768b014f76b7"
+    },
+    "scripts/setup-mcp.mjs": {
+      "canonical": "2888f03bc51f905f383b0383efbf1fc80f06c6db67a53090d2974ca4cee99371",
+      "shipped": "2888f03bc51f905f383b0383efbf1fc80f06c6db67a53090d2974ca4cee99371"
+    },
+    "scripts/verify-package.mjs": {
+      "canonical": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357",
+      "shipped": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357"
+    }
+  }
+}
