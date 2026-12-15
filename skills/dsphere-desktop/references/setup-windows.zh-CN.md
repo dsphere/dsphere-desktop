@@ -6,7 +6,7 @@
 
 已安装、已配置、已注册和已连接是不同的状态；文件复制成功不代表连接已在运行。工具存在或读取本文件都不代表配置已经完成。
 
-- 已有 Skill 时先看[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 使用 Skill 目录之外的稳定连接程序，macOS 使用签名应用包。
+- 已有 Skill 时先看[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 在 Skill 目录之外存放与当前版本匹配的连接程序，macOS 使用签名应用包。
 - 更新或移动 Skill：先按[Skill 安装与更新](skill-install-update.zh-CN.md)处理，再对新位置执行第 3–5 步。
 - 工具缺失、实例列表为空或没有 runtime：执行第 1 步，再执行第 5 步。安装面板中智能体列表为空时提供“重新扫描”和 setup 指引，不能改为只用浏览器执行任务。
 - 任一步失败：报告实际错误和失败步骤。不要宣称配置完成，也不要把重启当作修复。
@@ -28,7 +28,7 @@
 
 ## 3. 手动注册 Native host
 
-[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 使用 Skill 目录之外的稳定连接程序，macOS 使用签名应用包。
+[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 在 Skill 目录之外存放与当前版本匹配的连接程序，macOS 使用签名应用包。
 
 ```powershell
 node scripts\verify-package.mjs --platform windows-x64
@@ -48,7 +48,7 @@ node scripts\verify-package.mjs --platform windows-x64
 
 ## 4. 手动配置 MCP 客户端
 
-[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 使用 Skill 目录之外的稳定连接程序，macOS 使用签名应用包。
+[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 在 Skill 目录之外存放与当前版本匹配的连接程序，macOS 使用签名应用包。
 
 ## 5. 重启并只读验连
 
@@ -68,7 +68,7 @@ node scripts\verify-package.mjs --platform windows-x64
 
 ## 完成外部安装的连接
 
-[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 使用 Skill 目录之外的稳定连接程序，macOS 使用签名应用包。先完成本机注册，浏览器只确认已注册的主机。
+[外部智能体 MCP 安装](client-setup.zh-CN.md)说明安装、激活、修复和兼容升级。使用返回的 stdio 配置。Windows 在 Skill 目录之外存放与当前版本匹配的连接程序，macOS 使用签名应用包。先完成本机注册，浏览器只确认已注册的主机。
 
 1. 运行 `integrations native-host prepare-connect`。请求仅保存在本机，24 小时后过期。重新生成会使旧回执失效。
 2. 重新打开浏览器侧边栏，在「完成连接」中核对 Desktop 版本、渠道和目录。先结束正在进行的会话，再由本人点击「连接」。浏览器会校验软件包、账号和实际应答的运行程序。

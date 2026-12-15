@@ -1,0 +1,10 @@
+{
+  "group": "native",
+  "methods": {
+    "engine.probe": "dsdesktop_read",
+    "native.inspect": "dsdesktop_read",
+    "native.controls": "dsdesktop_read",
+    "native.execute": "dsdesktop_invoke",
+    "native.reconcile": "dsdesktop_invoke"
+  }
+}

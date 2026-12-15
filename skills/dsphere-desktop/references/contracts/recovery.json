@@ -1,0 +1,62 @@
+{
+  "group": "recovery",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "task-checkpoint": {
+        "required": {
+          "step": "u32"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              15
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "task-resume": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              2,
+              16
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "task-rollback": {
+        "required": {
+          "destinations": "Vec<String>"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              2,
+              16
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

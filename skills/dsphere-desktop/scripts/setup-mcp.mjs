@@ -30,7 +30,16 @@ export function windowsConnector(skill, channel, apply) {
   const name = channel === 'test' ? 'dsphere-desktop-test' : 'dsphere-desktop'
   if (basename(skill) !== name || !['test', 'production'].includes(channel)) fail('PACKAGE_INVALID')
   let root = dirname(skill)
-  for (const part of ['.dsphere-desktop-connect', name + '.stdio', 'assets', 'native', 'windows-x64']) {
+  const installed = JSON.parse(read(join(skill, 'assets/native/manifest.json')))
+  const digest = installed.artifacts.find(a => a.path === binary)?.sha256
+  if (!/^[a-f0-9]{64}$/.test(digest)) fail('PACKAGE_INVALID')
+  const parts = ['.dsphere-desktop-connect', name + '.stdio']
+  const previous = join(root, ...parts, 'assets/native/manifest.json')
+  if (existsSync(previous)) {
+    const old = JSON.parse(read(previous))
+    if (old.skillVersion !== installed.skillVersion || old.artifacts?.find(a => a.path === binary)?.sha256 !== digest) parts.push(digest)
+  }
+  for (const part of [...parts, 'assets', 'native', 'windows-x64']) {
     root = join(root, part)
     if (!existsSync(root)) {
       if (!apply) fail('MCP_SETUP_REQUIRED')
@@ -56,7 +65,7 @@ export function windowsConnector(skill, channel, apply) {
   if (tag.schemaVersion !== 1 || tag.channel !== channel || meta.schemaVersion !== 1 || !/^\d+\.\d+\.\d+$/.test(meta.skillVersion)
     || declared?.length !== 1) fail('MCP_COPY_CONFLICT')
   const data = read(command, 256 << 20)
-  if (data.length !== declared[0].size || sha(data) !== declared[0].sha256) fail('MCP_COPY_CONFLICT')
+  if (meta.skillVersion !== installed.skillVersion || declared[0].sha256 !== digest || data.length !== declared[0].size || sha(data) !== digest) fail('MCP_COPY_CONFLICT')
   return command
 }
 

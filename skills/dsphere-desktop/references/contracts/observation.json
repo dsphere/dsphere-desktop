@@ -1,0 +1,19 @@
+{
+  "group": "observation",
+  "methods": {
+    "observe": "dsdesktop_read",
+    "operation.status": "dsdesktop_read"
+  },
+  "actionReadback": {
+    "parameter": "readback",
+    "modes": [
+      "window",
+      "visual",
+      "controls",
+      "application",
+      "utility",
+      "explorer",
+      "terminal"
+    ]
+  }
+}

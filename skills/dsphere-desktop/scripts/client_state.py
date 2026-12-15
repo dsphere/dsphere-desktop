@@ -91,8 +91,8 @@ class ClientState:
         self._pending = (self._binding, self._session, target, self._serial)
         return self._pending
 
-    def accept_read(self, ticket, wire):
-        """Retain the unsplit desktop MCP response; never mix independently saved IDs/images."""
+    def accept_read(self, ticket, wire, *, mode='visual', operation=None, previous=None):
+        """Keep the whole response. An inline observation belongs to exactly one action."""
         if ticket is None or ticket != self._pending:
             raise RuntimeError('CLIENT_RESPONSE_STALE')
         self._pending = None
@@ -101,18 +101,39 @@ class ClientState:
             if wire.get('isError') is not False:
                 raise ValueError('CLIENT_OBSERVATION_INVALID')
             content = wire['content']
-            if len(content) != 2 or sorted(c['type'] for c in content) != ['image', 'text']:
+            expected = ['image', 'text'] if mode == 'visual' else ['text']
+            if mode not in ('visual', 'controls') or sorted(c['type'] for c in content) != expected:
                 raise ValueError('CLIENT_OBSERVATION_INVALID')
             envelope = json.loads(next(c['text'] for c in content if c['type'] == 'text'))
             if envelope.get('ok') is not True:
                 raise ValueError('CLIENT_OBSERVATION_INVALID')
             result = envelope['result']
-            _identity(result['observationId'])
+            if operation is not None:
+                if (result['operationId'] != _identity(operation)
+                        or result['state'] not in ('verified', 'delivered-unverified')
+                        or result.get('dispatched') is False
+                        or result['readback'].get('ok') is not True):
+                    raise ValueError('CLIENT_OBSERVATION_INVALID')
+                result = result['readback']['result']
+                _identity(previous)
+                if result['evidence'].get('sameForeground') is not True:
+                    raise ValueError('CLIENT_OBSERVATION_INVALID')
+            if _identity(result['observationId']) == previous:
+                raise ValueError('CLIENT_OBSERVATION_INVALID')
             if result['target'] != ticket[2] or not isinstance(result['evidence'], dict):
                 raise ValueError('CLIENT_OBSERVATION_INVALID')
-            image = next(c for c in content if c['type'] == 'image')
-            if image.get('mimeType') != 'image/png' or not isinstance(image.get('data'), str) or not image['data']:
+            evidence = result['evidence']
+            if 'image' in evidence:
                 raise ValueError('CLIENT_OBSERVATION_INVALID')
+            if mode == 'controls':
+                if (evidence.get('route') != 'controls' or not isinstance(evidence.get('elements'), list)
+                        or evidence.get('screenshotAvailable') is True):
+                    raise ValueError('CLIENT_OBSERVATION_INVALID')
+            else:
+                image = next(c for c in content if c['type'] == 'image')
+                if (evidence.get('route') is not None or image.get('mimeType') != 'image/png'
+                        or not isinstance(image.get('data'), str) or not image['data']):
+                    raise ValueError('CLIENT_OBSERVATION_INVALID')
         except (KeyError, TypeError, AttributeError, ValueError, StopIteration):
             raise ValueError('CLIENT_OBSERVATION_INVALID') from None
         self._latest = copy.deepcopy((wire, result))

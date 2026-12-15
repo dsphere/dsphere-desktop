@@ -1,0 +1,299 @@
+{
+  "group": "office",
+  "methods": {
+    "office.text.inspect": "dsdesktop_read",
+    "office.text.replace": "dsdesktop_invoke",
+    "office.text.reconcile": "dsdesktop_invoke"
+  },
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "app-capabilities": {
+        "required": {
+          "app": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "report-create": {
+        "required": {
+          "sheets": "Vec<Sheet>",
+          "paragraphs": "Vec<String>",
+          "slides": "Vec<String>"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "office-read": {
+        "required": {
+          "app": "String"
+        },
+        "optional": {
+          "sheet": "String",
+          "range": "String",
+          "paragraph": "u16",
+          "slide": "u16",
+          "shape": "u16"
+        },
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "office-write": {
+        "required": {
+          "app": "String",
+          "expected": "String",
+          "text": "String",
+          "save": "bool"
+        },
+        "optional": {
+          "sheet": "String",
+          "range": "String",
+          "paragraph": "u16",
+          "slide": "u16",
+          "shape": "u16"
+        },
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "office-pdf": {
+        "required": {
+          "app": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "office-review": {
+        "required": {
+          "app": "String",
+          "open": "bool"
+        },
+        "optional": {
+          "sheet": "String",
+          "range": "String",
+          "paragraph": "u16",
+          "slide": "u16",
+          "shape": "u16"
+        },
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "office-edit": {
+        "required": {
+          "app": "String",
+          "title": "String",
+          "edit": "Edit"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "office-export": {
+        "required": {
+          "app": "String",
+          "title": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  },
+  "Sheet": {
+    "required": {
+      "name": "String",
+      "rows": "Vec<Vec<Value>>"
+    },
+    "optional": {
+      "table": "bool"
+    }
+  },
+  "Edit": {
+    "tag": "kind",
+    "variants": {
+      "write": {
+        "required": {
+          "range": "String",
+          "text": "String"
+        },
+        "optional": {}
+      },
+      "formula": {
+        "required": {
+          "range": "String",
+          "formula": "String"
+        },
+        "optional": {}
+      },
+      "bold": {
+        "required": {
+          "range": "String"
+        },
+        "optional": {}
+      },
+      "sort": {
+        "required": {
+          "range": "String"
+        },
+        "optional": {}
+      },
+      "filter": {
+        "required": {
+          "range": "String",
+          "criteria": "String"
+        },
+        "optional": {}
+      },
+      "chart": {
+        "required": {
+          "range": "String"
+        },
+        "optional": {}
+      },
+      "pivot": {
+        "required": {
+          "range": "String"
+        },
+        "optional": {}
+      },
+      "replace": {
+        "required": {
+          "find": "String",
+          "text": "String"
+        },
+        "optional": {}
+      },
+      "table": {
+        "required": {
+          "rows": "u16",
+          "columns": "u16"
+        },
+        "optional": {}
+      },
+      "template": {
+        "required": {
+          "find": "String",
+          "text": "String"
+        },
+        "optional": {}
+      },
+      "picture": {
+        "required": {},
+        "optional": {}
+      },
+      "comment": {
+        "required": {
+          "text": "String"
+        },
+        "optional": {}
+      },
+      "slide-text": {
+        "required": {
+          "slide": "u16",
+          "shape": "u16",
+          "text": "String"
+        },
+        "optional": {}
+      },
+      "slide-picture": {
+        "required": {
+          "slide": "u16"
+        },
+        "optional": {}
+      },
+      "slide-chart": {
+        "required": {
+          "slide": "u16"
+        },
+        "optional": {}
+      },
+      "layout": {
+        "required": {
+          "slide": "u16",
+          "layout": "u8"
+        },
+        "optional": {}
+      },
+      "notes": {
+        "required": {
+          "slide": "u16",
+          "text": "String"
+        },
+        "optional": {}
+      }
+    }
+  }
+}

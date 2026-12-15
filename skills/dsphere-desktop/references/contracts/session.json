@@ -1,0 +1,9 @@
+{
+  "group": "session",
+  "methods": {
+    "session.status": "dsdesktop_read",
+    "session.request": "dsdesktop_invoke",
+    "session.close": "dsdesktop_invoke",
+    "cancel": "dsdesktop_invoke"
+  }
+}

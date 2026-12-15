@@ -3,7 +3,7 @@ name: dsphere-desktop
 description: "Operate a locally approved Windows or macOS desktop or selected app windows via the dsphere-desktop MCP; use dsphere-agent for browser tasks."
 metadata:
   author: "dsphere"
-  version: "1.0.1"
+  version: "1.0.2"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -23,21 +23,21 @@ For requested setup, repair or update, use the client setup instructions [Englis
 
 ## Desktop task: start here
 
-**Use system and application APIs first.** Select the matching [direct operation](references/capabilities.md#api-first-desktop-tasks) before requesting a control tree or image. If discovery cannot support the task and nothing was dispatched, use accessibility controls next. Request a screenshot only if the controls are insufficient or the task itself requires a visual check. Never change routes after refusal, stale evidence, timeout or possible dispatch.
+**Use system and application APIs first.** Select the matching [direct operation](references/capability-discovery.md#api-first-desktop-tasks) before requesting a control tree or image. If discovery cannot support the task and nothing was dispatched, use accessibility controls next. Request a screenshot only if the controls are insufficient or the task itself requires a visual check. Never change routes after refusal, stale evidence, timeout or possible dispatch.
 
 For a build advertising `nativePilot` or `excelPilot`, follow [pilot scope and recovery](references/windows-automation.md#pilot-pauses-and-recovery). A paused capability or uncertain result stops dependent actions. Never change rollout switches on the user's behalf to bypass a refusal.
 
-When the catalog advertises `utility`, use [local desktop utilities](references/capabilities.md#local-desktop-utilities) for scoped files, documents, media, clipboard, dialogs, windows, notifications, print and settings. Each request requires a fresh observation. Follow the connected catalog’s confirmation policy. Session consent can cover basic checks and creating new files from inline data. Existing-file access and sensitive actions require a separate local decision. For waits, batch changes, checkpoints, PDF edits, Office, scanner, account and personal-app actions follow [the provider guide](references/capabilities.md#application-system-and-recovery-utilities). Request only data the person asked to use. Never use clipboard or file operations to bypass a protected prompt or terminal rule.
+When the catalog advertises `utility`, use [local desktop utilities](references/guidance/utility.md) for scoped files, documents, media, clipboard, dialogs, windows, notifications, print and settings. Each request requires a fresh observation. Follow the connected catalog’s confirmation policy. Session consent can cover basic checks and creating new files from inline data. Existing-file access and sensitive actions require a separate local decision. For waits, batch changes, checkpoints, PDF edits, Office, scanner, account and personal-app actions follow [the capability index](references/capability-index.md). Request only data the person asked to use. Never use clipboard or file operations to bypass a protected prompt or terminal rule.
 
-When the catalog advertises `explorer` or `terminal`, prefer [foreground object operations](references/capabilities.md#foreground-object-operations) for those tasks. Use ordinary UI evidence on unsupported discovery. Every file change needs local confirmation. When `terminal.confirmation` lists exceptions, a plain literal echo or a listed directory query without arguments can use the current session. Keep `dangerous: true` for risky behavior, including custom shell overrides. Never use generic keys, paste or an alternate shell to bypass that decision.
+When the catalog advertises `explorer` or `terminal`, prefer [Explorer or Finder](references/capabilities/explorer.md) and [terminal operations](references/capabilities/shell.md) for those tasks. Use ordinary UI evidence on unsupported discovery. Every file change needs local confirmation. When `terminal.confirmation` lists exceptions, a plain literal echo or a listed directory query without arguments can use the current session. Keep `dangerous: true` for risky behavior, including custom shell overrides. Never use generic keys, paste or an alternate shell to bypass that decision.
 
 When `taskLaunch.available` is true, the person's request to run a desktop task in the installed outside agent approves basic primary-screen capture and input for that task. Identify the actual evidence provider and let the person hide private content before starting. A direct desktop session starts immediately for up to 15 minutes with Take over and Stop. Background tasks and unrelated requests cannot use this policy. Extra application control still needs its own approval.
 
-Reuse the approved session for the entire task including result verification. Never request another session or mark an ordinary selection dangerous just to verify a result. If the outside host can attest the person's explicit approval for this exact scope, the runtime can verify a [one-use task proof](references/capabilities.md#trusted-outside-task-approval). The host supplies it outside tool arguments. Never invent an approval. Changes to existing files, risky or unclassified terminal commands and other protected actions still require a separate local decision.
+Reuse the approved session for the entire task including result verification. Never request another session or mark an ordinary selection dangerous just to verify a result. If the outside host can attest the person's explicit approval for this exact scope, the runtime can verify a [one-use task proof](references/capabilities/session.md#trusted-outside-task-approval). The host supplies it outside tool arguments. Never invent an approval. Changes to existing files, risky or unclassified terminal commands and other protected actions still require a separate local decision.
 
-For Office tasks, check `office` and `excelPilot` before starting. Use a local window session for live objects. Use [direct Office operations](references/capabilities.md#api-first-desktop-tasks) for ranges, paragraphs and shapes.
+For Office tasks, check `office` and `excelPilot` before starting. Use a local window session for live objects. Use [direct Office operations](references/capabilities/office.md#bound-object-methods) for ranges, paragraphs and shapes.
 
-Read [capabilities](references/capabilities.md) and [data and consent](references/data-and-consent.md) before a desktop task. The example below assumes an API-first catalog and a requested system check. Every step in detail: [EN task guide](references/desktop-automation.en.md) / [中文任务指引](references/desktop-automation.zh-CN.md).
+Before a desktop task read [discovery](references/capability-discovery.md) and [data and consent](references/data-and-consent.md). Use the [capability index](references/capability-index.md) to load just the relevant group, plus its shared rules and JSON contract as needed. The example below assumes an API-first catalog and a requested system check. Every step in detail: [EN task guide](references/desktop-automation.en.md) / [中文任务指引](references/desktop-automation.zh-CN.md).
 
 ```text
 dsdesktop_get_runtime_status {}
@@ -65,7 +65,7 @@ Tools: `dsdesktop_get_runtime_status`, `dsdesktop_list_capabilities` and `dsdesk
 
 Consume the observation's MCP image block, not base64 text. Coordinates use the image's native width and height; no client scaling. Window mode keeps bounded candidates and conservative optional images.
 
-**Client state.** Follow the [client-state lifecycle](references/client-state.md) to reuse stable capabilities and the latest whole post-action response. Invalidate on reconnect, identity/session changes and every attempted action; server admission remains authoritative. Avoid duplicate pre-action reads when the verified post-action response is still current and nothing changed in between.
+**Client state.** Follow the [client-state lifecycle](references/client-state.md). When `actionReadback.version` is 1, prefer [combined action and readback](references/capability-discovery.md#combined-action-and-readback) for eligible steps. Verify the original receipt and the fresh effect separately. Reuse the complete new observation while current. Discard prior evidence on every attempted action, reconnect or session change. Never repeat input on a missing or failed readback.
 
 **Transitions.** For repeated pending launch, switch or dialog observations, use the bounded [transition-readiness policy](references/readiness.md). Readiness is still your evidence-based decision; polling never authorizes input replay.
 
@@ -126,6 +126,6 @@ The person hides private content before consenting and may take over or Stop at 
 
 ## References
 
-[Capabilities and result truth](references/capabilities.md), [data and consent](references/data-and-consent.md), [client state](references/client-state.md) / [script](scripts/client_state.py), [readiness](references/readiness.md) / [script](scripts/readiness.py), [Windows practice](references/windows-automation.md), [workflows](references/workflows.md), task guide [EN](references/desktop-automation.en.md) / [中文](references/desktop-automation.zh-CN.md). Store client memory outside this Skill.
+[Capability index](references/capability-index.md), [discovery and results](references/capability-discovery.md), [data and consent](references/data-and-consent.md), [client state](references/client-state.md) / [script](scripts/client_state.py), [readiness](references/readiness.md) / [script](scripts/readiness.py), [Windows practice](references/windows-automation.md), [workflows](references/workflows.md), task guide [EN](references/desktop-automation.en.md) / [中文](references/desktop-automation.zh-CN.md). Store client memory outside this Skill.
 
 Setup, only your OS/language: [Windows EN](references/setup-windows.en.md) / [中文](references/setup-windows.zh-CN.md), [macOS EN](references/setup-macos.en.md) / [中文](references/setup-macos.zh-CN.md). Install/update: [English](references/skill-install-update.en.md) / [中文](references/skill-install-update.zh-CN.md). Verify with scripts/verify-package.mjs; name must match assets/release-channel.json.

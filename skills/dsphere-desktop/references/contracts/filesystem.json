@@ -1,0 +1,236 @@
+{
+  "group": "filesystem",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "file-search": {
+        "required": {},
+        "optional": {
+          "name": "String",
+          "extension": "String",
+          "after": "u64",
+          "before": "u64",
+          "min": "u64",
+          "max": "u64",
+          "contains": "String"
+        },
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "file-read": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "file-create": {
+        "required": {
+          "text": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "file-append": {
+        "required": {
+          "text": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "zip-list": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "zip-create": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              16
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "zip-extract": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "indexed-search": {
+        "required": {
+          "query": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "file-preview": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "file-open": {
+        "required": {
+          "app": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "file-metadata": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "wait-for-file": {
+        "required": {
+          "name": "String",
+          "seconds": "u8"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "file-watch": {
+        "required": {
+          "seconds": "u8"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "file-batch": {
+        "required": {
+          "mode": "String",
+          "destinations": "Vec<String>"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              16
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

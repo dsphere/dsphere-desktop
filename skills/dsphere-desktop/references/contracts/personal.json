@@ -1,0 +1,130 @@
+{
+  "group": "personal",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "notes-search": {
+        "required": {
+          "query": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "notes-create": {
+        "required": {
+          "title": "String",
+          "body": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "notes-update": {
+        "required": {
+          "target": "String",
+          "body": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "photos-search": {
+        "required": {
+          "query": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "photos-album": {
+        "required": {
+          "title": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "photos-import": {
+        "required": {
+          "title": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "photos-export": {
+        "required": {
+          "target": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

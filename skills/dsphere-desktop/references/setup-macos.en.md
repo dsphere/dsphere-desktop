@@ -54,7 +54,14 @@ This writes only the current user's desktop host manifest, `~/Library/Applicatio
 
 ## 5. Accessibility, Screen Recording and Gatekeeper
 
-Accessibility and Screen Recording are required for the actual responsible host. Launching the app or requesting a new session with missing access opens the first required pane under System Settings → Privacy & Security. Check Accessibility first, then Screen & System Audio Recording (Screen Recording on older systems). Only the person can change the switches for the responsible app. Reopen the app if macOS asks, then retry explicitly. The original session remains blocked. OS permission never replaces session consent.
+After the first successful host registration, the installed app opens a welcome window. If it was closed or did not appear, open the verified `DSphere Desktop.app` in this Skill. Updates and ordinary connections skip the welcome window.
+
+1. Choose **Continue**. Review **Device Control and Data Access** (Accessibility) and **Screen Recording**.
+2. Choose **Allow** for a missing permission. In System Settings → Privacy & Security, enable DSphere Desktop yourself. If the app is missing, drag it from the floating guide to the list above and enable it. Use the copy in the guide when several installations share a name.
+3. Return with the back arrow if needed. Repeat for the other permission under Screen & System Audio Recording (Screen Recording on older systems). Use **Check Again** if the switch has changed. Quit and reopen the app if macOS asks.
+4. Final **Continue** is enabled only when both permissions are on. Closing setup leaves the installation intact. Desktop tasks still require session approval.
+
+A new session blocked by missing access still requests the first required pane. Only the person can change the switches for the responsible app. Retry the original task explicitly after setup.
 
 When the person asks for permission setup alone, check the live catalog and use `dsdesktop_invoke {method:"permissions.open", params:{}}` on an idle connected Mac advertising that method. No session ID, operation ID, path or URL is accepted. The result includes `required` (`ACCESSIBILITY_REQUIRED`, `SCREEN_RECORDING_REQUIRED` or null) and `opened`. An accepted navigation does not prove permission was granted. If opening fails, give the path above. For a passive check use `"$DESKTOP_EXE" permissions --json` in the responsible launch context.
 

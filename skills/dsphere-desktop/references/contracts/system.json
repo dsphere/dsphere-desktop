@@ -1,0 +1,152 @@
+{
+  "group": "system",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "system-info": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "applications": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "settings": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "notifications": {
+        "required": {
+          "app": "String",
+          "seconds": "u8"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "volume": {
+        "required": {
+          "percent": "u8"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "display": {
+        "required": {
+          "width": "u32",
+          "height": "u32"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "accessibility": {
+        "required": {
+          "enabled": "bool"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "power-status": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "removable-drives": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

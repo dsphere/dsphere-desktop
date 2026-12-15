@@ -1,0 +1,34 @@
+{
+  "group": "mail",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "mail-draft": {
+        "required": {
+          "to": "String",
+          "subject": "String",
+          "body": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              16
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

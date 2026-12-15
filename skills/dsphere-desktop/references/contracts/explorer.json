@@ -1,0 +1,14 @@
+{
+  "group": "explorer",
+  "methods": {},
+  "surface": "explorer",
+  "operations": [
+    "select",
+    "open-folder",
+    "create-folder",
+    "rename",
+    "copy",
+    "move",
+    "recycle"
+  ]
+}

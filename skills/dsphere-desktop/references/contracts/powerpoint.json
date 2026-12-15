@@ -1,0 +1,32 @@
+{
+  "group": "powerpoint",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "slides": {
+        "required": {
+          "slides": "Vec<String>"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "session-without-inputs"
+      }
+    }
+  }
+}

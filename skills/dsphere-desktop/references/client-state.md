@@ -39,6 +39,8 @@ rules with their modality-specific response contract.
    fresh before planning input. On transport error call `disconnect()` even if
    a later reconnect reaches the same instance. Never retry uncertain input.
 
+For a desktop controls query use `accept_read(ticket, wire, mode='controls')`. This accepts a controls result with no image. Visual mode still requires a PNG. For [combined actions](capability-discovery.md#combined-action-and-readback), consume the previous evidence, begin the new ticket **before** invoking the action and supply `operation` and `previous` to `accept_read` with the entire response. The checked-actions helper does this automatically when advertised. It stops on unproven identity, truncated fields, an interrupted read or an expired budget. A timing with `includesObservation:true` covers the whole call.
+
 The helper stores volatile local content and performs no telemetry or persistence.
 It checks response shape/correlation, not screenshot truth or OS freshness.
 Server admission and observation-token checks remain authoritative; the caller

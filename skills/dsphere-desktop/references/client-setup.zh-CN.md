@@ -16,4 +16,4 @@ Windows 将兼容的 stdio 副本放在 Skill 同级的 .dsphere-desktop-connect
 
 在 DSphere 中点「重试」，或注册后按系统指南操作「完成连接」。在目标智能体中调用 dsdesktop_list_instances、dsdesktop_get_runtime_status 和 dsdesktop_list_capabilities，确认实例和版本。无法核实时报告待验证。安装过程不申请控制、不截图、不发送输入。
 
-兼容升级保留不变的客户端命令，等待空闲后从面板更新。仍从旧 Skill 直接运行的客户端首次迁移时可能需要重新加载。浏览器和 MCP 均验证通过后再处理旧副本，不重放任务。
+空闲时从面板更新。Windows 保留正在运行的程序，按需使用 SHA-256 目录存放新连接器。按已验证的 descriptor 核对命令，路径变更时重载客户端。连接器过旧或与注册的 Skill 不在同一根目录时，自动启动可能不可用，网关也可能缺少 Office 方法。请同时核对网关方法和运行时目录。浏览器和 MCP 均验证通过后再处理旧副本，不重放任务。

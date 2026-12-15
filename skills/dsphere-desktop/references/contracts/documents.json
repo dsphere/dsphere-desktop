@@ -1,0 +1,44 @@
+{
+  "group": "documents",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "document-compare": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              2,
+              2
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "document-convert": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

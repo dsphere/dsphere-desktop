@@ -1,0 +1,17 @@
+{
+  "group": "keyboard-mouse",
+  "methods": {
+    "act": "dsdesktop_invoke"
+  },
+  "actions": [
+    "click",
+    "open",
+    "select",
+    "type",
+    "set-value",
+    "key",
+    "shortcut",
+    "scroll",
+    "drag"
+  ]
+}

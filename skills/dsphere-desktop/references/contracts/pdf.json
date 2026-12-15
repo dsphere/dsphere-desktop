@@ -1,0 +1,163 @@
+{
+  "group": "pdf",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "pdf-text": {
+        "required": {},
+        "optional": {
+          "pages": "Vec<u32>"
+        },
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-merge": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              16
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-split": {
+        "required": {
+          "pages": "Vec<u32>"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-render": {
+        "required": {
+          "page": "u32"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-fill": {
+        "required": {
+          "field": "String",
+          "text": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-annotate": {
+        "required": {
+          "page": "u32",
+          "text": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-rotate": {
+        "required": {
+          "page": "u32",
+          "degrees": "u16"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-watermark": {
+        "required": {
+          "page": "u32",
+          "text": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "pdf-redact": {
+        "required": {
+          "page": "u32",
+          "rect": "[u32; 4]"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

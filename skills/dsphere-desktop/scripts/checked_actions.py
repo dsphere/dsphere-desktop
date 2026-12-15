@@ -1,7 +1,6 @@
-"""Bounded candidate actions through an already-approved DSphere connection.
+"""Bounded candidate actions through an already-approved connection.
 
-Inspired by Windows-MCP's grouped tools; independently implemented. Every input
-uses new evidence and an explicit postcondition. No coordinate batches/retries.
+Every input uses new evidence and an explicit postcondition.
 """
 import time
 import uuid
@@ -10,9 +9,20 @@ from operation_timing import OperationTiming
 
 
 def _control(payload, selector):
-    matches = [e for e in payload['evidence'].get('elements', [])
+    evidence = payload['evidence']
+    if (evidence.get('foregroundKnown') is False or evidence.get('elementsTruncated')
+            or evidence.get('complete') is False
+            or evidence.get('accessibility', {}).get('complete') is False):
+        return None
+    matches = [e for e in evidence.get('elements', [])
                if e.get('role') == selector['role'] and e.get('label') == selector['label']]
-    return matches[0] if len(matches) == 1 else None
+    if len(matches) != 1 or matches[0].get('labelTruncated') or matches[0].get('valueTruncated'):
+        return None
+    return matches[0]
+
+
+def _matches(control, expect):
+    return all(type(control.get(k)) is type(v) and control[k] == v for k, v in expect.items())
 
 
 def _validate(steps):
@@ -40,7 +50,7 @@ def _validate(steps):
 
 
 def run_checked_actions(state, target, steps, invoke, *, budget_seconds=30, clock=time.perf_counter):
-    """Run once using ClientState and a bound synchronous DSphere transport.
+    """Run once using ClientState and a bound synchronous transport.
 
     invoke(method, params, operation_id) returns (decoded envelope, whole MCP
     response), as the native test Harness.tool does. It must impose its normal
@@ -69,10 +79,11 @@ def run_checked_actions(state, target, steps, invoke, *, budget_seconds=30, cloc
                 'lastOperationId': last_operation}
 
     try:
+        readback = state.capabilities().get('actionReadback', {})
         for step in steps:
             if clock() - started >= budget_seconds:
                 return finish('BATCH_BUDGET_EXPIRED')
-            wire, payload = state.peek()
+            _, payload = state.peek()
             if payload['target'] != target:
                 return finish('BATCH_TARGET_MISMATCH')
             control = _control(payload, step['selector'])
@@ -81,26 +92,48 @@ def run_checked_actions(state, target, steps, invoke, *, budget_seconds=30, cloc
             if step['action'] == 'type' and 'set_value' not in control.get('actions', []):
                 return finish('BATCH_ACTION_UNSUPPORTED')
             # An already-satisfied state cannot prove this action's effect.
-            if all(control.get(k) == v for k, v in step['expect'].items()):
+            if _matches(control, step['expect']):
                 return finish('BATCH_EFFECT_ALREADY_PRESENT')
+            mode = 'controls' if payload['evidence'].get('route') == 'controls' else 'visual'
+            combined = (type(readback.get('version')) is int and readback['version'] == 1
+                        and 'act' in readback.get('methods', [])
+                        and mode in readback.get('modes', []))
             state.take_for_action()
             params = {'observationId': payload['observationId'], 'candidate': control['candidate'],
                       'action': step['action']}
             if step['action'] == 'type':
                 params['text'] = step['text']
+            if combined:
+                params['readback'] = mode
             last_operation = uuid.uuid4().hex
-            receipt, _ = timing.call('action', lambda: invoke('act', params, last_operation))
-            measurements.append(dict(timing.last))
+            ticket = state.begin_read(target)
+            receipt, fresh = timing.call('action', lambda: invoke('act', params, last_operation))
+            measurements.append(dict(timing.last, includesObservation=combined))
             result = receipt.get('result', {})
-            if receipt.get('ok') is not True or result.get('state') not in ('verified', 'delivered-unverified'):
+            if (receipt.get('ok') is not True or result.get('dispatched') is False
+                    or result.get('state') not in ('verified', 'delivered-unverified')
+                    or result.get('operationId', last_operation) != last_operation):
                 # No more input, even if a later human inspection finds success.
                 return finish('BATCH_ACTION_STOPPED')
-            ticket = state.begin_read(target)
-            _, fresh = timing.call('observation', lambda: invoke('observe', {'target': target}, None))
-            measurements.append(dict(timing.last))
-            last_readback, after = state.accept_read(ticket, fresh)
+            if clock() - started >= budget_seconds:
+                return finish('BATCH_BUDGET_EXPIRED')
+            if combined:
+                if result.get('operationId') != last_operation or result.get('readback', {}).get('ok') is not True:
+                    return finish('BATCH_READBACK_FAILED')
+            else:
+                query = {'target': target}
+                if mode == 'controls':
+                    query['purpose'] = mode
+                _, fresh = timing.call('observation', lambda: invoke('observe', query, None))
+                measurements.append(dict(timing.last))
+                if clock() - started >= budget_seconds:
+                    return finish('BATCH_BUDGET_EXPIRED')
+            last_readback, after = state.accept_read(
+                ticket, fresh, mode=mode, previous=payload['observationId'],
+                operation=last_operation if combined else None)
             observed = _control(after, step['selector'])
-            if not observed or not all(observed.get(k) == v for k, v in step['expect'].items()):
+            if (after['evidence'].get('sameForeground') is False or not observed
+                    or not _matches(observed, step['expect'])):
                 return finish('BATCH_EFFECT_NOT_CONFIRMED')
             completed += 1
         return finish('BATCH_COMPLETED')

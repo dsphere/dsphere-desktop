@@ -6,7 +6,7 @@ Use this page only on Windows x64. The complete Skill supplies the one executabl
 
 Installed, configured, registered and connected are separate states; a successful file copy is not a running connection. Tool availability and reading this file do not prove configuration is complete.
 
-- First use with an installed Skill → [Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows keeps a stable connector outside the Skill. macOS uses the signed app bundle.
+- First use with an installed Skill → [Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows stages the matching connector outside the Skill and preserves older copies while in use. macOS uses the signed app bundle.
 - Skill update or relocation: [Skill installation and updates](skill-install-update.en.md), then steps 3–5 for the new location.
 - Tools missing, an empty instance list or no runtime: step 1, then step 5. An empty agent list in the install sheet offers Rescan/setup guidance, not browser-only task execution.
 - Failure at any step: report the actual error and step. Do not claim configured or prescribe a restart as a substitute.
@@ -28,7 +28,7 @@ The source branch produces unsigned developer packages; production signing and p
 
 ## 3. Register the Native host manually
 
-[Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows keeps a stable connector outside the Skill. macOS uses the signed app bundle.
+[Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows stages the matching connector outside the Skill and preserves older copies while in use. macOS uses the signed app bundle.
 
 ```powershell
 node scripts\verify-package.mjs --platform windows-x64
@@ -48,7 +48,7 @@ This writes only the current user's desktop host: the manifest `%LOCALAPPDATA%\d
 
 ## 4. Configure the MCP client manually
 
-[Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows keeps a stable connector outside the Skill. macOS uses the signed app bundle.
+[Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows stages the matching connector outside the Skill and preserves older copies while in use. macOS uses the signed app bundle.
 
 ## 5. Restart and verify read-only
 
@@ -68,7 +68,7 @@ The installed package contains one executable; runtime, driver and overlay proce
 
 ## Finish connecting an externally installed copy
 
-[Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows keeps a stable connector outside the Skill. macOS uses the signed app bundle. Complete local registration first. The browser confirms an existing host.
+[Outside-agent MCP setup](client-setup.en.md) covers installation, activation, repair and compatible upgrades. Use the returned stdio descriptor. Windows stages the matching connector outside the Skill and preserves older copies while in use. macOS uses the signed app bundle. Complete local registration first. The browser confirms an existing host.
 
 1. Run `integrations native-host prepare-connect`. This creates a local 24-hour request. Preparing again invalidates the old receipt.
 2. Reopen the browser side panel. Check the Desktop version, channel and folder in Finish connecting. Close the active session first. The person clicks Connect. The browser checks the package, account and answering runtime.

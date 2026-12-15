@@ -56,7 +56,7 @@ launch an application or use input to work around a refusal.
 
 ## Built-in Office operations
 
-Standard Windows x64 and macOS arm64 builds include Office. See [Mac prerequisites](capabilities.md#api-first-desktop-tasks). Check the connected catalog for
+Standard Windows x64 and macOS arm64 builds include Office. See [Mac prerequisites](capability-discovery.md#api-first-desktop-tasks). Check the connected catalog for
 `office.version == 1` before using it. Request local window consent
 without a provider. Only use disposable test documents. Probe `read-text` or
 `replace-text` and inspect with `office.text.inspect`. Supply the approved

@@ -1,0 +1,132 @@
+{
+  "group": "outlook",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "outlook-search": {
+        "required": {
+          "query": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "outlook-attachments": {
+        "required": {
+          "message": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "outlook-attachment": {
+        "required": {
+          "message": "String",
+          "attachment": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "outlook-draft": {
+        "required": {
+          "to": "String",
+          "subject": "String",
+          "body": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "outlook-reply-draft": {
+        "required": {
+          "message": "String",
+          "body": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "outlook-calendar": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "outlook-event": {
+        "required": {
+          "title": "String",
+          "start": "String",
+          "end": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

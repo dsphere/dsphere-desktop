@@ -1,13 +1,13 @@
 # DSphere Desktop — 规划桌面任务
 
-Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使用[前台对象操作](capabilities.md#foreground-object-operations)。在 macOS 上，前者操作访达，后者操作系统自带终端。需先授权辅助功能与屏幕录制，文件变更、有风险或无法判断的命令须在本机确认。先在已授权的桌面会话中观察前台窗口，在 `observe` 的参数中指定 `surface`。只有探测返回 `ui-automation` 且未派发时才使用当前界面候选。拒绝、目标变化或结果未知时不得换通道重试。
+Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使用[Explorer / Finder](capabilities/explorer.md) 和 [终端](capabilities/shell.md)。在 macOS 上，前者操作访达，后者操作系统自带终端。需先授权辅助功能与屏幕录制，文件变更、有风险或无法判断的命令须在本机确认。先在已授权的桌面会话中观察前台窗口，在 `observe` 的参数中指定 `surface`。只有探测返回 `ui-automation` 且未派发时才使用当前界面候选。拒绝、目标变化或结果未知时不得换通道重试。
 
 - 文件管理器返回最多 100 条记录。使用当前 `item` 引用选择、打开子目录、重命名、复制、移动或移至回收站。新建文件夹只接受单个名称。每次文件变更都需要本人单独确认。
 - 终端只读取焦点窗格的可见文字，支持翻页和选择唯一文本。确认提示符空闲后，以 `{"operation":"run","line":"echo hello"}` 提议一行命令。能力目录 `terminal.confirmation` 支持时，简单文本回显和列出的无参数目录查询无需再次确认。重定向、组合命令、变量展开、移动和删除仍需确认。遇到自定义别名或无法判断的环境，请标记 `dangerous: true`。核对回显后才提交。重新观察输出验证结果。不得用按键、粘贴或另开终端绕过确认。
 
-每个桌面任务都由你自己规划，并通过 `dsdesktop_` 工具逐步执行：每一步都先观察、再核验。字段级契约见[能力与结果真实性](capabilities.md)；数据规则见[数据与授权](data-and-consent.md)。
+每个桌面任务都由你自己规划，并通过 `dsdesktop_` 工具逐步执行：每一步都先观察、再核验。通过[能力索引](capability-index.md)只查阅本次任务所需的分组指南与命令契约。遵守[能力发现与结果核验](capability-discovery.md)和[数据与授权](data-and-consent.md)规则。
 
-同一任务的结果核验使用已获批的会话。普通观察和选择无需重复确认。当 `taskLaunch.available` 为真时，用户在外部代理发起桌面任务即授权本次主屏幕截取和输入，无需再次确认。发起前应说明证据接收方，授权最长 15 分钟，不包括额外应用控制。受信任的外部宿主也可以通过[一次性签名凭据](capabilities.md#trusted-outside-task-approval)证明用户已批准本次桌面任务。其他情况保留本机授权，禁止自行声明已批准。文件变更、有风险或无法判断的命令及其他危险操作仍需逐次确认。
+同一任务的结果核验使用已获批的会话。普通观察和选择无需重复确认。当 `taskLaunch.available` 为真时，用户在外部代理发起桌面任务即授权本次主屏幕截取和输入，无需再次确认。发起前应说明证据接收方，授权最长 15 分钟，不包括额外应用控制。受信任的外部宿主也可以通过[一次性签名凭据](capabilities/session.md#trusted-outside-task-approval)证明用户已批准本次桌面任务。其他情况保留本机授权，禁止自行声明已批准。文件变更、有风险或无法判断的命令及其他危险操作仍需逐次确认。
 
 ## 任务开始前
 
@@ -28,7 +28,7 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 
 ## 观察
 
-优先调用[系统和应用 API](capabilities.md#api-first-desktop-tasks)。当 `observe.apiFirst` 为真时，使用 `purpose:"utility"`、`purpose:"application"` 或对应的 `surface`。操作前确定没有适用的 API 才使用 `purpose:"controls"`，控件不足再单独请求截图。拒绝、超时、目标变更或结果不确定时停止，禁止换通路重试。下文说明普通图像观察。
+优先调用[系统和应用 API](capability-discovery.md#api-first-desktop-tasks)。当 `observe.apiFirst` 为真时，使用 `purpose:"utility"`、`purpose:"application"` 或对应的 `surface`。操作前确定没有适用的 API 才使用 `purpose:"controls"`，控件不足再单独请求截图。拒绝、超时、目标变更或结果不确定时停止，禁止换通路重试。下文说明普通图像观察。
 
 调用 `dsdesktop_read`，`method: "observe"`，传入会话 ID 和 `params: {"target": "<approved-target>"}`（`includeScreenshot` 可选）。它返回 `observationId`。桌面观察返回一张作为 MCP 图像块的主显示器 PNG，以及前台窗口的无障碍 `elements`：
 
@@ -40,12 +40,14 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 
 ## 动作：candidate 或坐标
 
+在 macOS 上，`accessibility.domain` 为 `native-window-content` 时，证据范围是前台窗口的原生控件，不含折叠菜单，也不授予截图权限。只有在该范围完整且已启用的具名 `AXTextField` 明确提供 `set_value` 时，才能指定 candidate 通过 `type` 替换单行文本。提供不含制表符、换行符的完整新值。每次写入后重新获取完整证据，逐字核对字段值。如果字段、焦点、身份、可写性或覆盖范围无法确认，立即停止。不带 candidate 的输入仍在当前选区插入。
+
 在 Windows 上，对可编辑字段指定 candidate 执行单行 `type` 会替换字段值。在光标处插入时，先确认焦点和选区，再执行不带 candidate 的 `type`。继续操作前核对新值。系统文件选择器中，即便路径清晰可见，无障碍接口仍可能返回空值。会话控制条挡住候选控件时会移到对侧，直接点击控制条上的坐标仍会被拒绝。
 
 调用 `dsdesktop_invoke`，`method: "act"`，传入会话 ID、网关层级的新的不透明 `operationId`，以及包含准确 `observationId` 的 `params`：
 
 - Candidate：`{action: "click", candidate}` 或 `{action: "type", candidate, text}`。当前 candidate 的标签、角色、状态和位置能确认是目标且已启用的控件时，优先使用它；`type` 需要该控件支持 `set_value`。Candidate 绑定到该次观察和前台窗口。不受支持、已禁用、不属于该窗口或已过期的 candidate 会被拒绝。
-- 坐标，取自当前图像：`click`（`x`、`y`，可选 `button`、`count`）、`drag`（`x`、`y`、`toX`、`toY`）、`scroll`（`x`、`y`、`direction`、`amount`）、`type`（向当前焦点输入 `text`，不会清空字段）、`key`（`key`、`modifiers`），以及用 `shortcut` `launcher` 打开可见的系统启动器。确切格式和取值范围见[能力说明](capabilities.md)。
+- 坐标，取自当前图像：`click`（`x`、`y`，可选 `button`、`count`）、`drag`（`x`、`y`、`toX`、`toY`）、`scroll`（`x`、`y`、`direction`、`amount`）、`type`（向当前焦点输入 `text`，不会清空字段）、`key`（`key`、`modifiers`），以及用 `shortcut` `launcher` 打开可见的系统启动器。确切格式和取值范围见[能力说明](capability-index.md)。
 - 不得把 candidate 与坐标、`button`/`count` 或拖动终点混用。被拒绝或结果不确定的 candidate 动作，不得自动改为坐标动作重试。
 
 每个动作都会消耗其观察；一次观察只在取得后的 `validForMs`（60 秒）内可用于动作。看图和决策超过这个时间时，重新观察并按新图像操作：`OBSERVATION_EXPIRED` 表示观察已过期，`OBSERVATION_STALE` 表示已被更新的观察取代或已被动作消耗。下一步动作前必须重新观察，并核对控件取值/状态和可见效果。坐标越界、显示几何变化或键盘焦点变化都会被拒绝。不包括其他显示器。不得猜测像素位置，也不得复用过期的 candidate。中间没有任何变化时，直接用已核验的动作后观察做下一步决策，不重复读取。

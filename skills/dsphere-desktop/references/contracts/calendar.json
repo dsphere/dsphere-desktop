@@ -1,0 +1,100 @@
+{
+  "group": "calendar",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "calendar-event": {
+        "required": {
+          "title": "String",
+          "start": "String",
+          "end": "String"
+        },
+        "optional": {
+          "location": "String",
+          "uid": "String",
+          "cancel": "bool"
+        },
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "calendar-list": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "calendar-add": {
+        "required": {
+          "title": "String",
+          "start": "String",
+          "end": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "reminders-list": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "reminder-add": {
+        "required": {
+          "title": "String"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

@@ -7,28 +7,28 @@
   },
   "files": {
     "SKILL.md": {
-      "canonical": "524361908c99ac5145289f72e9aae95bdc014696c68220bbab92d5a3afb946b9",
-      "shipped": "524361908c99ac5145289f72e9aae95bdc014696c68220bbab92d5a3afb946b9"
+      "canonical": "91d0e5957487a176c8ccadfea3eec69241870abff3da737bbae1f061f36b14e3",
+      "shipped": "91d0e5957487a176c8ccadfea3eec69241870abff3da737bbae1f061f36b14e3"
     },
     "agents/openai.yaml": {
       "canonical": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba",
       "shipped": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba"
     },
     "assets/build-provenance.json": {
-      "canonical": "f9a4782022cabc6d2e2268d610f385de7ab892e0cbf2806b97ef32bbbfe031ef",
-      "shipped": "f9a4782022cabc6d2e2268d610f385de7ab892e0cbf2806b97ef32bbbfe031ef"
+      "canonical": "11193019744c19d3abc2e8de2bcf10f6927f5af98a97b3041487df57bfc40a2d",
+      "shipped": "11193019744c19d3abc2e8de2bcf10f6927f5af98a97b3041487df57bfc40a2d"
     },
     "assets/native/macos-arm64/DSphere Desktop.app/Contents/CodeResources": {
-      "canonical": "23925d953c57788fc1c9972bb8902469c65fc99799e1bd17a7115f5b3a5cf5fa",
-      "shipped": "23925d953c57788fc1c9972bb8902469c65fc99799e1bd17a7115f5b3a5cf5fa"
+      "canonical": "69b794bc0ebc9452bbc9bd4425835a612a9308d487d2f06b0ef0bea287f70c0b",
+      "shipped": "69b794bc0ebc9452bbc9bd4425835a612a9308d487d2f06b0ef0bea287f70c0b"
     },
     "assets/native/macos-arm64/DSphere Desktop.app/Contents/Info.plist": {
-      "canonical": "71f969b7df19e16ac5dc41f843081fc82c4532b522969a4718841846c88559aa",
-      "shipped": "71f969b7df19e16ac5dc41f843081fc82c4532b522969a4718841846c88559aa"
+      "canonical": "ae6e7a392fdbcfacd2e412c608f326adcac07098931d54e1259d599f1ffc55eb",
+      "shipped": "ae6e7a392fdbcfacd2e412c608f326adcac07098931d54e1259d599f1ffc55eb"
     },
     "assets/native/macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop": {
-      "canonical": "2e471e1762724d9fb0576cba8e6819c216d0b3a72ffe39b09708126220ca847d",
-      "shipped": "2e471e1762724d9fb0576cba8e6819c216d0b3a72ffe39b09708126220ca847d"
+      "canonical": "1951c4f1057788558d83457d81a73a963a9ce4411568b7695254b94446d88846",
+      "shipped": "1951c4f1057788558d83457d81a73a963a9ce4411568b7695254b94446d88846"
     },
     "assets/native/macos-arm64/DSphere Desktop.app/Contents/Resources/AppIcon.icns": {
       "canonical": "7840b5c8ce5d570d1d75e0b0515d6b2f824b7a6739d3d6d6fa2fac4a8a4fa41b",
@@ -39,40 +39,280 @@
       "shipped": "cd43e6b842676d30aa745a84c22382ee68ed45046fb529bf4c11b3763366c569"
     },
     "assets/native/manifest.json": {
-      "canonical": "b2c8eb46949b5677dff97a125b9b609386304a1ca56271f884a86224a4f9e88e",
-      "shipped": "b2c8eb46949b5677dff97a125b9b609386304a1ca56271f884a86224a4f9e88e"
+      "canonical": "0e8de96b5ffd06b929f4670baffe348a50437520ff69012ce7eee9514e7d080b",
+      "shipped": "0e8de96b5ffd06b929f4670baffe348a50437520ff69012ce7eee9514e7d080b"
     },
     "references/capabilities.md": {
-      "canonical": "3ed5150ff405bc626fd132cef969f06b02bd6e8cb87bbc00b400da86c1f58db2",
-      "shipped": "3ed5150ff405bc626fd132cef969f06b02bd6e8cb87bbc00b400da86c1f58db2"
+      "canonical": "6c27e1d8782cdca44d05554436a9a3bf03863b6a393f37ee1e9141edaa7d94e1",
+      "shipped": "6c27e1d8782cdca44d05554436a9a3bf03863b6a393f37ee1e9141edaa7d94e1"
+    },
+    "references/capabilities/application.md": {
+      "canonical": "b7f3d090e4cd4c1c13ee940406fa6e70800f1a5b65501bd7dcd9a4f9a3c29dd8",
+      "shipped": "b7f3d090e4cd4c1c13ee940406fa6e70800f1a5b65501bd7dcd9a4f9a3c29dd8"
+    },
+    "references/capabilities/calendar.md": {
+      "canonical": "31b37e9787da067018dc038872560e5b17bbd866abf8430926e202c0023a44e7",
+      "shipped": "31b37e9787da067018dc038872560e5b17bbd866abf8430926e202c0023a44e7"
+    },
+    "references/capabilities/clipboard.md": {
+      "canonical": "29efbe87af419413c9af75fd864d0225ad4bd90707982c379160a42903316473",
+      "shipped": "29efbe87af419413c9af75fd864d0225ad4bd90707982c379160a42903316473"
+    },
+    "references/capabilities/devices.md": {
+      "canonical": "917c4463b54b4651e8f6736a17ce3d7774c7f3a9151a1c8f8e5b835c3bf83568",
+      "shipped": "917c4463b54b4651e8f6736a17ce3d7774c7f3a9151a1c8f8e5b835c3bf83568"
+    },
+    "references/capabilities/documents.md": {
+      "canonical": "f6b03e2acb818c0bdcd4cd46b6747210ad1af1394c648e7448628e0b2712db86",
+      "shipped": "f6b03e2acb818c0bdcd4cd46b6747210ad1af1394c648e7448628e0b2712db86"
+    },
+    "references/capabilities/excel.md": {
+      "canonical": "a60489fe95bb1d4d2e0ecdb5602044866bf5c8fe6059babc81c47ed33723e92a",
+      "shipped": "a60489fe95bb1d4d2e0ecdb5602044866bf5c8fe6059babc81c47ed33723e92a"
+    },
+    "references/capabilities/explorer.md": {
+      "canonical": "d0f8c8b1e79cc427d2c20aac5f872e975460339d5976d57a346da250069cb088",
+      "shipped": "d0f8c8b1e79cc427d2c20aac5f872e975460339d5976d57a346da250069cb088"
+    },
+    "references/capabilities/feishu.md": {
+      "canonical": "1fcec6f728bcc5dfc2b160f9f5c2a8363e218f87de4629210f7a724c9a8d3166",
+      "shipped": "1fcec6f728bcc5dfc2b160f9f5c2a8363e218f87de4629210f7a724c9a8d3166"
+    },
+    "references/capabilities/filesystem.md": {
+      "canonical": "4df3dc8afb2fbff25c9c217a3eda800eda32fd20312b82d3f90b397cee8dec79",
+      "shipped": "4df3dc8afb2fbff25c9c217a3eda800eda32fd20312b82d3f90b397cee8dec79"
+    },
+    "references/capabilities/keyboard-mouse.md": {
+      "canonical": "ab803f226da7d3063a62f185f3343ad328c4d62ccba531d5ecb435d831b2895d",
+      "shipped": "ab803f226da7d3063a62f185f3343ad328c4d62ccba531d5ecb435d831b2895d"
+    },
+    "references/capabilities/mail.md": {
+      "canonical": "0028c37cb8193c8d94a2b7e7d23cc1129066c3060b6043e2aae8b2c5aa8b7745",
+      "shipped": "0028c37cb8193c8d94a2b7e7d23cc1129066c3060b6043e2aae8b2c5aa8b7745"
+    },
+    "references/capabilities/media.md": {
+      "canonical": "4e1cc76b954631c1990aec6ef88ee5c31f9a37b4c92b37dc4965897de478e3d8",
+      "shipped": "4e1cc76b954631c1990aec6ef88ee5c31f9a37b4c92b37dc4965897de478e3d8"
+    },
+    "references/capabilities/native.md": {
+      "canonical": "c3df20c3d9a8631b9aaad7e7f5d41d2082f747caa0b56e5f0cef7a4300b7614d",
+      "shipped": "c3df20c3d9a8631b9aaad7e7f5d41d2082f747caa0b56e5f0cef7a4300b7614d"
+    },
+    "references/capabilities/network.md": {
+      "canonical": "2bee902215e4f85829e03c36dc3689e91c0e4ea07a00cd7fcae26ca82d06c439",
+      "shipped": "2bee902215e4f85829e03c36dc3689e91c0e4ea07a00cd7fcae26ca82d06c439"
+    },
+    "references/capabilities/observation.md": {
+      "canonical": "64a66f56b894c77c9021734839b20fb87023e432c476af786445c85c8b801082",
+      "shipped": "64a66f56b894c77c9021734839b20fb87023e432c476af786445c85c8b801082"
+    },
+    "references/capabilities/office.md": {
+      "canonical": "3503fa746863d042bb3adb40db4a960a2fed97ee5eb7000c3b008d8f391e9a48",
+      "shipped": "3503fa746863d042bb3adb40db4a960a2fed97ee5eb7000c3b008d8f391e9a48"
+    },
+    "references/capabilities/outlook.md": {
+      "canonical": "6235feb6170a058080b59926e97138fde2b1500182ad00cb3bf69eca131cad10",
+      "shipped": "6235feb6170a058080b59926e97138fde2b1500182ad00cb3bf69eca131cad10"
+    },
+    "references/capabilities/pdf.md": {
+      "canonical": "bc25dfd9e73122f623dc2b5a8724efc2d669f9ba872f3e9fd22d85cfaaeeb2d2",
+      "shipped": "bc25dfd9e73122f623dc2b5a8724efc2d669f9ba872f3e9fd22d85cfaaeeb2d2"
+    },
+    "references/capabilities/personal.md": {
+      "canonical": "f0e273d4f5fec51a528655b0908aba1ebda576bf9fcb6851d9e8372c0968fc10",
+      "shipped": "f0e273d4f5fec51a528655b0908aba1ebda576bf9fcb6851d9e8372c0968fc10"
+    },
+    "references/capabilities/powerpoint.md": {
+      "canonical": "7dd89b00c4506edff28f93edd37a08b71dab9b3645b9e55e315296c5afc92419",
+      "shipped": "7dd89b00c4506edff28f93edd37a08b71dab9b3645b9e55e315296c5afc92419"
+    },
+    "references/capabilities/recovery.md": {
+      "canonical": "40b4a2e96c258bd696b5197625d219fc06dc3adc9106841b86d4efa3c7ef7b1b",
+      "shipped": "40b4a2e96c258bd696b5197625d219fc06dc3adc9106841b86d4efa3c7ef7b1b"
+    },
+    "references/capabilities/session.md": {
+      "canonical": "6d70fad4526703bfdfed0abfbd863e7d687623ad0907d9256bfef355bef26c53",
+      "shipped": "6d70fad4526703bfdfed0abfbd863e7d687623ad0907d9256bfef355bef26c53"
+    },
+    "references/capabilities/shell.md": {
+      "canonical": "f8edff0d0e3b533a20d1167625c3c65193023bdca5235e400a65a3705832947c",
+      "shipped": "f8edff0d0e3b533a20d1167625c3c65193023bdca5235e400a65a3705832947c"
+    },
+    "references/capabilities/system.md": {
+      "canonical": "c34b2656add40a4d20fcbd2ef91a18465dafd49650a86ca1bdeac95a49c21a1f",
+      "shipped": "c34b2656add40a4d20fcbd2ef91a18465dafd49650a86ca1bdeac95a49c21a1f"
+    },
+    "references/capabilities/windows.md": {
+      "canonical": "c6c1d1ab617e381c004e200969df8e5672e281d3a0eb0ea241e57db0cff53038",
+      "shipped": "c6c1d1ab617e381c004e200969df8e5672e281d3a0eb0ea241e57db0cff53038"
+    },
+    "references/capabilities/word.md": {
+      "canonical": "2ad39fc31dee1058047a95b0753fc481b9f5d1a4b197aefd269a6436745328b4",
+      "shipped": "2ad39fc31dee1058047a95b0753fc481b9f5d1a4b197aefd269a6436745328b4"
+    },
+    "references/capabilities/workflows.md": {
+      "canonical": "1b8d4b8d980d36edb9777da4c17f828b397c54326d029c5a0c6df89422c8ac40",
+      "shipped": "1b8d4b8d980d36edb9777da4c17f828b397c54326d029c5a0c6df89422c8ac40"
+    },
+    "references/capability-discovery.md": {
+      "canonical": "1ad27f975b565ac670ab37c294ab2172f4560a25b8b776e77cfebe058b84564d",
+      "shipped": "1ad27f975b565ac670ab37c294ab2172f4560a25b8b776e77cfebe058b84564d"
+    },
+    "references/capability-index.md": {
+      "canonical": "a24d4ce9dc167c6ac0dfddd5c62170e8875720c67bb9d168381b8e70172dd87c",
+      "shipped": "a24d4ce9dc167c6ac0dfddd5c62170e8875720c67bb9d168381b8e70172dd87c"
     },
     "references/client-setup.en.md": {
-      "canonical": "b89a045b983e2a43b4e5bfa76c38f8a13d14c08954d2cd1711952875b1343656",
-      "shipped": "b89a045b983e2a43b4e5bfa76c38f8a13d14c08954d2cd1711952875b1343656"
+      "canonical": "a67282fa7dd04b4297fb3de0d5c6ce0a1b07f3b3a8af2a27da19edff1be2f96a",
+      "shipped": "a67282fa7dd04b4297fb3de0d5c6ce0a1b07f3b3a8af2a27da19edff1be2f96a"
     },
     "references/client-setup.zh-CN.md": {
-      "canonical": "33b76e8c71ec2d2ae68a696dfc3c51d3a42879c8fd76c7a122b38c19eacfc5d9",
-      "shipped": "33b76e8c71ec2d2ae68a696dfc3c51d3a42879c8fd76c7a122b38c19eacfc5d9"
+      "canonical": "dd8a72169942325d3312d2bfb9fbdc775b869ef9a08a9580f31edfadb63a989f",
+      "shipped": "dd8a72169942325d3312d2bfb9fbdc775b869ef9a08a9580f31edfadb63a989f"
     },
     "references/client-state.md": {
-      "canonical": "a0e8140173957b51f4bc6d6846cee58f26d8209a7c78492ce45578c690b9dfad",
-      "shipped": "a0e8140173957b51f4bc6d6846cee58f26d8209a7c78492ce45578c690b9dfad"
+      "canonical": "c0b72431fbc84eca295aa4cf006a54df1280c3843cf20d3b24b8995e80e21a0d",
+      "shipped": "c0b72431fbc84eca295aa4cf006a54df1280c3843cf20d3b24b8995e80e21a0d"
+    },
+    "references/contracts/application.json": {
+      "canonical": "e201389ae93abd52bcae38ceff4310a5a31144f494be43cb0f1d2ad8191ab750",
+      "shipped": "e201389ae93abd52bcae38ceff4310a5a31144f494be43cb0f1d2ad8191ab750"
+    },
+    "references/contracts/calendar.json": {
+      "canonical": "eecf03a6bcd03fb6d2a2337aabdf51962932302289fb09904432490919ae34e9",
+      "shipped": "eecf03a6bcd03fb6d2a2337aabdf51962932302289fb09904432490919ae34e9"
+    },
+    "references/contracts/clipboard.json": {
+      "canonical": "b8ad7cf9a3f705ccd7ddc56498237b78bb69719d48606e30247c453ea0d9e97a",
+      "shipped": "b8ad7cf9a3f705ccd7ddc56498237b78bb69719d48606e30247c453ea0d9e97a"
+    },
+    "references/contracts/devices.json": {
+      "canonical": "96d029e0f5bdfc0a3bdb202767e8ec438dbc18786f91a3c5589df398c78873fb",
+      "shipped": "96d029e0f5bdfc0a3bdb202767e8ec438dbc18786f91a3c5589df398c78873fb"
+    },
+    "references/contracts/documents.json": {
+      "canonical": "18b0a5d0079dda3e0f2e92b39f2c524da68769a0d80ba1aae7f8dee9a3caca2e",
+      "shipped": "18b0a5d0079dda3e0f2e92b39f2c524da68769a0d80ba1aae7f8dee9a3caca2e"
+    },
+    "references/contracts/excel.json": {
+      "canonical": "9258dfb2eac92153cbf5ff229cc00dcef4070927c165cf77518020da15d1d2e5",
+      "shipped": "9258dfb2eac92153cbf5ff229cc00dcef4070927c165cf77518020da15d1d2e5"
+    },
+    "references/contracts/explorer.json": {
+      "canonical": "c40f39610f64c056893356b15731b197bdb6f874a7fcbc4a0b7615e3afd859e2",
+      "shipped": "c40f39610f64c056893356b15731b197bdb6f874a7fcbc4a0b7615e3afd859e2"
+    },
+    "references/contracts/feishu.json": {
+      "canonical": "f884235d5f629f7bdbf85042fba4dc20be0790faef6f7bc8253896e1f85e7774",
+      "shipped": "f884235d5f629f7bdbf85042fba4dc20be0790faef6f7bc8253896e1f85e7774"
+    },
+    "references/contracts/filesystem.json": {
+      "canonical": "dbea5fac8d90151eb05568cd3eb0233cb8b51120463e8ba011cafafc972f4674",
+      "shipped": "dbea5fac8d90151eb05568cd3eb0233cb8b51120463e8ba011cafafc972f4674"
+    },
+    "references/contracts/keyboard-mouse.json": {
+      "canonical": "812d3d749591d9be3993eff783d443ab2332d08a1b65f8f39b0c3554cd1082ea",
+      "shipped": "812d3d749591d9be3993eff783d443ab2332d08a1b65f8f39b0c3554cd1082ea"
+    },
+    "references/contracts/mail.json": {
+      "canonical": "7da8783d59e51e38877bb15736b7a3dc06490b6391ad08dc640cbd4310f96219",
+      "shipped": "7da8783d59e51e38877bb15736b7a3dc06490b6391ad08dc640cbd4310f96219"
+    },
+    "references/contracts/media.json": {
+      "canonical": "d0f681de7cf60bc63b0da6bca2e284d7328bbe5cccb9923c6ac96730de7a97ba",
+      "shipped": "d0f681de7cf60bc63b0da6bca2e284d7328bbe5cccb9923c6ac96730de7a97ba"
+    },
+    "references/contracts/native.json": {
+      "canonical": "729f7c04be003edfcf55a589fa5d4bdd5e6461ab64ca016cab3a2fc7f6c0e8a0",
+      "shipped": "729f7c04be003edfcf55a589fa5d4bdd5e6461ab64ca016cab3a2fc7f6c0e8a0"
+    },
+    "references/contracts/network.json": {
+      "canonical": "662e2b4685b44b79142811d411955248c60475699c27f678a82b3bc84c666fb5",
+      "shipped": "662e2b4685b44b79142811d411955248c60475699c27f678a82b3bc84c666fb5"
+    },
+    "references/contracts/observation.json": {
+      "canonical": "170144ca6dc5052147fdb139bc9865778381c4ced3d9fac8a6a7c2b63f52a451",
+      "shipped": "170144ca6dc5052147fdb139bc9865778381c4ced3d9fac8a6a7c2b63f52a451"
+    },
+    "references/contracts/office.json": {
+      "canonical": "ffc9dd0a696d22c504af19a0d08779dec3283590991a47a85011ab93bf6d9fc8",
+      "shipped": "ffc9dd0a696d22c504af19a0d08779dec3283590991a47a85011ab93bf6d9fc8"
+    },
+    "references/contracts/outlook.json": {
+      "canonical": "1327c2734d97d7fdadd360f8447d606581bb11b5c0d042108133145d14f96406",
+      "shipped": "1327c2734d97d7fdadd360f8447d606581bb11b5c0d042108133145d14f96406"
+    },
+    "references/contracts/pdf.json": {
+      "canonical": "27debd2e1ddc934f5afe1e8841471c1f713054bf291dd34b5c0d901de776a64e",
+      "shipped": "27debd2e1ddc934f5afe1e8841471c1f713054bf291dd34b5c0d901de776a64e"
+    },
+    "references/contracts/personal.json": {
+      "canonical": "038f03ac33eeb667c33022e965be458ae2c0390a7327b7372b08a2ebfa843a37",
+      "shipped": "038f03ac33eeb667c33022e965be458ae2c0390a7327b7372b08a2ebfa843a37"
+    },
+    "references/contracts/powerpoint.json": {
+      "canonical": "5ed3cf5795820c3c1bd82c41fd57bf64b654c2ef29db2dd601fad3fa9d73e10e",
+      "shipped": "5ed3cf5795820c3c1bd82c41fd57bf64b654c2ef29db2dd601fad3fa9d73e10e"
+    },
+    "references/contracts/recovery.json": {
+      "canonical": "a330697e7da172e3906ed13e0bbd919d4b61fb4822dc5345b61b40368394be1b",
+      "shipped": "a330697e7da172e3906ed13e0bbd919d4b61fb4822dc5345b61b40368394be1b"
+    },
+    "references/contracts/session.json": {
+      "canonical": "1527505253218c0db914f7473e2e1d3a0599419ce3f9138f65377bc8012f84ad",
+      "shipped": "1527505253218c0db914f7473e2e1d3a0599419ce3f9138f65377bc8012f84ad"
+    },
+    "references/contracts/shell.json": {
+      "canonical": "3f86f1af28c4e7c4e5c6027935b01b8652f68c002c0fcc9bf32e5b72aa49b290",
+      "shipped": "3f86f1af28c4e7c4e5c6027935b01b8652f68c002c0fcc9bf32e5b72aa49b290"
+    },
+    "references/contracts/system.json": {
+      "canonical": "1ec6a1fa41a9e484e9f8d0528f26bc8227b2d5782a430935cee3c7bbb9401c08",
+      "shipped": "1ec6a1fa41a9e484e9f8d0528f26bc8227b2d5782a430935cee3c7bbb9401c08"
+    },
+    "references/contracts/windows.json": {
+      "canonical": "5f521f51fe16fa35c111945c7f2f0dd75bc0dc89c89baaaf2e53442ed8ad2ea1",
+      "shipped": "5f521f51fe16fa35c111945c7f2f0dd75bc0dc89c89baaaf2e53442ed8ad2ea1"
+    },
+    "references/contracts/word.json": {
+      "canonical": "db2974f7864d0e7aa610cdd199c978599d553cd3bd13e24306cf4cad923d4c21",
+      "shipped": "db2974f7864d0e7aa610cdd199c978599d553cd3bd13e24306cf4cad923d4c21"
+    },
+    "references/contracts/workflows.json": {
+      "canonical": "81bab3be73444929859a1f4f079f2d55b43bf9a8eb41550e64376b8856d6e192",
+      "shipped": "81bab3be73444929859a1f4f079f2d55b43bf9a8eb41550e64376b8856d6e192"
     },
     "references/data-and-consent.md": {
       "canonical": "43d0b5c07b0daaf7120ee2d4167d388cfbcbb43e6acaf28cc8f0d61e04e0ba5e",
       "shipped": "43d0b5c07b0daaf7120ee2d4167d388cfbcbb43e6acaf28cc8f0d61e04e0ba5e"
     },
     "references/desktop-automation.en.md": {
-      "canonical": "7bbff630cfd9e248f3c7834cf9c439e76130ded96fe1d5193ed4777d08058d0d",
-      "shipped": "7bbff630cfd9e248f3c7834cf9c439e76130ded96fe1d5193ed4777d08058d0d"
+      "canonical": "745b047ae75a174e8b4d682fc67615546802fbc948d507fbe0f2d98ca7df094c",
+      "shipped": "745b047ae75a174e8b4d682fc67615546802fbc948d507fbe0f2d98ca7df094c"
     },
     "references/desktop-automation.zh-CN.md": {
-      "canonical": "666b621e67a45be4a8cfd4a02c37631be5688690bb85c1e2aad4ea9c1bc0441d",
-      "shipped": "666b621e67a45be4a8cfd4a02c37631be5688690bb85c1e2aad4ea9c1bc0441d"
+      "canonical": "4108270a6ec72820613dc0a88e1cd6d988339adcc22e58d55873012b3a5acde4",
+      "shipped": "4108270a6ec72820613dc0a88e1cd6d988339adcc22e58d55873012b3a5acde4"
     },
     "references/documentation-memory.md": {
-      "canonical": "547e12351f00a0d652cdbcfb7c3c00acf4ad4d089a54f81a2e8121fe2b7bea49",
-      "shipped": "547e12351f00a0d652cdbcfb7c3c00acf4ad4d089a54f81a2e8121fe2b7bea49"
+      "canonical": "dc2f9e720bd1fbc164022b7d9ae0396cc12e0c366aca1b1b860637a5636d9d06",
+      "shipped": "dc2f9e720bd1fbc164022b7d9ae0396cc12e0c366aca1b1b860637a5636d9d06"
+    },
+    "references/examples/office.md": {
+      "canonical": "29e958e93e22fc442560d2c03137d933309a75e6fcbe1b170f9891053d91ce3d",
+      "shipped": "29e958e93e22fc442560d2c03137d933309a75e6fcbe1b170f9891053d91ce3d"
+    },
+    "references/guidance/accounts.md": {
+      "canonical": "1e1e208ea9b446754a1c1a38376aa8e3376c75da7eede2d501b2157181ee3282",
+      "shipped": "1e1e208ea9b446754a1c1a38376aa8e3376c75da7eede2d501b2157181ee3282"
+    },
+    "references/guidance/timing.md": {
+      "canonical": "6d899e6de98b20498356696c4f40b11d1de626aa66d0011a83ad74c9e2eb7396",
+      "shipped": "6d899e6de98b20498356696c4f40b11d1de626aa66d0011a83ad74c9e2eb7396"
+    },
+    "references/guidance/utility.md": {
+      "canonical": "de1df1c17f40c7a96e9ee36977571da39e8d08a38b46a223f2539dbfb9ef1bf6",
+      "shipped": "de1df1c17f40c7a96e9ee36977571da39e8d08a38b46a223f2539dbfb9ef1bf6"
     },
     "references/guide.en.md": {
       "canonical": "5b7b5a7a9cc26e49a8cc964975c7c10ecdf840bc7de35f9937321948b883e954",
@@ -87,24 +327,24 @@
       "shipped": "6235ae4cd0a869b6acb240176c8b9fa3878f47acb6662960a7a8954ed4d9b524"
     },
     "references/readiness.md": {
-      "canonical": "75d8c9a685ac9e62af4ea154911a43a1537eb524560eb6a9f69d61e0c5927e14",
-      "shipped": "75d8c9a685ac9e62af4ea154911a43a1537eb524560eb6a9f69d61e0c5927e14"
+      "canonical": "3615733363ddbda5ef15db4d88a039d53876e553452085c2f22d786e1d2fcc0b",
+      "shipped": "3615733363ddbda5ef15db4d88a039d53876e553452085c2f22d786e1d2fcc0b"
     },
     "references/setup-macos.en.md": {
-      "canonical": "d773e692d84eadbb78220245007f50d8285f94ec73ad797fafa6b74ec569eafe",
-      "shipped": "d773e692d84eadbb78220245007f50d8285f94ec73ad797fafa6b74ec569eafe"
+      "canonical": "263e411bbcbf71ef7629e35f01fa405ccf75dfb650e6248ab5d66b869fd2c833",
+      "shipped": "263e411bbcbf71ef7629e35f01fa405ccf75dfb650e6248ab5d66b869fd2c833"
     },
     "references/setup-macos.zh-CN.md": {
-      "canonical": "1cbec3e1ad6483ef7caefcc33f748371cfd3581bea3015b621ca7442f59455d9",
-      "shipped": "1cbec3e1ad6483ef7caefcc33f748371cfd3581bea3015b621ca7442f59455d9"
+      "canonical": "c6285d2367bc43b37c8f49f8c58206af4e66fd9fc9147f0bf8b565f9ba58deca",
+      "shipped": "c6285d2367bc43b37c8f49f8c58206af4e66fd9fc9147f0bf8b565f9ba58deca"
     },
     "references/setup-windows.en.md": {
-      "canonical": "1995da6965cfaf7ad35864cf99251b1cfcbf63a348b2c9547a559dd03ee0d3a9",
-      "shipped": "1995da6965cfaf7ad35864cf99251b1cfcbf63a348b2c9547a559dd03ee0d3a9"
+      "canonical": "3f57677b5a4ff2de8baa889f3c9304f3fb423fa98423a6ce95f342b89ba86f13",
+      "shipped": "3f57677b5a4ff2de8baa889f3c9304f3fb423fa98423a6ce95f342b89ba86f13"
     },
     "references/setup-windows.zh-CN.md": {
-      "canonical": "3ffcab168ce974c08db2543ed7ca869277cff61f28891f553df785934ecfeaf1",
-      "shipped": "3ffcab168ce974c08db2543ed7ca869277cff61f28891f553df785934ecfeaf1"
+      "canonical": "25d24485bb28e717dbc5a2bf4bfe66c3d7edca0c9284207ca712509f7eadd883",
+      "shipped": "25d24485bb28e717dbc5a2bf4bfe66c3d7edca0c9284207ca712509f7eadd883"
     },
     "references/skill-install-update.en.md": {
       "canonical": "a20bbcc6aae6049eeed5a42f8be4ec22e431335222764e4e1e65e57932fbe682",
@@ -115,20 +355,20 @@
       "shipped": "fd37dc1d1f906b1974ba5e4dc21d7e2b4372e3c0aafe18a6c733660bc461cc59"
     },
     "references/windows-automation.md": {
-      "canonical": "ba5ebcab9f2dabde44ec8ca7cd03f5924b75f73a49fa2d720bca897878945ed2",
-      "shipped": "ba5ebcab9f2dabde44ec8ca7cd03f5924b75f73a49fa2d720bca897878945ed2"
+      "canonical": "9f0bab5d5bc7f1348cfdcdd1380093097c71094da4bdf08377fe7d83e41dbf71",
+      "shipped": "9f0bab5d5bc7f1348cfdcdd1380093097c71094da4bdf08377fe7d83e41dbf71"
     },
     "references/workflows.md": {
       "canonical": "484c9eae1a621ae7242a3b5c9c6c00ec5f55888d60ebfaf36185392708130893",
       "shipped": "484c9eae1a621ae7242a3b5c9c6c00ec5f55888d60ebfaf36185392708130893"
     },
     "scripts/checked_actions.py": {
-      "canonical": "ad2600d9fcf761ccb407ad29340761eb04287ca93186b15c871a2ef849e66087",
-      "shipped": "ad2600d9fcf761ccb407ad29340761eb04287ca93186b15c871a2ef849e66087"
+      "canonical": "452c86137d5c5b8dea3c29c571c01199906edf1f554ba37ccdd6a89041d970af",
+      "shipped": "452c86137d5c5b8dea3c29c571c01199906edf1f554ba37ccdd6a89041d970af"
     },
     "scripts/client_state.py": {
-      "canonical": "bc03272fdcb8a84eb22e9a9dc9ec41e42783171b905503f0819d2763bb14ee43",
-      "shipped": "bc03272fdcb8a84eb22e9a9dc9ec41e42783171b905503f0819d2763bb14ee43"
+      "canonical": "834bd9dd27ec88d018dca8e12ec2720ee6841241bda5b4223fddbdfed3fe73b6",
+      "shipped": "834bd9dd27ec88d018dca8e12ec2720ee6841241bda5b4223fddbdfed3fe73b6"
     },
     "scripts/hybrid_workflow.py": {
       "canonical": "5598a78894b5b307f48412be43028f0313875ec66f7987ccc06c499d524c6f37",
@@ -143,16 +383,12 @@
       "shipped": "7710d4747c4f18406307b4c4f75b04d468795c3c69c80e3552f6768b014f76b7"
     },
     "scripts/setup-mcp.mjs": {
-      "canonical": "2888f03bc51f905f383b0383efbf1fc80f06c6db67a53090d2974ca4cee99371",
-      "shipped": "2888f03bc51f905f383b0383efbf1fc80f06c6db67a53090d2974ca4cee99371"
+      "canonical": "04ca6c60ede8e8edcb165ef913fce5d1d81c3811f0af2dd8626dc78c790eacf3",
+      "shipped": "04ca6c60ede8e8edcb165ef913fce5d1d81c3811f0af2dd8626dc78c790eacf3"
     },
     "scripts/verify-package.mjs": {
       "canonical": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357",
       "shipped": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357"
-    },
-    "assets/native/windows-x64/dsphere-desktop.exe": {
-      "canonical": "a525de5d757883357c021f1db283db7b34469298fe4bbc9d1280201cea93f2e7",
-      "shipped": "a525de5d757883357c021f1db283db7b34469298fe4bbc9d1280201cea93f2e7"
     }
   }
 }

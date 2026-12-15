@@ -1,0 +1,11 @@
+{
+  "group": "shell",
+  "methods": {},
+  "surface": "terminal",
+  "operations": [
+    "select-text",
+    "page-up",
+    "page-down",
+    "run"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "group": "media",
+  "methods": {},
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "image": {
+        "required": {},
+        "optional": {
+          "crop": "[u32; 4]",
+          "resize": "[u32; 2]",
+          "quality": "u8"
+        },
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "image-ocr": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "audio-record": {
+        "required": {
+          "seconds": "u8"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "review"
+      },
+      "audio-play": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "audio-transcribe": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      }
+    }
+  }
+}

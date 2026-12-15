@@ -1,0 +1,75 @@
+{
+  "group": "excel",
+  "methods": {
+    "excel.range.inspect": "dsdesktop_read",
+    "excel.range.reconcile": "dsdesktop_invoke",
+    "excel.range.replace": "dsdesktop_invoke"
+  },
+  "utility": {
+    "method": "act",
+    "action": "utility",
+    "scope": "desktop",
+    "roots": [
+      "Downloads",
+      "Documents",
+      "Desktop"
+    ],
+    "commands": {
+      "csv-read": {
+        "required": {},
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              1,
+              1
+            ],
+            "output": false
+          }
+        },
+        "confirmation": "review"
+      },
+      "csv-export": {
+        "required": {
+          "rows": "Vec<Vec<Value>>"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "session-without-inputs"
+      },
+      "workbook": {
+        "required": {
+          "sheets": "Vec<Sheet>"
+        },
+        "optional": {},
+        "files": {
+          "default": {
+            "inputs": [
+              0,
+              0
+            ],
+            "output": true
+          }
+        },
+        "confirmation": "session-without-inputs"
+      }
+    }
+  },
+  "Sheet": {
+    "required": {
+      "name": "String",
+      "rows": "Vec<Vec<Value>>"
+    },
+    "optional": {
+      "table": "bool"
+    }
+  }
+}

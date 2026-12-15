@@ -1,5 +1,9 @@
 # Transition readiness for external clients
 
+On macOS, when the catalog advertises `observe.waitForForegroundMs.controlsInitialDefault`, a desktop `purpose: "controls"` read can wait up to 200 ms for an initially unknown foreground. A known window proceeds immediately. Set `waitForForegroundMs: 0` for an immediate check. This default only resolves the initial identity. A gap or discarded read breaks `sameForeground` even if the original window returns. Stop dependent actions and verify the target afresh. Never act on an unknown foreground.
+
+For a pending foreground change on desktop, set `waitForForegroundMs` (up to 3000) on a purpose-based observation. Within the wait budget the runtime may discard up to two reads if the foreground window changed on the same display. It never resends an action. On Windows, `wait-for-element` and `wait-for-window` subscribe to structure changes and query one exact label. Require a unique match, then observe afresh before acting.
+
 After an action, take one immediate full observation and check the intended
 postcondition. A delivered receipt or an elapsed delay is not readiness. Use
 fresh image/control evidence; partial AX can still prove the condition. A
