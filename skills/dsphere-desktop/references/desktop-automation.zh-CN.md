@@ -1,6 +1,13 @@
 # DSphere Desktop — 规划桌面任务
 
+Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使用[前台对象操作](capabilities.md#foreground-object-operations)。在 macOS 上，前者操作访达，后者操作系统自带终端。需先授权辅助功能与屏幕录制，文件变更、有风险或无法判断的命令须在本机确认。先在已授权的桌面会话中观察前台窗口，在 `observe` 的参数中指定 `surface`。只有探测返回 `ui-automation` 且未派发时才使用当前界面候选。拒绝、目标变化或结果未知时不得换通道重试。
+
+- 文件管理器返回最多 100 条记录。使用当前 `item` 引用选择、打开子目录、重命名、复制、移动或移至回收站。新建文件夹只接受单个名称。每次文件变更都需要本人单独确认。
+- 终端只读取焦点窗格的可见文字，支持翻页和选择唯一文本。确认提示符空闲后，以 `{"operation":"run","line":"echo hello"}` 提议一行命令。能力目录 `terminal.confirmation` 支持时，简单文本回显和列出的无参数目录查询无需再次确认。重定向、组合命令、变量展开、移动和删除仍需确认。遇到自定义别名或无法判断的环境，请标记 `dangerous: true`。核对回显后才提交。重新观察输出验证结果。不得用按键、粘贴或另开终端绕过确认。
+
 每个桌面任务都由你自己规划，并通过 `dsdesktop_` 工具逐步执行：每一步都先观察、再核验。字段级契约见[能力与结果真实性](capabilities.md)；数据规则见[数据与授权](data-and-consent.md)。
+
+同一任务的结果核验使用已获批的会话。普通观察和选择无需重复确认。当 `taskLaunch.available` 为真时，用户在外部代理发起桌面任务即授权本次主屏幕截取和输入，无需再次确认。发起前应说明证据接收方，授权最长 15 分钟，不包括额外应用控制。受信任的外部宿主也可以通过[一次性签名凭据](capabilities.md#trusted-outside-task-approval)证明用户已批准本次桌面任务。其他情况保留本机授权，禁止自行声明已批准。文件变更、有风险或无法判断的命令及其他危险操作仍需逐次确认。
 
 ## 任务开始前
 
@@ -12,14 +19,16 @@
 ## 申请会话与授权
 
 1. 调用 `dsdesktop_invoke`，`method: "session.request"`，`params: {"scope": "desktop", "provider": "<actual-provider-id>"}`；可选的 `reason` 为不超过 500 个字符的纯文本。`provider` 写证据的实际去向；只有确实在本机推理时才省略。旧客户端默认 scope 为 `windows`，因此始终显式写明。
-2. 在 Windows 和 macOS 上，等待用户在顶部控制栏选择是（Yes）或否（No）。Yes 仅授权栏中显示的范围和证据接收方，有效期为 15 分钟。选择 No、按 Escape 或 60 秒未响应均拒绝请求。接管和停止按钮仅在授权后显示。以前保存的桌面授权在撤销前仍可能生效。禁止自行批准。申请窗口权限前，请用户将目标窗口置于前台。只有需要将获批窗口切换到前台时才申请 `foreground: true`。
+2. 若出现授权提示，等待用户在顶部控制栏选择是（Yes）或否（No）。Yes 仅授权栏中显示的范围和证据接收方，有效期为 15 分钟。选择 No、按 Escape 或 60 秒未响应均拒绝请求。接管和停止按钮仅在授权后显示。以前保存的桌面授权在撤销前仍可能生效。禁止自行批准。申请窗口权限前，请用户将目标窗口置于前台。只有需要将获批窗口切换到前台时才申请 `foreground: true`。
 3. 保留返回的 `sessionId` 和不透明的 target ID。
 
-`desktop` 范围（可视桌面）包括主显示器上可见内容的截图，以及向该显示器上新打开应用的前台输入。它比所选窗口授权更宽，从不自动授予。只需要已有的所选窗口时使用 `windows` 范围；窗口模式保留有界的 candidate 和保守的可选图像，前台操作仍需单独批准，超出所授窗口范围的弹窗需要重新批准。已批准的主显示器上出现的弹窗仍在可视范围内。
+`desktop` 范围（可视桌面）包括主显示器上可见内容的截图，以及向该显示器上新打开应用的前台输入。它比所选窗口授权更宽，仅用于用户主动发起的桌面任务。只需要已有的所选窗口时使用 `windows` 范围；窗口模式保留有界的 candidate 和保守的可选图像，前台操作仍需单独批准，超出所授窗口范围的弹窗需要重新批准。已批准的主显示器上出现的弹窗仍在可视范围内。
 
 更换 provider 需要重新批准。模型远程接收证据时，不得声称只在本机运行。
 
 ## 观察
+
+优先调用[系统和应用 API](capabilities.md#api-first-desktop-tasks)。当 `observe.apiFirst` 为真时，使用 `purpose:"utility"`、`purpose:"application"` 或对应的 `surface`。操作前确定没有适用的 API 才使用 `purpose:"controls"`，控件不足再单独请求截图。拒绝、超时、目标变更或结果不确定时停止，禁止换通路重试。下文说明普通图像观察。
 
 调用 `dsdesktop_read`，`method: "observe"`，传入会话 ID 和 `params: {"target": "<approved-target>"}`（`includeScreenshot` 可选）。它返回 `observationId`。桌面观察返回一张作为 MCP 图像块的主显示器 PNG，以及前台窗口的无障碍 `elements`：
 
@@ -27,9 +36,11 @@
 - `accessibility` 报告来源、状态（`complete`、`partial`、`unavailable`、`timeout`）、完整标记、元素数量和耗时毫秒数。上限为 256 个控件、深度 25、遍历 500 ms、补充信息 2 秒；控件更多的屏幕保留前 256 个并报告 `partial`。窗口范围观察到控件更多的窗口时同样保留前 256 个，设置 `elementsTruncated: true` 与 `complete: false`，且不返回截图。没有列出某个控件，不代表屏幕上没有它。在 Windows 上，只通过 MSAA 提供内容的 Chromium 页面会经 MSAA 读取。按候选输入（`type`）的文本不能为空：要清空输入框，先点击它的候选，再按 Ctrl+A 和 Delete。无障碍读取失败不会使原本有效的截图失效。
 - 图像和 `elements` 一起阅读。使用图像块，而不是 base64 文本。坐标使用图像的原始宽高；不得缩放图像或换算坐标。
 
-桌面范围目前必须带图像证据：`includeScreenshot: false` 不是只读无障碍信息的快速桌面路径。预期会发生启动、切换或弹窗变化时，遵循有界的[变化就绪策略](readiness.md)。
+普通图像观察中，`includeScreenshot: false` 不是只读无障碍信息的快速桌面路径。预期会发生启动、切换或弹窗变化时，遵循有界的[变化就绪策略](readiness.md)。
 
 ## 动作：candidate 或坐标
+
+在 Windows 上，对可编辑字段指定 candidate 执行单行 `type` 会替换字段值。在光标处插入时，先确认焦点和选区，再执行不带 candidate 的 `type`。继续操作前核对新值。系统文件选择器中，即便路径清晰可见，无障碍接口仍可能返回空值。会话控制条挡住候选控件时会移到对侧，直接点击控制条上的坐标仍会被拒绝。
 
 调用 `dsdesktop_invoke`，`method: "act"`，传入会话 ID、网关层级的新的不透明 `operationId`，以及包含准确 `observationId` 的 `params`：
 
@@ -43,6 +54,8 @@
 
 ## 结果
 
+本机控制条显示步骤编号、动作和最新结果。观察屏幕时保留上一步结果。步骤标签不显示输入内容、窗口标题或路径。请根据操作回执和最新观察决定下一步。
+
 - `verified`：确认了一次 driver 效果，不代表整个任务完成。
 - `delivered-unverified`：输入已送达，效果仍需重新读取核验。不代表任务成功。动作在输入送达后立即返回，而网页或应用打开对话框、菜单可能还需要片刻，所以第一次观察可能仍是旧画面。把它当作尚未完成：按[就绪等待](readiness.md)的节奏再次观察，直到效果出现或到达截止时间；不得因为第一帧看起来没变就再次点击或输入。
 - `refused`：带有类型化、白名单内的原因，不含原始内容。重新观察后再重新规划。
@@ -52,7 +65,11 @@
 
 ## 应用生命周期
 
-在 Windows 和 macOS 上，启动或强制结束应用需在申请桌面范围时额外传入 `applicationControl: true`，并在执行前确认返回的 `applicationControl` 已获批准。仅窗口授权的会话不能使用这些方法。
+在 Windows 上，系统启动器可能会把请求交给已安装的应用后退出。驱动接受启动请求后，如果前台窗口发生变化，且能核实新窗口对应的可执行文件或可信安装包中的匹配程序，Desktop 可以确认启动成功。这不会授予对接收进程的所有权。仅凭原窗口仍在前台无法确认启动成功。
+
+在 Windows 或 macOS 上按名称打开应用时，先确认运行时提供 `namedLaunch` 且网关支持 `application.open`。在已授权的桌面会话中获取最新的 `observe` 结果，使用新的网关 `operationId`，调用 `application.open` 并传入 `{observationId, name}`。名称只填可执行文件名或 Mac 应用包名，不含扩展名、路径或参数。由本人确认这一次启动。只有能力不可用，或明确返回 `state: "not-found"` 且 `dispatched: false` 时，才使用系统搜索。拒绝或存在歧义时停止。结果未知时只查状态并重新观察，禁止重试。输入前核实前台窗口。
+
+在 Windows 和 macOS 上，按路径启动或强制结束应用需在申请桌面范围时额外传入 `applicationControl: true`，并在执行前确认返回的 `applicationControl` 已获批准。仅窗口授权的会话不能使用这些方法。
 
 1. 调用 `dsdesktop_read`，`method: "application.list"`，获取新的 `observationId` 和不透明的 `process` 句柄。每次列出都会使之前的句柄失效；不接受任意 PID。
 2. 启动：用唯一的 `operationId` 调用 `dsdesktop_invoke` `application.launch {observationId, path}`，`path` 为已知且存在的绝对路径 `.app`（macOS）或 `.exe`（Windows）。不接受参数、URL、名称或 shell 命令。分别检查 `processRunning` 和 `windowReady`：进程在运行不代表窗口已就绪，操作前先观察。复用已有实例不能证明它归你所有。
@@ -64,7 +81,7 @@
 
 ## 危险动作：由用户确认
 
-执行危险动作之前，运行时会暂停，在 Windows 顶部控制条或 macOS 本机对话框中请求确认；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；每一次 `application.kill`；以及 Shift+Delete。标签判定覆盖不到无标签图标和其他措辞，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、超时、接管或停止）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：确认控件无法显示（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认控件。
+执行危险动作之前，运行时会暂停，在 Windows 屏幕顶部展开的控制栏或 macOS 本机对话框中请求确认；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；每一次 `application.kill`；以及 Shift+Delete。标签判定覆盖不到无标签图标和其他措辞，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、接管或停止）或 `CONFIRMATION_EXPIRED`（Windows 超时）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：确认控件无法显示（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认控件。
 
 ## 接管、停止与恢复
 

@@ -2,3 +2,4 @@
 skills/dsphere-desktop/assets/native/** -text
 # The programs and the signed macOS app keep their exact bytes on every checkout.
 skills/dsphere-desktop/assets/native/** -text
+platforms/*/skills/dsphere-desktop/assets/native/** -text

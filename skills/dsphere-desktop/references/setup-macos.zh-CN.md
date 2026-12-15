@@ -54,7 +54,9 @@ node scripts/verify-package.mjs --platform macos-arm64
 
 ## 5. 辅助功能、屏幕录制与 Gatekeeper
 
-实际负责启动 DSphere Desktop 的宿主进程上下文需要“辅助功能”和“屏幕录制”权限。在该启动上下文中运行 `"$DESKTOP_EXE" permissions --json` 可同时查看两项。启动应用会打开其权限状态窗口，由用户在“系统设置”中授予缺少的权限。系统权限不能代替会话授权。
+启动应用或请求新会话时，如果宿主应用缺少权限，组件会尝试打开“系统设置 → 隐私与安全性”下对应的页面。先检查“辅助功能”，再检查“屏幕与系统录音”（旧版为“屏幕录制”）。只有用户可以亲自开启对应宿主应用的开关。按系统提示重新打开应用，再手动重试。原会话不会自动继续，系统权限不能代替会话授权。
+
+用户只要求打开权限设置时，确认本机已连接、空闲且能力目录包含 `permissions.open`，再调用 `dsdesktop_invoke {method:"permissions.open", params:{}}`。不传入会话 ID、操作 ID、路径或网址。返回的 `required` 为 `ACCESSIBILITY_REQUIRED`、`SCREEN_RECORDING_REQUIRED` 或 null。`opened` 只表示系统接受了打开请求。打开失败时告知用户上述路径。如需只读检查，在实际宿主进程上下文中运行 `"$DESKTOP_EXE" permissions --json`。
 
 开发构建可能需要用户批准 Gatekeeper：macOS 因 Apple 无法验证而阻止程序打开时，用户打开“系统设置 → 隐私与安全性”，在“DSphere Desktop”旁点击“仍要打开”，然后回到安装面板重试。正式候选版本必须经过签名和公证。不得让用户关闭 Gatekeeper，也不得自行绕过它（例如移除隔离属性）。
 

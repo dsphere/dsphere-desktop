@@ -3,7 +3,7 @@ name: dsphere-desktop
 description: "Operate a locally approved Windows or macOS desktop or selected app windows via the dsphere-desktop MCP; use dsphere-agent for browser tasks."
 metadata:
   author: "dsphere"
-  version: "1.0.0"
+  version: "1.0.1"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -23,27 +23,40 @@ For requested setup, repair or update, use the client setup instructions [Englis
 
 ## Desktop task: start here
 
-For a Windows build advertising `nativePilot` or `excelPilot`, follow [pilot scope and recovery](references/windows-automation.md#pilot-pauses-and-recovery). A paused capability or uncertain result stops dependent actions. Never change rollout switches on the user's behalf to bypass a refusal.
+**Use system and application APIs first.** Select the matching [direct operation](references/capabilities.md#api-first-desktop-tasks) before requesting a control tree or image. If discovery cannot support the task and nothing was dispatched, use accessibility controls next. Request a screenshot only if the controls are insufficient or the task itself requires a visual check. Never change routes after refusal, stale evidence, timeout or possible dispatch.
 
-Read [capabilities](references/capabilities.md) and [data and consent](references/data-and-consent.md) before a desktop task. Every step in detail: [EN task guide](references/desktop-automation.en.md) / [中文任务指引](references/desktop-automation.zh-CN.md).
+For a build advertising `nativePilot` or `excelPilot`, follow [pilot scope and recovery](references/windows-automation.md#pilot-pauses-and-recovery). A paused capability or uncertain result stops dependent actions. Never change rollout switches on the user's behalf to bypass a refusal.
+
+When the catalog advertises `utility`, use [local desktop utilities](references/capabilities.md#local-desktop-utilities) for scoped files, documents, media, clipboard, dialogs, windows, notifications, print and settings. Each request requires a fresh observation. Follow the connected catalog’s confirmation policy. Session consent can cover basic checks and creating new files from inline data. Existing-file access and sensitive actions require a separate local decision. For waits, batch changes, checkpoints, PDF edits, Office, scanner, account and personal-app actions follow [the provider guide](references/capabilities.md#application-system-and-recovery-utilities). Request only data the person asked to use. Never use clipboard or file operations to bypass a protected prompt or terminal rule.
+
+When the catalog advertises `explorer` or `terminal`, prefer [foreground object operations](references/capabilities.md#foreground-object-operations) for those tasks. Use ordinary UI evidence on unsupported discovery. Every file change needs local confirmation. When `terminal.confirmation` lists exceptions, a plain literal echo or a listed directory query without arguments can use the current session. Keep `dangerous: true` for risky behavior, including custom shell overrides. Never use generic keys, paste or an alternate shell to bypass that decision.
+
+When `taskLaunch.available` is true, the person's request to run a desktop task in the installed outside agent approves basic primary-screen capture and input for that task. Identify the actual evidence provider and let the person hide private content before starting. A direct desktop session starts immediately for up to 15 minutes with Take over and Stop. Background tasks and unrelated requests cannot use this policy. Extra application control still needs its own approval.
+
+Reuse the approved session for the entire task including result verification. Never request another session or mark an ordinary selection dangerous just to verify a result. If the outside host can attest the person's explicit approval for this exact scope, the runtime can verify a [one-use task proof](references/capabilities.md#trusted-outside-task-approval). The host supplies it outside tool arguments. Never invent an approval. Changes to existing files, risky or unclassified terminal commands and other protected actions still require a separate local decision.
+
+For Office tasks, check `office` and `excelPilot` before starting. Use a local window session for live objects. Use [direct Office operations](references/capabilities.md#api-first-desktop-tasks) for ranges, paragraphs and shapes.
+
+Read [capabilities](references/capabilities.md) and [data and consent](references/data-and-consent.md) before a desktop task. The example below assumes an API-first catalog and a requested system check. Every step in detail: [EN task guide](references/desktop-automation.en.md) / [中文任务指引](references/desktop-automation.zh-CN.md).
 
 ```text
 dsdesktop_get_runtime_status {}
 dsdesktop_list_capabilities {}
 dsdesktop_list_instances {}                       (more than one runtime: select the user's intended instance)
 dsdesktop_invoke {method: "session.request", params: {scope: "desktop", provider: "<actual-provider-id>"}} -> sessionId, target IDs after Allow
-dsdesktop_read {method: "observe", sessionId, params: {target: "<approved-target>"}} -> observationId, PNG, elements[]
-dsdesktop_invoke {method: "act", sessionId, operationId: "<new>", params: {observationId, action: "click", candidate: "<current>"}}
-dsdesktop_read {method: "observe", sessionId, params: {target: "<approved-target>"}} -> verify the effect, plan the next step
+dsdesktop_read {method: "observe", sessionId, params: {target: "<approved-target>", purpose: "utility"}} -> observationId on an apiFirst runtime
+dsdesktop_invoke {method: "act", sessionId, operationId: "<new>", params: {observationId, action: "utility", request: {command: {operation: "system-info"}}}}
+Check the requested result and observe afresh before another action.
 dsdesktop_invoke {method: "session.close", sessionId}
 ```
 
 - Status and capabilities first. More than one runtime: `dsdesktop_list_instances` and select the user's intended instance explicitly. Never guess or start another runtime.
-- `session.request` needs the actual evidence provider unless inference is local. On Windows and macOS, wait for the person to review the top bar and choose Yes or No. A window request proposes the foreground window or the sole eligible window. Request `foreground: true` only when focus is needed. Use `applicationControl: true` only with explicit desktop scope when app lifecycle operations are needed. Never approve a request yourself.
-- Keep the returned `sessionId` and opaque target IDs. A desktop observation returns a PNG plus bounded foreground accessibility controls (`elements`): read both together.
-- Prefer a current `candidate` for click/type when its label, role, state and frame identify the intended enabled control; otherwise use image coordinates. Never combine candidate and coordinates. Accessibility may be partial, unavailable or timed out; the image remains usable.
+- `session.request` needs the actual evidence provider unless inference is local. On Windows and macOS, when the initial bar appears, wait for the person to choose Yes or No. A window request proposes the foreground window or the sole eligible window. Request `foreground: true` only when focus is needed. Use `applicationControl: true` only with explicit desktop scope when app lifecycle operations are needed. Never approve a request yourself.
+- Keep the returned `sessionId` and opaque target IDs. Native observations omit the image. When a visual observation returns both a PNG and foreground controls, read them together.
+- For UI fallback, prefer a current `candidate` for click/type when its label, role, state and frame identify the intended enabled control; otherwise use image coordinates. Never combine candidate and coordinates. Accessibility may be partial, unavailable or timed out; the image remains usable.
 - Each action takes the exact observation ID and a new opaque operation ID, and consumes that observation. Read fresh evidence after every action, checking control values/states and visible effects. Never guess pixel positions, silently rescale images or reuse stale candidates. A refused or unknown action never authorizes automatic coordinate replay.
-- Launch or force-terminate applications only with the extra lifecycle consent: `application.list`, then `application.launch` / `application.kill` ([task guide](references/desktop-automation.en.md#application-lifecycle)).
+- For an explicit application request on Windows or macOS, prefer `application.open` when both the runtime and gateway offer it. Use a fresh desktop observation, a unique gateway `operationId` and `{observationId, name}`. The person confirms the resolved executable or bundle once. Use launcher search only on older builds or a confirmed `not-found` with `dispatched: false`. Never fall back after denial, ambiguity or uncertain delivery. Observe the foreground before any input.
+- Path-based launch and forced termination require extra lifecycle consent, then `application.list` and `application.launch` / `application.kill` ([task guide](references/desktop-automation.en.md#application-lifecycle)).
 - Close your session with `session.close` when finished, cancelled or no longer needed; never leave it open during unrelated work.
 
 ## Orientation
@@ -68,7 +81,9 @@ Visual desktop mode returns primary-display screenshots under explicit local scr
 
 ## macOS developer preview
 
-The macOS arm64 package is `assets/native/macos-arm64/DSphere Desktop.app`; its `Contents/MacOS/dsphere-desktop` executable takes the same MCP arguments. Accessibility and Screen Recording are required for the actual responsible host: `permissions --json` in that launch context inspects both; launching the app opens its permission status window. OS permission never replaces session consent. Control+Option+F12 is the emergency Stop shortcut; the desktop launcher maps to Command+Space. Image/candidate coordinates are physical screenshot pixels; Retina conversion belongs to the component. Unknown-sensitive AX text values are omitted. Capture exclusion is best effort. This preview is not a signed production release or a certification of installed-browser/backend integration. Details: [task guide](references/desktop-automation.en.md#macos).
+The macOS arm64 package is `assets/native/macos-arm64/DSphere Desktop.app`. Its `Contents/MacOS/dsphere-desktop` executable takes the same MCP arguments. Launching the app or starting a session with a missing permission requests the relevant System Settings pane. Stop on `ACCESSIBILITY_REQUIRED` or `SCREEN_RECORDING_REQUIRED` and let the person enable it manually. For explicit [permission setup](references/setup-macos.en.md#5-accessibility-screen-recording-and-gatekeeper) alone, use `dsdesktop_invoke` with `method:"permissions.open"` and empty params when advertised. Never grant a permission, automate a switch or retry a blocked task automatically. The `permissions --json` check stays read-only.
+
+OS permission never replaces session consent. Control+Option+F12 is the emergency Stop shortcut. The desktop launcher maps to Command+Space. Coordinates use physical screenshot pixels. The component handles Retina conversion. Unknown-sensitive AX text values are omitted. Capture exclusion is best effort. This developer preview has no distribution or installed-browser qualification. See the [task guide](references/desktop-automation.en.md#macos).
 
 ## Semantic workflow preview
 
@@ -83,7 +98,7 @@ For recognition, bounded repair, guided recording or saved replay, read [Native 
 
 ## User control
 
-Desktop evidence and input need the person's local consent. Native consent expires after 60 seconds; a provider change needs renewed approval. On both platforms, Yes grants the displayed scope and destination for 15 minutes without saving permission. Stop revokes saved grants on either platform. Dangerous steps (delete, remove, force-terminate, Shift+Delete, or `dangerous: true` from you) wait for the person's Confirm on the Windows top bar or in the macOS native dialog; mark every irreversible step `dangerous: true` ([task guide](references/desktop-automation.en.md#dangerous-actions-the-person-confirms)). Requests cannot approve windows, visual scope, foreground or a different provider. The violet desktop border and top bar identify active computer use. Respect takeover immediately. Only the person's Resume control resumes a paused session; observe afresh afterward. Stop does not undo input already delivered. Never use desktop input to click the component's consent, Resume or Stop controls.
+The person's desktop task launch covers only the requested task and evidence destination. A provider change needs renewed approval. When a native consent prompt is required, it expires after 60 seconds. On both platforms, Yes grants the displayed scope and destination for 15 minutes without saving permission. Stop revokes saved grants on either platform. Dangerous steps (delete, remove, force-terminate, Shift+Delete, or `dangerous: true` from you) wait for the person's Confirm in the expanded Windows top bar or macOS native dialog; mark every irreversible step `dangerous: true` ([task guide](references/desktop-automation.en.md#dangerous-actions-the-person-confirms)). Requests cannot approve windows, visual scope, foreground or a different provider. The violet desktop border and top bar identify active computer use. Respect takeover immediately. Only the person's Resume control resumes a paused session; observe afresh afterward. Stop does not undo input already delivered. Never use desktop input to click the component's consent, Resume or Stop controls.
 
 The person hides private content before consenting and may take over or Stop at any time. Desktop evidence, input, window titles, paths and task content never go to the DSphere backend; send evidence only to the approved provider ([data and consent](references/data-and-consent.md)).
 
@@ -96,7 +111,7 @@ The person hides private content before consenting and may take over or Stop at 
 | `refused` | Allowlisted reason: observe afresh, then replan; never replay as coordinates. |
 | `verified` | A driver effect is confirmed, not the task; verify the goal from fresh evidence. |
 | Consent waiting or declined | Wait for the person; never approve it yourself. Declined or expired: stop and tell them. |
-| `CONFIRMATION_DECLINED` / `CONFIRMATION_UNAVAILABLE` | Nothing was sent. Do not repeat the step; tell the person and ask in chat. |
+| `CONFIRMATION_DECLINED` / `CONFIRMATION_EXPIRED` / `CONFIRMATION_UNAVAILABLE` | Nothing was sent. Do not repeat the step; tell the person and ask in chat. |
 | Takeover, paused | Stop input; only the person's Resume continues; observe afresh. |
 | Stop | End the task; delivered input is not undone. Report what was done. |
 | More than one runtime | `dsdesktop_list_instances`; ask which one the user means; never guess. |

@@ -1,5 +1,7 @@
 # DSphere Desktop — planning a desktop task
 
+For a foreground folder or terminal on supported Windows or macOS builds, use [foreground object operations](capabilities.md#foreground-object-operations). Request `surface` in the observation. On macOS, `explorer` targets Finder and `terminal` targets the built-in Terminal app. Use current UI candidates when object discovery returns `ui-automation`. Confirm file changes and risky or unclassified commands locally. The runtime may skip confirmation for literal echo and argument-free directory checks listed in `terminal.confirmation`. Mark unusual shell behavior `dangerous: true`. Check fresh output after submission.
+
 You plan every desktop task yourself and carry it out through the `dsdesktop_` tools, one observed and verified step at a time. Field-level contracts are in [capabilities and result truth](capabilities.md); data rules are in [data and consent](data-and-consent.md).
 
 ## Before the task
@@ -12,14 +14,16 @@ You plan every desktop task yourself and carry it out through the `dsdesktop_` t
 ## Request a session and consent
 
 1. Call `dsdesktop_invoke` with `method: "session.request"` and `params: {"scope": "desktop", "provider": "<actual-provider-id>"}`; an optional `reason` is plain text up to 500 characters. `provider` names the actual destination of the evidence; omit it only for genuinely local inference. Scope defaults to `windows` for older clients, so always name it.
-2. On Windows and macOS, wait for the person to choose Yes or No on the top bar. Yes covers only the displayed scope and provider for 15 minutes. No, Escape or a 60-second timeout declines the request. Take over and Stop appear after approval. A previously saved desktop grant can still apply until revoked. Never approve your own request. For window access, ask the person to bring the intended window forward if several are eligible. Request `foreground: true` only if you need Desktop to focus the approved window.
+2. Keep one session for the task, including verification. When `taskLaunch.available` is true, launching the requested desktop task through the outside agent approves basic desktop input and capture for up to 15 minutes. Identify the evidence destination before starting. A [signed task approval](capabilities.md#trusted-outside-task-approval) from the trusted host can satisfy the initial desktop decision. If prompted, wait for the person to choose Yes or No on the top bar. Yes covers only the displayed scope and provider for 15 minutes. No, Escape or a 60-second timeout declines the request. Take over and Stop appear after approval. A previously saved desktop grant can still apply until revoked. Never approve your own request. For window access, ask the person to bring the intended window forward if several are eligible. Request `foreground: true` only if you need Desktop to focus the approved window.
 3. Keep the returned `sessionId` and opaque target IDs.
 
-Scope `desktop` (visual desktop) includes visible primary-display screenshots and foreground input into newly opened applications on that display. It is broader than selected-window approval and is never automatic. Use scope `windows` when only existing selected windows are needed; window mode keeps bounded candidates and a conservative optional image, foreground remains separately approved, and a popup outside the exact window grant needs new approval. A popup on the approved primary desktop stays inside visual scope.
+Scope `desktop` (visual desktop) includes visible primary-display screenshots and foreground input into newly opened applications on that display. It is broader than selected-window approval and requires a user-directed desktop task. Use scope `windows` when only existing selected windows are needed; window mode keeps bounded candidates and a conservative optional image, foreground remains separately approved, and a popup outside the exact window grant needs new approval. A popup on the approved primary desktop stays inside visual scope.
 
 A provider change requires renewed approval. Do not claim local-only operation when the model receives evidence remotely.
 
 ## Observe
+
+Use [system and application APIs first](capabilities.md#api-first-desktop-tasks). On API-first builds request `purpose:"utility"`, `purpose:"application"` or the matching surface. For UI fallback, start with `purpose:"controls"`. Request a visual observation only if needed. The following describes visual observations.
 
 Call `dsdesktop_read` with `method: "observe"`, the session ID and `params: {"target": "<approved-target>"}` (`includeScreenshot` is optional). It returns an `observationId`. A desktop observation returns a primary-display PNG as an MCP image block plus foreground-window accessibility `elements`:
 
@@ -27,9 +31,11 @@ Call `dsdesktop_read` with `method: "observe"`, the session ID and `params: {"ta
 - `accessibility` reports source, status (`complete`, `partial`, `unavailable`, `timeout`), the complete flag, element count and elapsed milliseconds. At most 256 controls, depth 25, 500 ms traversal and 2 seconds enrichment; a screen with more controls keeps the first 256 and reports `partial`. A window-scope observation of a window with more controls also keeps its first 256, sets `elementsTruncated: true` and `complete: false`, and returns no screenshot. The absence of a control does not mean it is absent on screen. On Windows, a Chromium page that only MSAA exposes is read through MSAA. Candidate `type` needs non-empty text: to clear a field, click its candidate, then press Ctrl+A and Delete. An accessibility failure never invalidates an otherwise valid screenshot.
 - Read the image and `elements` together. Consume the image block, not base64 text. Coordinates use the image's native width and height; never resize it or scale coordinates.
 
-Desktop scope currently requires image-backed evidence: `includeScreenshot: false` is not a fast accessibility-only desktop route. For an expected launch, switch or dialog transition, follow the bounded [transition-readiness policy](readiness.md).
+For ordinary visual observations, `includeScreenshot: false` is not a fast accessibility-only desktop route. For an expected launch, switch or dialog transition, follow the bounded [transition-readiness policy](readiness.md).
 
 ## Act: candidate or coordinates
+
+On Windows, a single-line `type` targeting an editable field replaces its value. To insert at the caret, first verify focus and selection, then use `type` without a candidate. Check the exact new value before continuing. A native file picker may expose an empty accessibility value even when the path is visible. A covered candidate can move the active session bar to the opposite edge. Raw points over the bar remain protected.
 
 Call `dsdesktop_invoke` with `method: "act"`, the session ID, a new opaque `operationId` at the gateway level and `params` that include the exact `observationId`:
 
@@ -43,6 +49,8 @@ Text input is limited to 4096 UTF-8 bytes without NUL characters. Long payloads 
 
 ## Outcomes
 
+The local control bar shows a numbered action and its latest result. Screen checks keep the last result visible. The step label omits text, window titles and paths. Use the operation receipt and fresh evidence to decide what to do next.
+
 - `verified`: a driver effect is confirmed, not overall task completion.
 - `delivered-unverified`: input was delivered; its effect still needs fresh readback. It is not task success. The action returns as soon as the input is delivered, while a page or app may take a moment to open a dialog or menu, so the first observation can still show the old state. Treat that as pending: observe again with the [readiness](readiness.md) timing until the effect appears or the deadline passes, and never click or type again just because the first frame looks unchanged.
 - `refused`: a typed, allowlisted reason without raw content. Take a fresh observation before replanning.
@@ -52,7 +60,11 @@ Never claim success from a dispatch receipt alone. Inspect fresh evidence and re
 
 ## Application lifecycle
 
-On Windows and macOS, request `applicationControl: true` with desktop scope for launch and forced termination. Check the returned `applicationControl` before using these methods. Window sessions cannot use them.
+On Windows, a system launcher may exit after handing off to an installed app. Desktop can verify an accepted launch when the foreground changes to a matching executable or a trusted package with a matching image. This grants no ownership of the receiving process. An unchanged foreground alone proves nothing.
+
+For a named Windows or macOS app, check for `namedLaunch` and gateway support for `application.open`. Use an approved desktop session, a fresh `observe` result and a new gateway `operationId`. Invoke `application.open` with `{observationId, name}`. Supply the exact executable name or Mac application bundle name without extension, path or arguments. The person confirms a single local launch. Use system search only if the feature is absent or the reply says `state: "not-found"` and `dispatched: false`. Stop on refusal or ambiguity. For an uncertain operation, check status and observe without retrying. Verify the foreground window before typing.
+
+On Windows and macOS, request `applicationControl: true` with desktop scope for path-based launch and forced termination. Check the returned `applicationControl` before using these methods. Window sessions cannot use them.
 
 1. Call `dsdesktop_read` with `method: "application.list"` for a fresh `observationId` and opaque `process` handles. Every list invalidates prior handles; no arbitrary PID is accepted.
 2. Launch: `dsdesktop_invoke` `application.launch {observationId, path}` with a unique `operationId` and a known existing absolute `.app` (macOS) or `.exe` (Windows) path. Arguments, URLs, names and shell commands are not accepted. Check `processRunning` and `windowReady` separately: a running process is not a ready window, so observe before operating it. A reused existing instance is not proof that you own it.
@@ -64,7 +76,7 @@ Without lifecycle consent, use the visual desktop launcher and the ordinary appl
 
 ## Dangerous actions: the person confirms
 
-Before a dangerous action the runtime pauses and asks for confirmation on the Windows top bar or in the macOS native dialog; no input is sent until they press Confirm. It flags, from its own data: a click on a control whose label says delete, remove, erase, uninstall, discard, destroy, wipe, purge, empty trash, empty recycle bin, format disk/drive, or 删除, 移除, 清空, 卸载, 销毁, 抹掉, 格式化 (a coordinate click is checked against the smallest candidate containing the point); every `application.kill`; and Shift+Delete. The label check misses unlabeled icons and other wording, so add `"dangerous": true` to the `act` params of any step that deletes, removes, overwrites or sends something that cannot be undone. The flag can only add a confirmation, never skip one. The act call waits up to 60 s for the answer. `CONFIRMATION_DECLINED` (Cancel, Escape, Enter, timeout, takeover or Stop): nothing was sent; do not repeat the step unless the person asks again in chat. `CONFIRMATION_UNAVAILABLE`: the confirmation controls could not open (for example, a locked desktop); nothing was sent. Never use desktop input on the confirmation controls.
+Before a dangerous action the runtime pauses and asks for confirmation in the expanded Windows top bar or macOS native dialog; no input is sent until they press Confirm. It flags, from its own data: a click on a control whose label says delete, remove, erase, uninstall, discard, destroy, wipe, purge, empty trash, empty recycle bin, format disk/drive, or 删除, 移除, 清空, 卸载, 销毁, 抹掉, 格式化 (a coordinate click is checked against the smallest candidate containing the point); every `application.kill`; and Shift+Delete. The label check misses unlabeled icons and other wording, so add `"dangerous": true` to the `act` params of any step that deletes, removes, overwrites or sends something that cannot be undone. The flag can only add a confirmation, never skip one. The act call waits up to 60 s for the answer. `CONFIRMATION_DECLINED` (Cancel, Escape, Enter, takeover or Stop) or `CONFIRMATION_EXPIRED` (Windows timeout): nothing was sent; do not repeat the step unless the person asks again in chat. `CONFIRMATION_UNAVAILABLE`: the confirmation controls could not open (for example, a locked desktop); nothing was sent. Never use desktop input on the confirmation controls.
 
 ## Takeover, Stop and Resume
 
