@@ -7,40 +7,24 @@
   },
   "files": {
     "SKILL.md": {
-      "canonical": "524361908c99ac5145289f72e9aae95bdc014696c68220bbab92d5a3afb946b9",
-      "shipped": "524361908c99ac5145289f72e9aae95bdc014696c68220bbab92d5a3afb946b9"
+      "canonical": "596022416f6676d6432227aa9f028a32a8a78f96ca0d5834bf25209135d635bb",
+      "shipped": "596022416f6676d6432227aa9f028a32a8a78f96ca0d5834bf25209135d635bb"
     },
     "agents/openai.yaml": {
       "canonical": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba",
       "shipped": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba"
     },
     "assets/build-provenance.json": {
-      "canonical": "982b11db8bac2909a035edf3e5cd3cd9b31ce8cb862b143c8d932e986c1aba2c",
-      "shipped": "982b11db8bac2909a035edf3e5cd3cd9b31ce8cb862b143c8d932e986c1aba2c"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/CodeResources": {
-      "canonical": "23925d953c57788fc1c9972bb8902469c65fc99799e1bd17a7115f5b3a5cf5fa",
-      "shipped": "23925d953c57788fc1c9972bb8902469c65fc99799e1bd17a7115f5b3a5cf5fa"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/Info.plist": {
-      "canonical": "71f969b7df19e16ac5dc41f843081fc82c4532b522969a4718841846c88559aa",
-      "shipped": "71f969b7df19e16ac5dc41f843081fc82c4532b522969a4718841846c88559aa"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop": {
-      "canonical": "2e471e1762724d9fb0576cba8e6819c216d0b3a72ffe39b09708126220ca847d",
-      "shipped": "2e471e1762724d9fb0576cba8e6819c216d0b3a72ffe39b09708126220ca847d"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/Resources/AppIcon.icns": {
-      "canonical": "7840b5c8ce5d570d1d75e0b0515d6b2f824b7a6739d3d6d6fa2fac4a8a4fa41b",
-      "shipped": "7840b5c8ce5d570d1d75e0b0515d6b2f824b7a6739d3d6d6fa2fac4a8a4fa41b"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/_CodeSignature/CodeResources": {
-      "canonical": "cd43e6b842676d30aa745a84c22382ee68ed45046fb529bf4c11b3763366c569",
-      "shipped": "cd43e6b842676d30aa745a84c22382ee68ed45046fb529bf4c11b3763366c569"
+      "canonical": "21c05560e39c2477e2c049a70805d5dfdc12c1ee049c7d5fe906c26d16d957e3",
+      "shipped": "21c05560e39c2477e2c049a70805d5dfdc12c1ee049c7d5fe906c26d16d957e3"
     },
     "assets/native/manifest.json": {
-      "canonical": "4b68dbfafa140d8c3f34c9eaa10cf9d39d3c862db2a036f8c79715dd2a5027f9",
-      "shipped": "4b68dbfafa140d8c3f34c9eaa10cf9d39d3c862db2a036f8c79715dd2a5027f9"
+      "canonical": "aebfe720080d7623ac2e0909c472c203bcf8413fa908f7957ad29e289c718c19",
+      "shipped": "aebfe720080d7623ac2e0909c472c203bcf8413fa908f7957ad29e289c718c19"
+    },
+    "assets/native/windows-x64/dsphere-desktop.exe": {
+      "canonical": "a525de5d757883357c021f1db283db7b34469298fe4bbc9d1280201cea93f2e7",
+      "shipped": "a525de5d757883357c021f1db283db7b34469298fe4bbc9d1280201cea93f2e7"
     },
     "references/capabilities.md": {
       "canonical": "3ed5150ff405bc626fd132cef969f06b02bd6e8cb87bbc00b400da86c1f58db2",
@@ -91,12 +75,12 @@
       "shipped": "75d8c9a685ac9e62af4ea154911a43a1537eb524560eb6a9f69d61e0c5927e14"
     },
     "references/setup-macos.en.md": {
-      "canonical": "d773e692d84eadbb78220245007f50d8285f94ec73ad797fafa6b74ec569eafe",
-      "shipped": "d773e692d84eadbb78220245007f50d8285f94ec73ad797fafa6b74ec569eafe"
+      "canonical": "c831a2b994e12f97e0ebd89b1b3a35e1b39d83b94c51b1c649d030b81178d7ef",
+      "shipped": "c831a2b994e12f97e0ebd89b1b3a35e1b39d83b94c51b1c649d030b81178d7ef"
     },
     "references/setup-macos.zh-CN.md": {
-      "canonical": "1cbec3e1ad6483ef7caefcc33f748371cfd3581bea3015b621ca7442f59455d9",
-      "shipped": "1cbec3e1ad6483ef7caefcc33f748371cfd3581bea3015b621ca7442f59455d9"
+      "canonical": "09db372970935d81c78338f239d5ddfadad70f9abcccf456f8f54aee52cbe196",
+      "shipped": "09db372970935d81c78338f239d5ddfadad70f9abcccf456f8f54aee52cbe196"
     },
     "references/setup-windows.en.md": {
       "canonical": "1995da6965cfaf7ad35864cf99251b1cfcbf63a348b2c9547a559dd03ee0d3a9",

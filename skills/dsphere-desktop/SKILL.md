@@ -81,9 +81,7 @@ Visual desktop mode returns primary-display screenshots under explicit local scr
 
 ## macOS developer preview
 
-The macOS arm64 package is `assets/native/macos-arm64/DSphere Desktop.app`. Its `Contents/MacOS/dsphere-desktop` executable takes the same MCP arguments. Launching the app or starting a session with a missing permission requests the relevant System Settings pane. Stop on `ACCESSIBILITY_REQUIRED` or `SCREEN_RECORDING_REQUIRED` and let the person enable it manually. For explicit [permission setup](references/setup-macos.en.md#5-accessibility-screen-recording-and-gatekeeper) alone, use `dsdesktop_invoke` with `method:"permissions.open"` and empty params when advertised. Never grant a permission, automate a switch or retry a blocked task automatically. The `permissions --json` check stays read-only.
-
-OS permission never replaces session consent. Control+Option+F12 is the emergency Stop shortcut. The desktop launcher maps to Command+Space. Coordinates use physical screenshot pixels. The component handles Retina conversion. Unknown-sensitive AX text values are omitted. Capture exclusion is best effort. This developer preview has no distribution or installed-browser qualification. See the [task guide](references/desktop-automation.en.md#macos).
+The macOS arm64 package is `assets/native/macos-arm64/DSphere Desktop.app`; its `Contents/MacOS/dsphere-desktop` executable takes the same MCP arguments. Accessibility and Screen Recording are required for the actual responsible host: `permissions --json` in that launch context inspects both; launching the app opens its permission status window. OS permission never replaces session consent. Control+Option+F12 is the emergency Stop shortcut; the desktop launcher maps to Command+Space. Image/candidate coordinates are physical screenshot pixels; Retina conversion belongs to the component. Unknown-sensitive AX text values are omitted. Capture exclusion is best effort. This preview is not a signed production release or a certification of installed-browser/backend integration. Details: [task guide](references/desktop-automation.en.md#macos).
 
 ## Semantic workflow preview
 

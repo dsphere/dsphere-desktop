@@ -54,9 +54,7 @@ This writes only the current user's desktop host manifest, `~/Library/Applicatio
 
 ## 5. Accessibility, Screen Recording and Gatekeeper
 
-Accessibility and Screen Recording are required for the actual responsible host. Launching the app or requesting a new session with missing access opens the first required pane under System Settings → Privacy & Security. Check Accessibility first, then Screen & System Audio Recording (Screen Recording on older systems). Only the person can change the switches for the responsible app. Reopen the app if macOS asks, then retry explicitly. The original session remains blocked. OS permission never replaces session consent.
-
-When the person asks for permission setup alone, check the live catalog and use `dsdesktop_invoke {method:"permissions.open", params:{}}` on an idle connected Mac advertising that method. No session ID, operation ID, path or URL is accepted. The result includes `required` (`ACCESSIBILITY_REQUIRED`, `SCREEN_RECORDING_REQUIRED` or null) and `opened`. An accepted navigation does not prove permission was granted. If opening fails, give the path above. For a passive check use `"$DESKTOP_EXE" permissions --json` in the responsible launch context.
+Accessibility and Screen Recording are required for the actual responsible host, the process context that launches DSphere Desktop. To inspect both, run `"$DESKTOP_EXE" permissions --json` in that launch context. Launching the app opens its permission status window, where the person grants what is missing in System Settings. OS permission never replaces session consent.
 
 Developer builds may need the person's Gatekeeper approval: when macOS blocks the program because Apple can't verify it, they open System Settings → Privacy & Security, click Open Anyway next to “DSphere Desktop”, then retry in the install sheet. Production candidates must be signed and notarized. Never tell users to disable Gatekeeper, and never bypass it yourself (for example by removing quarantine).
 
