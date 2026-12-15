@@ -6,6 +6,11 @@
       "path": "macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop",
       "size": 38603264,
       "sha256": "1951c4f1057788558d83457d81a73a963a9ce4411568b7695254b94446d88846"
+    },
+    {
+      "path": "windows-x64/dsphere-desktop.exe",
+      "size": 49374168,
+      "sha256": "a525de5d757883357c021f1db283db7b34469298fe4bbc9d1280201cea93f2e7"
     }
   ]
 }
