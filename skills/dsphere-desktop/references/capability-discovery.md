@@ -37,6 +37,19 @@ Check the original receipt first. `result.readback.ok:true` carries the new obse
 
 Invalid options and stale bindings fail before dispatch. Missing, failed, partial or ambiguous readback cannot authorize a repeat. Retain the original operation ID and outcome. Use read-only status and fresh evidence to reconcile uncertainty. Stop on lost focus, permission failure or interruption. A timeout includes both calls, so budget for the action and one observation. Omit the option for an expected focus switch other than a named launch.
 
+### When a click cannot be verified
+
+Check the MCP error flag and content type before decoding the text block. Preserve the original operation ID. Never infer delivery from a parse exception, a screenshot or a browser focus report.
+
+| Evidence | Interpretation and next step |
+|---|---|
+| `ok:false`, `dispatched:false`, `stage:"readback-preflight"` | The connector rejected this invocation before calling the runtime. `FOREGROUND_UNKNOWN` means the observation lacked a verified foreground. `READBACK_STALE` means no matching binding remains. Discard the observation. |
+| `ok:false`, `dispatched:false`, `stage:"input-validation"` | The runtime rejected the click before input. With `observe.foregroundClickGuard:true`, candidate clicks and combined visual clicks check the window at the point. Stop on `TARGET_OCCLUDED` or `FOCUS_CHANGED`. Never drop readback to bypass the refusal. |
+| Delivery receipt with `result.readback.ok:false` | Retain the receipt. A foreground loss during readback cannot undo the input. Only fresh evidence can establish the effect. |
+| Non-JSON text, a missing receipt, a transport failure or `outcome-unknown` | Stop input. Respect a host refusal. When permitted, check `operation.status` with the original ID and obtain fresh read-only evidence. `OPERATION_UNKNOWN` only means the session has no matching entry. Never retry automatically. |
+
+On macOS, optional `result.timing.preForegroundIssue` and `postForegroundIssue` describe the respective context samples. `AX_APPLICATION_UNAVAILABLE`, `AX_WINDOW_UNAVAILABLE` and `AX_BOUNDS_UNAVAILABLE` identify the missing accessibility evidence. `WINDOW_NOT_MATCHED` and `WINDOW_AMBIGUOUS` indicate a missing or non-unique window match. Check [transition readiness](readiness.md) before deciding on a fresh observation. A recovered sample cannot prove uninterrupted focus.
+
 ## Check the result
 
 `verified` confirms a driver effect, not overall task completion. `delivered-unverified` requires fresh image/readback to verify the effect. `refused` reports a typed allowlisted reason without raw content. `outcome-unknown` forbids blind replay. `operation.status` places operationId at the gateway level, not inside params. Resume requires the person's local Resume control and fresh observation. Close with `session.close` on completion/cancel; connector EOF also revokes.

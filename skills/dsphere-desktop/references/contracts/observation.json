@@ -15,5 +15,22 @@
       "explorer",
       "terminal"
     ]
+  },
+  "fastReadback": {
+    "version": 1,
+    "automatic": [
+      "controls",
+      "window"
+    ],
+    "parameter": "waitForChangeMs",
+    "modes": [
+      "controls",
+      "window",
+      "visual"
+    ],
+    "maxWaitMs": 1000,
+    "minIntervalMs": 100,
+    "maxObservations": 3,
+    "hintOnly": true
   }
 }

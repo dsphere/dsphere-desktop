@@ -1,6 +1,18 @@
 # Application launch and lifecycle
 
-For a named launch, use the application route in [discovery](../capability-discovery.md#api-first-desktop-tasks). On macOS, `permissions.open` opens a missing permission pane only when advertised. The person controls each switch. See [Mac setup](../setup-macos.en.md#5-accessibility-screen-recording-and-gatekeeper).
+For a named launch, use the application route in [discovery](../capability-discovery.md#api-first-desktop-tasks).
+
+## Show the macOS permission guide
+
+For a user-requested walkthrough on an idle, connected Mac, check `permissionSetup` in the live outside-agent catalog. Send the following through `dsdesktop_invoke` without a session or operation ID.
+
+```json
+{"method":"permissions.open","params":{"view":"welcome"}}
+```
+
+The installed app exits silently if both permissions are already granted. Otherwise it opens at Welcome. The person chooses Continue, then Allow and changes each switch manually. Successful dispatch only confirms launch acceptance. An empty `params` object keeps the direct link to the first missing system pane. A blocked session already requests guidance. Stop and wait for the person. See [Mac setup](../setup-macos.en.md#5-accessibility-screen-recording-and-gatekeeper).
+
+## Application control
 
 Use the [utility request and consent rules](../guidance/utility.md). See the [command contract](../contracts/application.json) for exact field names, types and input counts.
 

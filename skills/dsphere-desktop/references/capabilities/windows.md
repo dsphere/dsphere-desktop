@@ -7,7 +7,7 @@ Use the [utility request and consent rules](../guidance/utility.md). See the [co
 |Operation inside command|Arguments and behavior|
 |---|---|
 |`dialog-open`, `dialog-folder`, `dialog-save`|Approved foreground system panel only. Open one input, choose the folder, or propose output. Check the resulting application or file.|
-|`window-list`, `window-activate`|List eligible windows. Pass the exact returned target string or an exact unique window title as target. Never guess identifiers.|
+|`window-list`, `window-activate`|Listing requires review. To bring a known window forward, pass an exact returned target or an exact unique title from current evidence. Check the live session policy. A partial inventory cannot prove title uniqueness. Verify the new foreground with a fresh observation before input.|
 |`window-place`, `window-maximize`, `window-minimize`, `window-restore`|Operate the foreground window. Place uses x, y, width, height in OS window coordinates.|
 
 |Operation|Required command fields|Inputs|Output|

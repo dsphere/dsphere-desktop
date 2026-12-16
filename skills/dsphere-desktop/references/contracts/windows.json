@@ -81,7 +81,7 @@
             "output": false
           }
         },
-        "confirmation": "review"
+        "confirmation": "session-without-inputs"
       },
       "window-place": {
         "required": {

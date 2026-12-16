@@ -3,7 +3,7 @@ name: dsphere-desktop
 description: "Operate a locally approved Windows or macOS desktop or selected app windows via the dsphere-desktop MCP; use dsphere-agent for browser tasks."
 metadata:
   author: "dsphere"
-  version: "1.0.2"
+  version: "1.0.3"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -22,6 +22,10 @@ Install through the DSphere extension (More → Install computer use). Manual se
 For requested setup, repair or update, use the client setup instructions [English](references/client-setup.en.md) / [中文](references/client-setup.zh-CN.md) and the platform guide. Run the read-only check first. Keep matching MCP entries and verify the loaded client separately from host registration.
 
 ## Desktop task: start here
+
+**Fast Mode for one-time tasks.** When the user asks for fast or one-time execution, check for `fastMode.version:1` and request [a fast session](references/capabilities/session.md#fast-mode) with `taskSpeed:"fast"`. Confirm `taskSpeed:"fast"` and `keepsWorkflow:false` in the grant. If unavailable, stop and report it. Never create, record, teach, run or offer to save a workflow, even temporarily. The connected agent interprets fresh evidence and decides the next action. With `fastReadback.version:1`, check [automatic readback and bounded waits](references/capabilities/observation.md#fast-mode-readback) before requesting another observation. Always close the session after verifying the result or stopping.
+
+When `fastMode.live.version:1` is available, follow [live window guidance and corrections](references/capabilities/session.md#optional-live-window). Live images require a visual need, one selected foreground window and separate local confirmation. A live frame never authorizes input. On a typed change pause with `live.correct`, wait for local Resume and obtain fresh evidence.
 
 **Use system and application APIs first.** Select the matching [direct operation](references/capability-discovery.md#api-first-desktop-tasks) before requesting a control tree or image. If discovery cannot support the task and nothing was dispatched, use accessibility controls next. Request a screenshot only if the controls are insufficient or the task itself requires a visual check. Never change routes after refusal, stale evidence, timeout or possible dispatch.
 
@@ -63,7 +67,7 @@ dsdesktop_invoke {method: "session.close", sessionId}
 
 Tools: `dsdesktop_get_runtime_status`, `dsdesktop_list_capabilities` and `dsdesktop_list_instances` take no arguments and never start a runtime. The gateways `dsdesktop_read` (reads such as `observe`, `operation.status`, `application.list`) and `dsdesktop_invoke` (effects such as `session.request`, `act`, `application.launch`, `application.kill`, `session.close`) take `method`, optional `instance`, `sessionId`, `operationId` and `params`. `method` is **not** a tool name; `params` follows the connected catalog. Select an explicit instance on the first gateway call if necessary.
 
-Consume the observation's MCP image block, not base64 text. Coordinates use the image's native width and height; no client scaling. Window mode keeps bounded candidates and conservative optional images.
+Consume the observation's MCP image block, not base64 text. Coordinates are pixels of the returned image, whose long edge is at most 1366; the runtime maps them to the display (`scale`, `displayWidth`, `displayHeight`). Never resize the image or scale coordinates yourself. Window mode keeps bounded candidates and conservative optional images.
 
 **Client state.** Follow the [client-state lifecycle](references/client-state.md). When `actionReadback.version` is 1, prefer [combined action and readback](references/capability-discovery.md#combined-action-and-readback) for eligible steps. Verify the original receipt and the fresh effect separately. Reuse the complete new observation while current. Discard prior evidence on every attempted action, reconnect or session change. Never repeat input on a missing or failed readback.
 
@@ -81,9 +85,11 @@ Visual desktop mode returns primary-display screenshots under explicit local scr
 
 ## macOS developer preview
 
-The macOS arm64 package is `assets/native/macos-arm64/DSphere Desktop.app`. Its `Contents/MacOS/dsphere-desktop` executable takes the same MCP arguments. Launching the app or starting a session with a missing permission requests the relevant System Settings pane. Stop on `ACCESSIBILITY_REQUIRED` or `SCREEN_RECORDING_REQUIRED` and let the person enable it manually. For explicit [permission setup](references/setup-macos.en.md#5-accessibility-screen-recording-and-gatekeeper) alone, use `dsdesktop_invoke` with `method:"permissions.open"` and empty params when advertised. Never grant a permission, automate a switch or retry a blocked task automatically. The `permissions --json` check stays read-only.
+The macOS arm64 package is `assets/native/macos-arm64/DSphere Desktop.app`. Its `Contents/MacOS/dsphere-desktop` executable takes the same MCP arguments. When the person asks for help granting permissions, check the live catalog for `permissionSetup`. On an idle connected Mac use `dsdesktop_invoke` with `{"method":"permissions.open","params":{"view":"welcome"}}` to open the installed app's [permission guide](references/setup-macos.en.md#5-accessibility-screen-recording-and-gatekeeper). No control session is needed. With both permissions granted, the guide exits without a window. If the guide appears, tell the person to click Continue and then Allow for each missing permission.
 
-OS permission never replaces session consent. Control+Option+F12 is the emergency Stop shortcut. The desktop launcher maps to Command+Space. Coordinates use physical screenshot pixels. The component handles Retina conversion. Unknown-sensitive AX text values are omitted. Capture exclusion is best effort. This developer preview has no distribution or installed-browser qualification. See the [task guide](references/desktop-automation.en.md#macos).
+On `ACCESSIBILITY_REQUIRED` or `SCREEN_RECORDING_REQUIRED`, stop. A host advertising `permissionSetup.onMissingPermission:"welcome"` already requests the guide. Do not open a second window. Older hosts may open a System Settings pane directly. Only the person may change the switches. Wait for an explicit retry. The `permissions --json` check stays read-only.
+
+OS permission never replaces session consent. Control+Option+F12 is the emergency Stop shortcut. The desktop launcher maps to Command+Space. Coordinates use the returned screenshot's pixels. The component maps them to Retina points. Unknown-sensitive AX text values are omitted. Capture exclusion is best effort. This developer preview has no distribution or installed-browser qualification. See the [task guide](references/desktop-automation.en.md#macos).
 
 ## Semantic workflow preview
 
@@ -98,7 +104,7 @@ For recognition, bounded repair, guided recording or saved replay, read [Native 
 
 ## User control
 
-The person's desktop task launch covers only the requested task and evidence destination. A provider change needs renewed approval. When a native consent prompt is required, it expires after 60 seconds. On both platforms, Yes grants the displayed scope and destination for 15 minutes without saving permission. Stop revokes saved grants on either platform. Dangerous steps (delete, remove, force-terminate, Shift+Delete, or `dangerous: true` from you) wait for the person's Confirm in the expanded Windows top bar or macOS native dialog; mark every irreversible step `dangerous: true` ([task guide](references/desktop-automation.en.md#dangerous-actions-the-person-confirms)). Requests cannot approve windows, visual scope, foreground or a different provider. The violet desktop border and top bar identify active computer use. Respect takeover immediately. Only the person's Resume control resumes a paused session; observe afresh afterward. Stop does not undo input already delivered. Never use desktop input to click the component's consent, Resume or Stop controls.
+The person's desktop task launch covers only the requested task and evidence destination. A provider change needs renewed approval. When a native consent prompt is required, it expires after 60 seconds. On both platforms, Yes grants the displayed scope and destination for 15 minutes without saving permission. Stop revokes saved grants on either platform. Dangerous steps (delete, remove, force-terminate, Shift+Delete, or `dangerous: true` from you) wait for the person's Confirm in the expanded top bar on Windows and macOS; mark every irreversible step `dangerous: true` ([task guide](references/desktop-automation.en.md#dangerous-actions-the-person-confirms)). Requests cannot approve windows, visual scope, foreground or a different provider. The violet desktop border and top bar identify active computer use. Respect takeover immediately. Only the person's Resume control resumes a paused session; observe afresh afterward. Stop does not undo input already delivered. Never use desktop input to click the component's consent, Resume or Stop controls.
 
 The person hides private content before consenting and may take over or Stop at any time. Desktop evidence, input, window titles, paths and task content never go to the DSphere backend; send evidence only to the approved provider ([data and consent](references/data-and-consent.md)).
 
@@ -117,7 +123,9 @@ The person hides private content before consenting and may take over or Stop at 
 | More than one runtime | `dsdesktop_list_instances`; ask which one the user means; never guess. |
 | Transport error, reconnect | Clear cached state and evidence; fresh status and capabilities; never switch instance after a refusal. |
 | `OBSERVATION_EXPIRED`, `OBSERVATION_STALE` | Refused before dispatch: the observation is older than its `validForMs` (60 s), or is not the latest. Observe again, decide from the new image, act at once. |
-| `DESKTOP_CHANGED` | A fresh read within the same transition deadline ([readiness](references/readiness.md)). |
+| `DESKTOP_CHANGED` | A fresh read within the same transition deadline ([readiness](references/readiness.md)). A foreground switch during capture no longer refuses: the image returns with `foregroundKnown:false` and no candidates; observe again before clicking or typing. |
+| `WINDOW_IMAGE_REQUIRED` | Window-scope coordinates need the screenshot of that same observation: observe with `includeScreenshot: true`, then act from that image. |
+| `ACCESSIBILITY_WORKER_UNAVAILABLE` | The macOS foreground accessibility worker is unavailable or was retired; observe again to reattach it before typing or pressing keys. |
 | `READINESS_DESKTOP_ONLY` | Window scope: send `waitForForegroundMs` 0 or omit it. |
 | Subscription refused | Tell the person Flagship or Exclusive is required; never work around it. |
 | Tools missing, no runtime | Setup guide; restart the client if its configuration reader requires it; never start a runtime. |

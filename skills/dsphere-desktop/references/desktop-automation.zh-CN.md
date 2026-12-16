@@ -32,9 +32,10 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 
 调用 `dsdesktop_read`，`method: "observe"`，传入会话 ID 和 `params: {"target": "<approved-target>"}`（`includeScreenshot` 可选）。它返回 `observationId`。桌面观察返回一张作为 MCP 图像块的主显示器 PNG，以及前台窗口的无障碍 `elements`：
 
-- 每个元素含不透明的 `candidate`、角色、标签、安全取值、支持的动作、已知时的启用/选中状态，以及物理屏幕坐标 `frame {x,y,w,h}`。
-- `accessibility` 报告来源、状态（`complete`、`partial`、`unavailable`、`timeout`）、完整标记、元素数量和耗时毫秒数。上限为 256 个控件、深度 25、遍历 500 ms、补充信息 2 秒；控件更多的屏幕保留前 256 个并报告 `partial`。窗口范围观察到控件更多的窗口时同样保留前 256 个，设置 `elementsTruncated: true` 与 `complete: false`，且不返回截图。没有列出某个控件，不代表屏幕上没有它。在 Windows 上，只通过 MSAA 提供内容的 Chromium 页面会经 MSAA 读取。按候选输入（`type`）的文本不能为空：要清空输入框，先点击它的候选，再按 Ctrl+A 和 Delete。无障碍读取失败不会使原本有效的截图失效。
-- 图像和 `elements` 一起阅读。使用图像块，而不是 base64 文本。坐标使用图像的原始宽高；不得缩放图像或换算坐标。
+- 每个元素含不透明的 `candidate`、角色、标签、安全取值、支持的动作、已知时的启用/选中状态，以及以返回图像像素表示的 `frame {x,y,w,h}`。
+- `accessibility` 报告来源、状态（`complete`、`partial`、`unavailable`、`timeout`）、完整标记、元素数量和耗时毫秒数。上限为 256 个控件、深度 25、遍历 500 ms、补充信息 2 秒；控件更多的屏幕保留前 256 个并报告 `partial`。窗口范围观察到控件更多的窗口时同样保留前 256 个，设置 `elementsTruncated: true` 与 `complete: false`，且不返回截图。没有列出某个控件，不代表屏幕上没有它。在 Windows 上，只通过 MSAA 提供内容的 Chromium 页面会经 MSAA 读取。按候选输入（`type`）的文本不能为空：要清空输入框，先点击它的候选，再按 Command+A（Windows 上为 Ctrl+A）和 Delete。无障碍读取失败不会使原本有效的截图失效。
+- 图像和 `elements` 一起阅读。使用图像块，而不是 base64 文本。坐标和元素 frame 都是返回图像的像素，图像长边最多 1366；运行时负责换算到显示器（`scale`）。不得自行缩放图像或换算坐标。桌面观察还会在光标位于画面内时附带图像像素坐标 `cursorPosition {x, y}`，并支持传入 `region: {x, y, width, height}` 获取原生分辨率局部放大图（放大图上的像素可直接用于点击）。当 `recommendedTargeting` 为 `"coordinates"` 时，优先使用图像坐标而非 candidate。
+- 截图期间前台窗口切换时，仍返回图像，但 `foregroundKnown: false` 且没有 candidate。点击或输入前重新观察。
 
 普通图像观察中，`includeScreenshot: false` 不是只读无障碍信息的快速桌面路径。预期会发生启动、切换或弹窗变化时，遵循有界的[变化就绪策略](readiness.md)。
 
@@ -42,12 +43,14 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 
 在 macOS 上，`accessibility.domain` 为 `native-window-content` 时，证据范围是前台窗口的原生控件，不含折叠菜单，也不授予截图权限。只有在该范围完整且已启用的具名 `AXTextField` 明确提供 `set_value` 时，才能指定 candidate 通过 `type` 替换单行文本。提供不含制表符、换行符的完整新值。每次写入后重新获取完整证据，逐字核对字段值。如果字段、焦点、身份、可写性或覆盖范围无法确认，立即停止。不带 candidate 的输入仍在当前选区插入。
 
-在 Windows 上，对可编辑字段指定 candidate 执行单行 `type` 会替换字段值。在光标处插入时，先确认焦点和选区，再执行不带 candidate 的 `type`。继续操作前核对新值。系统文件选择器中，即便路径清晰可见，无障碍接口仍可能返回空值。会话控制条挡住候选控件时会移到对侧，直接点击控制条上的坐标仍会被拒绝。
+在 Windows 上，对可编辑字段指定 candidate 执行单行 `type` 会替换字段值。在光标处插入时，先确认焦点和选区，再执行不带 candidate 的 `type`。继续操作前核对新值。系统文件选择器中，即便路径清晰可见，无障碍接口仍可能返回空值。
+
+在 Windows 和 macOS 上，会话控制条挡住候选控件时会移到对侧，直接点击控制条上的坐标仍会被拒绝。
 
 调用 `dsdesktop_invoke`，`method: "act"`，传入会话 ID、网关层级的新的不透明 `operationId`，以及包含准确 `observationId` 的 `params`：
 
 - Candidate：`{action: "click", candidate}` 或 `{action: "type", candidate, text}`。当前 candidate 的标签、角色、状态和位置能确认是目标且已启用的控件时，优先使用它；`type` 需要该控件支持 `set_value`。Candidate 绑定到该次观察和前台窗口。不受支持、已禁用、不属于该窗口或已过期的 candidate 会被拒绝。
-- 坐标，取自当前图像：`click`（`x`、`y`，可选 `button`、`count`）、`drag`（`x`、`y`、`toX`、`toY`）、`scroll`（`x`、`y`、`direction`、`amount`）、`type`（向当前焦点输入 `text`，不会清空字段）、`key`（`key`、`modifiers`），以及用 `shortcut` `launcher` 打开可见的系统启动器。确切格式和取值范围见[能力说明](capability-index.md)。
+- 坐标，取自当前图像：`click`（`x`、`y`，可选 `button`、`count`、`modifiers`）、`move`（`x`、`y`）、`mouse_down` / `mouse_up`（`x`、`y`，可选 `button`、`modifiers`）、`drag`（`x`、`y`、`toX`、`toY`）、`scroll`（`x`、`y`、`direction`、`amount`）、`type`（向当前焦点输入 `text`，macOS 上可选 `paste: true` 通过剪贴板粘贴并自动恢复原剪贴板内容；不会清空字段）、`key`（`key`、`modifiers`）、`hold_key`（`key`，可选 `modifiers`、`durationMs` 50–5000）、`wait`（`durationMs` 100–5000），以及用 `shortcut` `launcher` 打开可见的系统启动器。确切格式和取值范围见[能力说明](capability-index.md)。
 - 不得把 candidate 与坐标、`button`/`count` 或拖动终点混用。被拒绝或结果不确定的 candidate 动作，不得自动改为坐标动作重试。
 
 每个动作都会消耗其观察；一次观察只在取得后的 `validForMs`（60 秒）内可用于动作。看图和决策超过这个时间时，重新观察并按新图像操作：`OBSERVATION_EXPIRED` 表示观察已过期，`OBSERVATION_STALE` 表示已被更新的观察取代或已被动作消耗。下一步动作前必须重新观察，并核对控件取值/状态和可见效果。坐标越界、显示几何变化或键盘焦点变化都会被拒绝。不包括其他显示器。不得猜测像素位置，也不得复用过期的 candidate。中间没有任何变化时，直接用已核验的动作后观察做下一步决策，不重复读取。
@@ -83,7 +86,7 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 
 ## 危险动作：由用户确认
 
-执行危险动作之前，运行时会暂停，在 Windows 屏幕顶部展开的控制栏或 macOS 本机对话框中请求确认；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；每一次 `application.kill`；以及 Shift+Delete。标签判定覆盖不到无标签图标和其他措辞，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、接管或停止）或 `CONFIRMATION_EXPIRED`（Windows 超时）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：确认控件无法显示（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认控件。
+执行危险动作之前，运行时会暂停，在 Windows 和 macOS 顶部展开的控制栏中请求确认；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；每一次 `application.kill`；以及 Shift+Delete。标签判定覆盖不到无标签图标和其他措辞，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、接管或停止）或 `CONFIRMATION_EXPIRED`（超时）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：确认控件无法显示（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认控件。
 
 ## 接管、停止与恢复
 
@@ -98,7 +101,7 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 macOS arm64 开发者预览版运行 `DSphere Desktop.app/Contents/MacOS/dsphere-desktop`，MCP 参数相同。实际负责的宿主进程需要“辅助功能”和“屏幕录制”权限；在该启动上下文中运行 `permissions --json` 可同时查看两项，系统权限不能代替会话授权（[macOS 安装](setup-macos.zh-CN.md)）。
 
 - Control+Option+F12 是紧急停止快捷键。桌面启动器对应 Command+Space。
-- 图像和 candidate 坐标都是截图的物理像素；Retina 换算由组件和 driver 负责，不由你处理。
+- 图像、元素和坐标都使用返回截图的像素；Retina 换算由组件和 driver 负责，不由你处理。
 - 敏感性未知的 AX 文本取值会被省略；candidate 未声明所需动作时，使用已批准的图像和键盘路径。
 - 截图排除自身界面只是尽力而为。
 - 本预览版不是已签名的正式版本，也不代表已认证与已安装浏览器/后端的集成。

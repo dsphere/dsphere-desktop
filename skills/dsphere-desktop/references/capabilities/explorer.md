@@ -2,7 +2,7 @@
 
 On Windows x64 or macOS arm64 check the connected catalog for `explorer`. Use an approved desktop session. Bring the intended window to the foreground through an approved step and observe again. Use the returned target ID and send the desired surface in `observe` params.
 
-On macOS, use the same `explorer` request in a local Finder folder. Use the app’s object interface when Automation is already available. The folder method is `finder`. Require Accessibility and Screen Recording. Finder inspection is limited to ordinary local, non-hidden entries. Links, application packages, cloud items and virtual folders can make the object view unavailable. The `recycle` operation uses Trash. Native confirmation appears in a local dialog on macOS.
+On macOS, use the same `explorer` request in a local Finder folder. Use the app’s object interface when Automation is already available. The folder method is `finder`. Require Accessibility and Screen Recording. Finder inspection is limited to ordinary local, non-hidden entries. Links, application packages, cloud items and virtual folders can make the object view unavailable. The `recycle` operation uses Trash. The same top bar expands for confirmation on both platforms.
 
 ```json
 {"target":"<approved-target>","surface":"explorer"}

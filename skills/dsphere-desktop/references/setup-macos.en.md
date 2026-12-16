@@ -54,16 +54,18 @@ This writes only the current user's desktop host manifest, `~/Library/Applicatio
 
 ## 5. Accessibility, Screen Recording and Gatekeeper
 
-After the first successful host registration, the installed app opens a welcome window. If it was closed or did not appear, open the verified `DSphere Desktop.app` in this Skill. Updates and ordinary connections skip the welcome window.
+After the first successful host registration, the installed app checks both permissions. If both are already granted, the guide exits without showing a window. This also applies to Quit & Reopen, manual launches, the interactive `permissions` command and agent requests. If a permission is missing, open the verified `DSphere Desktop.app` in this Skill to resume setup. Updates and ordinary connections skip the welcome window.
 
 1. Choose **Continue**. Review **Device Control and Data Access** (Accessibility) and **Screen Recording**.
 2. Choose **Allow** for a missing permission. In System Settings → Privacy & Security, enable DSphere Desktop yourself. If the app is missing, drag it from the floating guide to the list above and enable it. Use the copy in the guide when several installations share a name.
 3. Return with the back arrow if needed. Repeat for the other permission under Screen & System Audio Recording (Screen Recording on older systems). Use **Check Again** if the switch has changed. Quit and reopen the app if macOS asks.
 4. Final **Continue** is enabled only when both permissions are on. Closing setup leaves the installation intact. Desktop tasks still require session approval.
 
-A new session blocked by missing access still requests the first required pane. Only the person can change the switches for the responsible app. Retry the original task explicitly after setup.
+If a new session returns `ACCESSIBILITY_REQUIRED` or `SCREEN_RECORDING_REQUIRED`, stop. Hosts advertising `permissionSetup.onMissingPermission:"welcome"` already request the welcome window. Do not request a second launch. Tell the person to choose Continue and follow the steps above. Wait for an explicit retry.
 
-When the person asks for permission setup alone, check the live catalog and use `dsdesktop_invoke {method:"permissions.open", params:{}}` on an idle connected Mac advertising that method. No session ID, operation ID, path or URL is accepted. The result includes `required` (`ACCESSIBILITY_REQUIRED`, `SCREEN_RECORDING_REQUIRED` or null) and `opened`. An accepted navigation does not prove permission was granted. If opening fails, give the path above. For a passive check use `"$DESKTOP_EXE" permissions --json` in the responsible launch context.
+For a walkthrough without a task, check the live outside-agent catalog on an idle connected Mac. When `permissionSetup` is present, call `dsdesktop_invoke` with `{"method":"permissions.open","params":{"view":"welcome"}}`. If both permissions are granted, no window is expected. The legacy `permissions.open` request with `params:{}` goes directly to the first missing pane, or opens nothing if access is complete. Use it only for direct settings navigation when advertised. No session ID, operation ID, path or URL is accepted.
+
+The response gives `required` (`ACCESSIBILITY_REQUIRED`, `SCREEN_RECORDING_REQUIRED` or null) and `opened`. An accepted launch does not prove the user granted access. If the guide is unavailable or fails to open, direct the person to the installed app above. For a passive check use `"$DESKTOP_EXE" permissions --json` in the responsible launch context.
 
 Developer builds may need the person's Gatekeeper approval: when macOS blocks the program because Apple can't verify it, they open System Settings → Privacy & Security, click Open Anyway next to “DSphere Desktop”, then retry in the install sheet. Production candidates must be signed and notarized. Never tell users to disable Gatekeeper, and never bypass it yourself (for example by removing quarantine).
 

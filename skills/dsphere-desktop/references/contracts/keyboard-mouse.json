@@ -5,13 +5,18 @@
   },
   "actions": [
     "click",
+    "move",
+    "mouse_down",
+    "mouse_up",
     "open",
     "select",
     "type",
     "set-value",
     "key",
+    "hold_key",
     "shortcut",
     "scroll",
-    "drag"
+    "drag",
+    "wait"
   ]
 }

@@ -54,16 +54,18 @@ node scripts/verify-package.mjs --platform macos-arm64
 
 ## 5. 辅助功能、屏幕录制与 Gatekeeper
 
-首次成功注册宿主后，已安装的应用会显示欢迎窗口。如果窗口已关闭或没有出现，请打开当前 Skill 内经过验证的 `DSphere Desktop.app`。更新和日常连接不会弹出欢迎窗口。
+首次成功注册宿主后，已安装的应用会检查两项权限。如果两项均已授权，引导会直接退出，不显示窗口。系统提示“退出并重新打开”、手动打开应用、运行交互式 `permissions` 命令和智能体请求引导时均适用。仍缺少权限时，可打开当前 Skill 内经过验证的 `DSphere Desktop.app` 继续设置。更新和日常连接不会弹出欢迎窗口。
 
 1. 点击**继续**，查看**设备控制与数据访问**（辅助功能）和**屏幕录制**的授权状态。
 2. 点击缺少权限那一行的**允许**。请在“系统设置 → 隐私与安全性”中亲自开启 DSphere Desktop 的开关。如果列表中没有该应用，请将浮动指引中的应用拖到上方列表，再开启开关。有多个同名副本时，请使用指引中的这一份。
 3. 如需返回，点击左箭头。按相同步骤在“屏幕与系统录音”（旧版为“屏幕录制”）中完成另一项授权。更改开关后可点击**重新检查**。如系统提示，请退出并重新打开应用。
 4. 两项权限都已开启时，才能点击最后的**继续**。关闭引导会保留安装结果。控制电脑仍需单独的会话授权。
 
-新会话因宿主缺少权限而被阻止时，组件仍会尝试打开第一项缺失权限对应的系统页面。只有用户可以亲自开启宿主应用的开关。完成授权后请手动重试原任务。
+新会话返回 `ACCESSIBILITY_REQUIRED` 或 `SCREEN_RECORDING_REQUIRED` 时停止操作。能力目录包含 `permissionSetup.onMissingPermission:"welcome"` 的宿主已尝试打开欢迎窗口，不要重复打开。请用户点击“继续”，按上述步骤亲自开启权限，等待用户明确要求重试。
 
-用户只要求打开权限设置时，确认本机已连接、空闲且能力目录包含 `permissions.open`，再调用 `dsdesktop_invoke {method:"permissions.open", params:{}}`。不传入会话 ID、操作 ID、路径或网址。返回的 `required` 为 `ACCESSIBILITY_REQUIRED`、`SCREEN_RECORDING_REQUIRED` 或 null。`opened` 只表示系统接受了打开请求。打开失败时告知用户上述路径。如需只读检查，在实际宿主进程上下文中运行 `"$DESKTOP_EXE" permissions --json`。
+用户想了解如何授权时，在本机已连接、空闲且外部智能体的实时能力目录包含 `permissionSetup` 时，通过 `dsdesktop_invoke` 发送 `{"method":"permissions.open","params":{"view":"welcome"}}`。无需启动控制会话，两项都已授权时不会显示引导窗口。只有用户明确要求直达系统页面且目录提供 `permissions.open` 时才用原来的 `params:{}`，它打开第一项缺失权限的设置页面，两项已授权时不打开任何页面。不传入会话 ID、操作 ID、路径或网址。
+
+返回的 `required` 为 `ACCESSIBILITY_REQUIRED`、`SCREEN_RECORDING_REQUIRED` 或 null。`opened` 只表示系统接受了打开请求。引导不可用或打开失败时，请用户手动打开上面的应用。如需只读检查，在实际宿主进程上下文中运行 `"$DESKTOP_EXE" permissions --json`。
 
 开发构建可能需要用户批准 Gatekeeper：macOS 因 Apple 无法验证而阻止程序打开时，用户打开“系统设置 → 隐私与安全性”，在“DSphere Desktop”旁点击“仍要打开”，然后回到安装面板重试。正式候选版本必须经过签名和公证。不得让用户关闭 Gatekeeper，也不得自行绕过它（例如移除隔离属性）。
 
