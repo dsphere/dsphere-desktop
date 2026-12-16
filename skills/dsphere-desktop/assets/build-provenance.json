@@ -11,6 +11,11 @@
       "builtAt": "2026-12-16T11:03:59.558Z",
       "toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
       "programVersion": "1.0.3"
+    },
+    "macos-arm64": {
+      "builtAt": "2026-12-16T11:02:10.303Z",
+      "toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "programVersion": "1.0.3"
     }
   }
 }
