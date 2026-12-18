@@ -3,6 +3,11 @@
   "skillVersion": "1.0.5",
   "artifacts": [
     {
+      "path": "macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop",
+      "size": 39990192,
+      "sha256": "f7d94fabfc8afbdfcf14e941204d241fbfcb33142e48514dbcc4b0611fb5a673"
+    },
+    {
       "path": "windows-x64/dsphere-desktop.exe",
       "size": 51319256,
       "sha256": "48fd49a7044d22428d7955d5b4b59e1dcdc862d1c9befecc5dbe7d7c26ef2fec"
