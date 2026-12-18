@@ -7,7 +7,7 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 
 每个桌面任务都由你自己规划，并通过 `dsdesktop_` 工具逐步执行：每一步都先观察、再核验。通过[能力索引](capability-index.md)只查阅本次任务所需的分组指南与命令契约。遵守[能力发现与结果核验](capability-discovery.md)和[数据与授权](data-and-consent.md)规则。
 
-同一任务的结果核验使用已获批的会话。普通观察和选择无需重复确认。当 `taskLaunch.available` 为真时，用户在外部代理发起桌面任务即授权本次主屏幕截取和输入，无需再次确认。发起前应说明证据接收方，授权最长 15 分钟，不包括额外应用控制。受信任的外部宿主也可以通过[一次性签名凭据](capabilities/session.md#trusted-outside-task-approval)证明用户已批准本次桌面任务。其他情况保留本机授权，禁止自行声明已批准。文件变更、有风险或无法判断的命令及其他危险操作仍需逐次确认。
+同一任务的结果核验使用已获批的会话。普通观察和选择无需重复确认。当 `taskLaunch.available` 为真时，用户在外部代理发起桌面任务即授权本次主屏幕截取和输入。每个代理应用首次发起时，顶部控制栏会显示该应用及其发布者并询问一次，选择「是」后该应用不再询问。用户按下停止后，所有应用都会重新询问。无法识别的应用每次都会询问。发起前应说明证据接收方，授权最长 15 分钟，不包括额外应用控制。受信任的外部宿主也可以通过[一次性签名凭据](capabilities/session.md#trusted-outside-task-approval)证明用户已批准本次桌面任务。其他情况保留本机授权，禁止自行声明已批准。文件变更、有风险或无法判断的命令及其他危险操作仍需逐次确认。
 
 ## 任务开始前
 
@@ -19,7 +19,7 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 ## 申请会话与授权
 
 1. 调用 `dsdesktop_invoke`，`method: "session.request"`，`params: {"scope": "desktop", "provider": "<actual-provider-id>"}`；可选的 `reason` 为不超过 500 个字符的纯文本。`provider` 写证据的实际去向；只有确实在本机推理时才省略。旧客户端默认 scope 为 `windows`，因此始终显式写明。
-2. 若出现授权提示，等待用户在顶部控制栏选择是（Yes）或否（No）。Yes 仅授权栏中显示的范围和证据接收方，有效期为 15 分钟。选择 No、按 Escape 或 60 秒未响应均拒绝请求。接管和停止按钮仅在授权后显示。以前保存的桌面授权在撤销前仍可能生效。禁止自行批准。申请窗口权限前，请用户将目标窗口置于前台。只有需要将获批窗口切换到前台时才申请 `foreground: true`。
+2. 若出现授权提示，等待用户在顶部控制栏选择是（Yes）或否（No）。Yes 仅授权栏中显示的范围和证据接收方，有效期为 15 分钟。选择 No 或按 Escape 返回 `CONSENT_DECLINED`。60 秒无人响应返回 `CONSENT_EXPIRED`，不授予任何权限，此时应告知用户需在电脑前操作，收到回复后再重新申请。接管和停止按钮仅在授权后显示。以前保存的桌面授权在撤销前仍可能生效。禁止自行批准。申请窗口权限前，请用户将目标窗口置于前台。只有需要将获批窗口切换到前台时才申请 `foreground: true`。
 3. 保留返回的 `sessionId` 和不透明的 target ID。
 
 `desktop` 范围（可视桌面）包括主显示器上可见内容的截图，以及向该显示器上新打开应用的前台输入。它比所选窗口授权更宽，仅用于用户主动发起的桌面任务。只需要已有的所选窗口时使用 `windows` 范围；窗口模式保留有界的 candidate 和保守的可选图像，前台操作仍需单独批准，超出所授窗口范围的弹窗需要重新批准。已批准的主显示器上出现的弹窗仍在可视范围内。
@@ -33,24 +33,24 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 调用 `dsdesktop_read`，`method: "observe"`，传入会话 ID 和 `params: {"target": "<approved-target>"}`（`includeScreenshot` 可选）。它返回 `observationId`。桌面观察返回一张作为 MCP 图像块的主显示器 PNG，以及前台窗口的无障碍 `elements`：
 
 - 每个元素含不透明的 `candidate`、角色、标签、安全取值、支持的动作、已知时的启用/选中状态，以及以返回图像像素表示的 `frame {x,y,w,h}`。
-- `accessibility` 报告来源、状态（`complete`、`partial`、`unavailable`、`timeout`）、完整标记、元素数量和耗时毫秒数。上限为 256 个控件、深度 25、遍历 500 ms、补充信息 2 秒；控件更多的屏幕保留前 256 个并报告 `partial`。窗口范围观察到控件更多的窗口时同样保留前 256 个，设置 `elementsTruncated: true` 与 `complete: false`，且不返回截图。没有列出某个控件，不代表屏幕上没有它。在 Windows 上，只通过 MSAA 提供内容的 Chromium 页面会经 MSAA 读取。按候选输入（`type`）的文本不能为空：要清空输入框，先点击它的候选，再按 Command+A（Windows 上为 Ctrl+A）和 Delete。无障碍读取失败不会使原本有效的截图失效。
+- `accessibility` 报告来源、状态（`complete`、`partial`、`unavailable`、`timeout`）、完整标记、元素数量和耗时毫秒数。`incompleteReason` 说明控件可能缺失的原因，`hiddenControls` 是因位于屏幕外或没有尺寸而未列出的控件数量。上限为 256 个控件、深度 25、遍历 500 ms、补充信息 2 秒；控件更多的屏幕优先保留已打开的菜单和对话框，其次是可操作的控件，最多 256 个，并报告 `partial`。窗口范围观察到控件更多的窗口时同样按此规则保留 256 个，设置 `elementsTruncated: true` 与 `complete: false`，且不返回截图。没有列出某个控件，不代表屏幕上没有它。在 Windows 上，只通过 MSAA 提供内容的 Chromium 页面会经 MSAA 读取。按候选输入（`type`）的文本不能为空：要清空输入框，先点击它的候选，再按 Command+A（Windows 上为 Ctrl+A）和 Delete。无障碍读取失败不会使原本有效的截图失效。 在 macOS 上，点击文本区域会把光标放在文本中间：要在末尾添加文本，请先按 Command+Down。
 - 图像和 `elements` 一起阅读。使用图像块，而不是 base64 文本。坐标和元素 frame 都是返回图像的像素，图像长边最多 1366；运行时负责换算到显示器（`scale`）。不得自行缩放图像或换算坐标。桌面观察还会在光标位于画面内时附带图像像素坐标 `cursorPosition {x, y}`，并支持传入 `region: {x, y, width, height}` 获取原生分辨率局部放大图（放大图上的像素可直接用于点击）。当 `recommendedTargeting` 为 `"coordinates"` 时，优先使用图像坐标而非 candidate。
 - 截图期间前台窗口切换时，仍返回图像，但 `foregroundKnown: false` 且没有 candidate。点击或输入前重新观察。
 
-普通图像观察中，`includeScreenshot: false` 不是只读无障碍信息的快速桌面路径。预期会发生启动、切换或弹窗变化时，遵循有界的[变化就绪策略](readiness.md)。
+在桌面范围内，`includeScreenshot: false` 与 `purpose: "controls"` 相同，只返回控件，不返回图像。使用坐标操作前须重新获取带图像的观察。预期会发生启动、切换或弹窗变化时，遵循有界的[变化就绪策略](readiness.md)。
 
 ## 动作：candidate 或坐标
 
-在 macOS 上，`accessibility.domain` 为 `native-window-content` 时，证据范围是前台窗口的原生控件，不含折叠菜单，也不授予截图权限。只有在该范围完整且已启用的具名 `AXTextField` 明确提供 `set_value` 时，才能指定 candidate 通过 `type` 替换单行文本。提供不含制表符、换行符的完整新值。每次写入后重新获取完整证据，逐字核对字段值。如果字段、焦点、身份、可写性或覆盖范围无法确认，立即停止。不带 candidate 的输入仍在当前选区插入。
+在 macOS 上，`accessibility.domain` 为 `native-window-content` 时，证据范围是前台窗口的原生控件，不含折叠菜单，也不授予截图权限。只有在该范围完整且已启用的具名 `AXTextField` 明确提供 `set_value` 时，才能指定 candidate 通过 `type` 替换单行文本。提供不含制表符、换行符的完整新值；字段已有文本时，还要加上 `existingText: "replace"`。每次写入后重新获取完整证据，逐字核对字段值。如果字段、焦点、身份、可写性或覆盖范围无法确认，立即停止。不带 candidate 的输入仍在当前选区插入。
 
-在 Windows 上，对可编辑字段指定 candidate 执行单行 `type` 会替换字段值。在光标处插入时，先确认焦点和选区，再执行不带 candidate 的 `type`。继续操作前核对新值。系统文件选择器中，即便路径清晰可见，无障碍接口仍可能返回空值。
+在 Windows 上，对可编辑字段指定 candidate 执行单行 `type` 会替换字段值。字段已有文本时，必须指定 `existingText: "replace"`。要保留原文本并在光标处插入，使用 `existingText: "insert"`。未指定时，该步骤会以 `TEXT_EXISTS` 拒绝，不发送任何输入。继续操作前核对新值。系统文件选择器中，即便路径清晰可见，无障碍接口仍可能返回空值。
 
 在 Windows 和 macOS 上，会话控制条挡住候选控件时会移到对侧，直接点击控制条上的坐标仍会被拒绝。
 
 调用 `dsdesktop_invoke`，`method: "act"`，传入会话 ID、网关层级的新的不透明 `operationId`，以及包含准确 `observationId` 的 `params`：
 
-- Candidate：`{action: "click", candidate}` 或 `{action: "type", candidate, text}`。当前 candidate 的标签、角色、状态和位置能确认是目标且已启用的控件时，优先使用它；`type` 需要该控件支持 `set_value`。Candidate 绑定到该次观察和前台窗口。不受支持、已禁用、不属于该窗口或已过期的 candidate 会被拒绝。
-- 坐标，取自当前图像：`click`（`x`、`y`，可选 `button`、`count`、`modifiers`）、`move`（`x`、`y`）、`mouse_down` / `mouse_up`（`x`、`y`，可选 `button`、`modifiers`）、`drag`（`x`、`y`、`toX`、`toY`）、`scroll`（`x`、`y`、`direction`、`amount`）、`type`（向当前焦点输入 `text`，macOS 上可选 `paste: true` 通过剪贴板粘贴并自动恢复原剪贴板内容；不会清空字段）、`key`（`key`、`modifiers`）、`hold_key`（`key`，可选 `modifiers`、`durationMs` 50–5000）、`wait`（`durationMs` 100–5000），以及用 `shortcut` `launcher` 打开可见的系统启动器。确切格式和取值范围见[能力说明](capability-index.md)。
+- Candidate：`{action: "click", candidate}` 或 `{action: "type", candidate, text, existingText?}`。当前 candidate 的标签、角色、状态和位置能确认是目标且已启用的控件时，优先使用它；`type` 需要该控件支持 `set_value`。Candidate 绑定到该次观察和前台窗口。不受支持、已禁用、不属于该窗口或已过期的 candidate 会被拒绝。
+- 坐标，取自当前图像：`click`（`x`、`y`，可选 `button`、`count`、`modifiers`）、`move`（`x`、`y`）、`mouse_down` / `mouse_up`（`x`、`y`，可选 `button`、`modifiers`）、`drag`（`x`、`y`、`toX`、`toY`，可选途经点 `via` 和 `durationMs` 100–10000）、`scroll`（`x`、`y`、`direction`、`amount` 1–100，可选 `modifiers`）、`type`（向当前焦点输入 `text`，macOS 上可选 `paste: true` 通过剪贴板粘贴并自动恢复原剪贴板内容；不会清空字段）、`key`（`key`、`modifiers`，可选 `repeat` 1–100）、`hold_key`（`key`，可选 `modifiers`、`durationMs` 50–100000）、`wait`（`durationMs` 100–100000），以及用 `shortcut` `launcher` 打开可见的系统启动器。确切格式和取值范围见[能力说明](capability-index.md)。
 - 不得把 candidate 与坐标、`button`/`count` 或拖动终点混用。被拒绝或结果不确定的 candidate 动作，不得自动改为坐标动作重试。
 
 每个动作都会消耗其观察；一次观察只在取得后的 `validForMs`（60 秒）内可用于动作。看图和决策超过这个时间时，重新观察并按新图像操作：`OBSERVATION_EXPIRED` 表示观察已过期，`OBSERVATION_STALE` 表示已被更新的观察取代或已被动作消耗。下一步动作前必须重新观察，并核对控件取值/状态和可见效果。坐标越界、显示几何变化或键盘焦点变化都会被拒绝。不包括其他显示器。不得猜测像素位置，也不得复用过期的 candidate。中间没有任何变化时，直接用已核验的动作后观察做下一步决策，不重复读取。
@@ -86,7 +86,7 @@ Windows 或 macOS 能力目录提供 `explorer` 或 `terminal` 时，优先使�
 
 ## 危险动作：由用户确认
 
-执行危险动作之前，运行时会暂停，在 Windows 和 macOS 顶部展开的控制栏中请求确认；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；每一次 `application.kill`；以及 Shift+Delete。标签判定覆盖不到无标签图标和其他措辞，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、接管或停止）或 `CONFIRMATION_EXPIRED`（超时）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：确认控件无法显示（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认控件。
+执行危险动作之前，运行时会暂停，在 Windows 和 macOS 顶部展开的控制栏中请求确认；用户点击“Confirm”之前不发送任何输入。运行时依据自身数据判定：点击的控件标签含 delete、remove、erase、uninstall、discard、destroy、wipe、purge、empty trash、empty recycle bin、format disk/drive，或 删除、移除、清空、卸载、销毁、抹掉、格式化（坐标点击以包含该点的最小 candidate 判定）；点击标签含 send、pay、submit 或 发送、提交、支付、付款 的按钮、链接、菜单项或图像；焦点所在按钮带有上述标签时按 Return 或 Space，在 macOS 上还包括对话框默认按钮带有上述标签时按 Return；输入的文字含换行时按 Return 处理；对话框标题或正文含上述删除类词语时，点击“确定”“是”等按钮，但取消、否、关闭、返回、帮助除外（仅限必须先处理才能继续使用应用的对话框，以及网页中标记为对话框的区域）；在微信、企业微信、QQ、钉钉、飞书、Lark、Slack、Microsoft Teams、Telegram、WhatsApp、Discord 或“信息”中按 Return（包括同时按住 Ctrl 或 Command）或输入换行，每个应用在会话结束前只确认一次；每一次 `application.kill`；Shift+Delete；以及 macOS 上的 Command+Delete（`cmd` 加 `delete` 或 `backspace`）。这些判定覆盖不到无标签图标、其他措辞，以及在其他应用的文本框中按 Return 直接发送的情况，因此凡是删除、移除、覆盖或发送且无法撤销的步骤，都在 `act` 的 params 里加 `"dangerous": true`。该标记只能增加确认，不能跳过确认。在上述聊天应用中按 Return 时不要加此标记，否则每次都会询问用户。act 调用最多等待 60 秒。`CONFIRMATION_DECLINED`（取消、Esc、回车、接管或停止）或 `CONFIRMATION_EXPIRED`（超时）：未发送任何输入；除非用户在对话中再次要求，否则不要重复该步骤。`CONFIRMATION_UNAVAILABLE`：确认控件无法显示（例如桌面已锁定）；未发送任何输入。不得用桌面输入操作确认控件。
 
 ## 接管、停止与恢复
 

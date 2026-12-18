@@ -1,3 +1,6 @@
+> **macOS arm64 only / 仅支持 Apple 芯片的 macOS**
+> This tag contains only the Apple Silicon app. For Windows, resolve its own platform pointer below.
+
 # dsphere-desktop 安装与更新 / Installation and update
 
 按用户的语言完成以下流程。This guide is for the **production** channel only.
@@ -117,8 +120,8 @@ Released programs are signed. The Windows program `dsphere-desktop.exe` carries 
 
 只能使用已校验的包内程序注册 Native Host：`<program> integrations native-host install`，注册前后用 `integrations native-host install --check` 只读回读。不得通过 `reg add`、注册表 API、直接写文件或临时脚本自行写入 manifest 或注册表，不写 HKLM，不改动 `com.dsworkspace.agent`。Native Agent 的 Native Host、MCP 配置项和 Skill 保持不动，单独配置。桌面控制进行中时安装或替换会被拒绝：先结束会话。不得覆盖正在运行的程序。无法在浏览器所属用户自身的上下文中手动注册时，请本人在正常用户会话中运行已验证 Skill 的安装命令；沙箱内回读成功不能作为验收。
 
-安装后加载包中 `SKILL.md`，按用户语言只执行当前操作系统的 `references/guide.*.md` 与 `references/setup-windows.*.md` 或 `references/setup-macos.*.md`，不要混用平台步骤。报告安装完成前，按 `references/documentation-memory.md` 完整阅读包内文档并更新 Skill 包外的版本化记忆缓存。
-Load the installed SKILL.md and execute only the current OS/language setup references. Follow their detection and Native Host registration exactly; do not invent paths, registry roots or permission grants. Before reporting installation complete, read all bundled documentation as `references/documentation-memory.md` describes and refresh the versioned memory cache kept outside the Skill.
+安装后加载包中 `SKILL.md`，按用户语言只执行当前操作系统的 `references/guide.*.md` 与 `references/setup-windows.*.md` 或 `references/setup-macos.*.md`，不要混用平台步骤。报告安装完成前，完整阅读 `SKILL.md` 和 `references/guidance/basic-task.md`，并按 `references/documentation-memory.md` 更新 Skill 包外的笔记。其他文档在任务需要时再读。
+Load the installed SKILL.md and execute only the current OS/language setup references. Follow their detection and Native Host registration exactly; do not invent paths, registry roots or permission grants. Before reporting installation complete, read `SKILL.md` and `references/guidance/basic-task.md` in full and refresh the notes kept outside the Skill as `references/documentation-memory.md` describes. Read other pages when a task needs them.
 
 Windows 执行用户级 install 与只读回验，只写当前用户的 manifest `%LOCALAPPDATA%\dsphere\NativeMessagingHosts\com.dsphere.desktop.json` 和 HKCU 32 位注册表视图 `Software\Dsphere\NativeMessagingHosts\com.dsphere.desktop`；macOS 执行同一 install，只写 `~/Library/Application Support/Dsphere/NativeMessagingHosts/com.dsphere.desktop.json`（没有注册表），不读取、复制或修改浏览器应用内的任何内容。Native Host 为 `com.dsphere.desktop`，仅维护本通道；其他浏览器不配置，DSphere 浏览器未安装时按上方前提给出下载页。macOS 可能要求为 DSphere Desktop 授予“辅助功能”和“屏幕录制”权限：在启动它的上下文中运行 `<program> permissions --json` 查看，启动应用会打开权限状态窗口，由用户在“系统设置”中授予；系统权限不能代替会话授权。
 外部智能体请先按 references/client-setup.zh-CN.md 执行 `node scripts/setup-mcp.mjs --check`。确认安装后运行 `node scripts/setup-mcp.mjs --confirmed`，按回读的 descriptor 配置本地 MCP `dsphere-desktop`，保留备份和现有信任设置。Windows 受限客户端请本人在正常用户会话中执行。

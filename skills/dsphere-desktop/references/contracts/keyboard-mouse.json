@@ -18,5 +18,29 @@
     "scroll",
     "drag",
     "wait"
-  ]
+  ],
+  "fastSteps": {
+    "version": 1,
+    "parameter": "steps",
+    "routes": [
+      "controls",
+      "window"
+    ],
+    "minSteps": 2,
+    "maxSteps": 6,
+    "startWithinMs": 20000,
+    "actions": {
+      "controls": [
+        "click",
+        "type",
+        "key"
+      ],
+      "window": [
+        "click",
+        "type",
+        "key",
+        "scroll"
+      ]
+    }
+  }
 }

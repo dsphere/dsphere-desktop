@@ -35,6 +35,11 @@ scheduling; compare it with, rather than add it to, the individual branch times.
 These timings go only to the owning client, never the journal or backend. They
 do not change permissions, capture resolution, validation, deadlines or outcomes.
 
+`timing.driverRecoveryMs` appears only when this observation first replaced a
+driver that had failed or exited. The session, its targets and its expiry are
+unchanged. An action lost with the old driver keeps its recorded outcome, and is
+never sent again.
+
 macOS may also return `preContextStages` and `postContextStages` inside that
 timing object. Each has `schemaVersion:1`, `requestUs`, `otherUs`, and six fixed
 `stages`: `secureContext`, `display`, `windows`, `foreground`, `identity`, and

@@ -32,5 +32,19 @@
     "minIntervalMs": 100,
     "maxObservations": 3,
     "hintOnly": true
+  },
+  "fastList": {
+    "version": 1,
+    "parameter": "controlList",
+    "values": [
+      "short",
+      "changes"
+    ],
+    "maxText": 80,
+    "find": [
+      "text",
+      "role"
+    ],
+    "maxFound": 40
   }
 }

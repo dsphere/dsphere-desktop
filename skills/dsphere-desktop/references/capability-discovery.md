@@ -22,7 +22,7 @@ For utilities read [the shared request](guidance/utility.md) and just the matchi
 
 ## Combined action and readback
 
-On a direct MCP connection with `actionReadback.version:1`, prefer one call for a supported action and its first fresh observation. Read the catalog before observing. Use the same session and the immediately preceding observation ID. The connector derives the target and runs one ordinary read after a verified or delivered-unverified action. Every other tool call clears this association. The option is absent on older connections and in Chat.
+On a direct MCP connection with `actionReadback.version:1`, prefer one call for a supported action and its first fresh observation. Read the catalog before observing. Use the same session and the immediately preceding observation ID. The connector derives the target and runs one ordinary read after a verified or delivered-unverified action. Every other tool call clears this association, except a desktop `act` whose receipt reports `observationReusable:true`. The option is absent on older connections and in Chat.
 
 | Previous observation | Method | Optional `params.readback` |
 |---|---|---|
@@ -44,6 +44,7 @@ Check the MCP error flag and content type before decoding the text block. Preser
 | Evidence | Interpretation and next step |
 |---|---|
 | `ok:false`, `dispatched:false`, `stage:"readback-preflight"` | The connector rejected this invocation before calling the runtime. `FOREGROUND_UNKNOWN` means the observation lacked a verified foreground. `READBACK_STALE` means no matching binding remains. Discard the observation. |
+| `CLIENT_BUSY` | Too many requests are waiting on this connection. This one was not sent, and later ones are refused too until the waiting ones finish. Read their replies, check fresh evidence, then continue from the refused step. Send one action at a time. |
 | `ok:false`, `dispatched:false`, `stage:"input-validation"` | The runtime rejected the click before input. With `observe.foregroundClickGuard:true`, candidate clicks and combined visual clicks check the window at the point. Stop on `TARGET_OCCLUDED` or `FOCUS_CHANGED`. Never drop readback to bypass the refusal. |
 | Delivery receipt with `result.readback.ok:false` | Retain the receipt. A foreground loss during readback cannot undo the input. Only fresh evidence can establish the effect. |
 | Non-JSON text, a missing receipt, a transport failure or `outcome-unknown` | Stop input. Respect a host refusal. When permitted, check `operation.status` with the original ID and obtain fresh read-only evidence. `OPERATION_UNKNOWN` only means the session has no matching entry. Never retry automatically. |

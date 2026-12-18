@@ -11,7 +11,9 @@ The catalog shows what was built. Check the selected native method's
 When present, `enabledWriteProofs` describes the Excel proof levels enabled
 by policy. Never lower proof or try a different route after a refusal.
 On `CAPABILITY_PAUSED` or `PILOT_STATE_UNAVAILABLE`, stop dependent work
-and report the reason. Only a local operator manages rollout.
+and report the reason. Only a local operator manages rollout. A paused Word,
+PowerPoint or Excel feature also stops input in that application, but not in
+others. Never use another application to reach the paused one.
 
 On `RECONCILIATION_REQUIRED`, partial or unknown delivery, keep the original
 operation ID, reacquire local consent if necessary and inspect the same
@@ -125,8 +127,8 @@ re-read an unchanged screen, or persist/reload raw UI JSON between every step.
 Partial UIA is not an empty screen. If screenshot and UIA show a transition,
 take a bounded fresh observation instead of repeating the input.
 
-Desktop scope currently requires image-backed evidence. Do not assume that
-includeScreenshot:false provides a fast accessibility-only desktop route.
+On the desktop, includeScreenshot:false returns controls without an image, like
+purpose:"controls". Coordinate actions need an observation with an image.
 Do not resize images and feed scaled coordinates back into native-pixel input.
 
 ## Measure the next live run

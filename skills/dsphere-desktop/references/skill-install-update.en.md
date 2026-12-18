@@ -30,9 +30,9 @@ Check the version pointer only during first-time installation, an explicit Skill
 7. Restart: reload the client's Skill catalog and restart the client when its configuration reader requires it. A browser restart waits for the person's save-work/full-restart confirmation; never kill their browser or a running program.
 8. Verify the connection with the read-only checks of the setup guide (`dsdesktop_list_instances`, `dsdesktop_get_runtime_status`, `dsdesktop_list_capabilities`). Remove the old folder only after this succeeds.
 
-## Documentation learning after every installation or upgrade
+## What to read after an installation or upgrade
 
-After verifying the installed package, follow [documentation learning and agent memory](documentation-memory.md): read all bundled documentation and references completely, including every platform/language guide, then rebuild your own versioned cache outside the Skill package. This is required for every installation, reinstallation and upgrade, not just the first use. Report coverage and whether memory is durable or session-only; incomplete reading must not be reported as complete. Execute only the current platform's setup.
+After verifying the installed package, read `SKILL.md` and the [basic guide](guidance/basic-task.md) from beginning to end, then [renew your notes](documentation-memory.md). Read other pages when a task needs them. Do this after every installation, reinstallation and upgrade. Execute only the current platform's setup.
 
 ## Update
 
