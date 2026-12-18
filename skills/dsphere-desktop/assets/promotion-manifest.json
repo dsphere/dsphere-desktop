@@ -15,32 +15,16 @@
       "shipped": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba"
     },
     "assets/build-provenance.json": {
-      "canonical": "c9bf6aacaae1e5ff108cf2406d55acaf42991e9ec1eb0cd65933a9607e8b32c9",
-      "shipped": "c9bf6aacaae1e5ff108cf2406d55acaf42991e9ec1eb0cd65933a9607e8b32c9"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/CodeResources": {
-      "canonical": "bd9382d86a3d776a05a90f2e8926eb1162ff3891ede70da033aa138a0c2c9908",
-      "shipped": "bd9382d86a3d776a05a90f2e8926eb1162ff3891ede70da033aa138a0c2c9908"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/Info.plist": {
-      "canonical": "5f40d96d1e5547f13ddf7d5bdd3b3adcbad03d5aed3749d333efca93c5a54d47",
-      "shipped": "5f40d96d1e5547f13ddf7d5bdd3b3adcbad03d5aed3749d333efca93c5a54d47"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/MacOS/dsphere-desktop": {
-      "canonical": "34c9e6fb41884df31a3d351a258810d9e06a472dd3665031d4a11d08ad567c07",
-      "shipped": "34c9e6fb41884df31a3d351a258810d9e06a472dd3665031d4a11d08ad567c07"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/Resources/AppIcon.icns": {
-      "canonical": "fe9e6599f59f24735f367bccb9aa03fb6c26e62c4ff6f4c42de0edae819d5858",
-      "shipped": "fe9e6599f59f24735f367bccb9aa03fb6c26e62c4ff6f4c42de0edae819d5858"
-    },
-    "assets/native/macos-arm64/DSphere Desktop.app/Contents/_CodeSignature/CodeResources": {
-      "canonical": "9bc5486e3f5d39e6d01a13633f89ebb9fa1383047842ed8e629111fc62bde8e3",
-      "shipped": "9bc5486e3f5d39e6d01a13633f89ebb9fa1383047842ed8e629111fc62bde8e3"
+      "canonical": "03e40aeccb37c68a22737735513cb1f2978da43446e9af8c4ccfaab2f5fb0167",
+      "shipped": "03e40aeccb37c68a22737735513cb1f2978da43446e9af8c4ccfaab2f5fb0167"
     },
     "assets/native/manifest.json": {
-      "canonical": "88b53f328f92364c4eff1bb7559e62396a6752c784433f7f9ba49ce37e8ec566",
-      "shipped": "88b53f328f92364c4eff1bb7559e62396a6752c784433f7f9ba49ce37e8ec566"
+      "canonical": "b208bb726f0c9160e1ddaa24b26a11278eaa86d47fba02166f25e44dbb6ba4c8",
+      "shipped": "b208bb726f0c9160e1ddaa24b26a11278eaa86d47fba02166f25e44dbb6ba4c8"
+    },
+    "assets/native/windows-x64/dsphere-desktop.exe": {
+      "canonical": "5500c793d73f795d38ecb106b8be0635c14c8cc7a1f0230ca2b422473779be0f",
+      "shipped": "5500c793d73f795d38ecb106b8be0635c14c8cc7a1f0230ca2b422473779be0f"
     },
     "references/capabilities.md": {
       "canonical": "6c27e1d8782cdca44d05554436a9a3bf03863b6a393f37ee1e9141edaa7d94e1",
@@ -405,10 +389,6 @@
     "scripts/verify-package.mjs": {
       "canonical": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357",
       "shipped": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357"
-    },
-    "assets/native/windows-x64/dsphere-desktop.exe": {
-      "canonical": "476616380536384294a7df30866340971e44fb6533d2404ec8ed774dc2b6a268",
-      "shipped": "476616380536384294a7df30866340971e44fb6533d2404ec8ed774dc2b6a268"
     }
   }
 }
