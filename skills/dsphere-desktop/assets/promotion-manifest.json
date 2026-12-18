@@ -15,8 +15,8 @@
       "shipped": "a9de74a8cb3f68f435a2c7ad5ae0a54d2b5a643b6ff45000a07b4117340a58ba"
     },
     "assets/build-provenance.json": {
-      "canonical": "e5b5d9d47dff75f5dd7f37603b047c67b526c3e1dd803601866c6d966e2d49e3",
-      "shipped": "e5b5d9d47dff75f5dd7f37603b047c67b526c3e1dd803601866c6d966e2d49e3"
+      "canonical": "0b581b1e6a1ea1d15ae8cc81c5df081c28d7c1ba94c3f29f2499d30a9aafc0e5",
+      "shipped": "0b581b1e6a1ea1d15ae8cc81c5df081c28d7c1ba94c3f29f2499d30a9aafc0e5"
     },
     "assets/native/macos-arm64/DSphere Desktop.app/Contents/CodeResources": {
       "canonical": "909fd63df85c9834e2a1569b244179cfb541869efdd768d49d49396b45462d54",
@@ -39,8 +39,8 @@
       "shipped": "9bc5486e3f5d39e6d01a13633f89ebb9fa1383047842ed8e629111fc62bde8e3"
     },
     "assets/native/manifest.json": {
-      "canonical": "b44bc494aa6f3f7a1df3d3c2f1768f6043c379c369453277f0d4b54149c6a7b5",
-      "shipped": "b44bc494aa6f3f7a1df3d3c2f1768f6043c379c369453277f0d4b54149c6a7b5"
+      "canonical": "9815d16bb836016755e78b7dfe1b3a37858d1b9873f947effa10851b55b928cc",
+      "shipped": "9815d16bb836016755e78b7dfe1b3a37858d1b9873f947effa10851b55b928cc"
     },
     "references/capabilities.md": {
       "canonical": "6c27e1d8782cdca44d05554436a9a3bf03863b6a393f37ee1e9141edaa7d94e1",
@@ -405,6 +405,10 @@
     "scripts/verify-package.mjs": {
       "canonical": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357",
       "shipped": "c9e78dfc0260689913ac60ccaaf6c57ecdf41f67b8b91e164da42f3008dee357"
+    },
+    "assets/native/windows-x64/dsphere-desktop.exe": {
+      "canonical": "5500c793d73f795d38ecb106b8be0635c14c8cc7a1f0230ca2b422473779be0f",
+      "shipped": "5500c793d73f795d38ecb106b8be0635c14c8cc7a1f0230ca2b422473779be0f"
     }
   }
 }

@@ -2,7 +2,6 @@
   "schemaVersion": 1,
   "channelSchemaVersion": 1,
   "skillVersion": "1.0.5",
-  "sourceCommit": "d79052dcb2114694c73c8bc7a0a9e611f19af00d",
   "driverCommit": "9ceb245f6cf4b256cd20e6c00c59115c62aba00b",
   "sourceDirty": false,
   "entitlementKeyId": null,
@@ -10,7 +9,14 @@
     "macos-arm64": {
       "builtAt": "2026-12-18T09:41:26.135Z",
       "toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
-      "programVersion": "1.0.5"
+      "programVersion": "1.0.5",
+      "sourceCommit": "d79052dcb2114694c73c8bc7a0a9e611f19af00d"
+    },
+    "windows-x64": {
+      "builtAt": "2026-12-18T05:47:08.117Z",
+      "toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "programVersion": "1.0.4",
+      "sourceCommit": "b07c2e3f861ed66bce3dc67e4d75cd88f280a2f2"
     }
   }
 }

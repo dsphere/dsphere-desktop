@@ -1,6 +1,3 @@
-> **macOS arm64 only / 仅支持 Apple 芯片的 macOS**
-> This tag contains only the Apple Silicon app. For Windows, resolve its own platform pointer below.
-
 # dsphere-desktop 安装与更新 / Installation and update
 
 按用户的语言完成以下流程。This guide is for the **production** channel only.
