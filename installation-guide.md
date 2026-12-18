@@ -1,3 +1,6 @@
+> **Windows x64 only / 仅支持 Windows x64**
+> This tag contains only the Windows executable. For a Mac, resolve its own platform pointer below.
+
 # dsphere-desktop 安装与更新 / Installation and update
 
 按用户的语言完成以下流程。This guide is for the **production** channel only.
