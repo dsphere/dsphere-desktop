@@ -4,6 +4,10 @@
 
 When prompted on Windows and macOS the top bar presents Yes and No. The request expires after 60 seconds. `CONSENT_DECLINED` means No. `CONSENT_EXPIRED` means that nobody answered: tell the person to be at the computer, and request again only after they reply. Yes approves the displayed targets, destination and permissions for 15 minutes. The runtime shows focus access when `foreground: true` is requested for windows, or launch and forced termination when `applicationControl: true` is requested for desktop scope. A previously saved matching desktop grant may still return `standingGrant: "used"`. Stop or the installed program’s `always-allow off` command revokes it. Never use desktop input to approve a request or bypass takeover.
 
+## Existing conversation window
+
+Only when `conversationWindow.version:1` is advertised and the person requested that app, `session.request` with `scope:"windows"`, `foreground:true` and `conversationApp:"codex"` proposes the single eligible running Codex window. Include the actual provider if evidence leaves the computer. Local approval is still required. Missing or ambiguous targets fail before access. Never retry another route after a refusal or uncertain action. Read controls with `includeScreenshot:false`. Confirm every send with `dangerous:true`.
+
 ## Fast Mode
 
 When the runtime advertises `fastMode.version:1`, add `taskSpeed:"fast"` to the initial `session.request` for one-time execution. Omission or `"standard"` preserves ordinary behavior. Example for a selected window with an external evidence provider, replacing the provider ID with the actual approved destination.

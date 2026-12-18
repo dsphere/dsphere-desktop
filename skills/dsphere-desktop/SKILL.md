@@ -3,7 +3,7 @@ name: dsphere-desktop
 description: "Operate a locally approved Windows or macOS desktop or selected app windows via the dsphere-desktop MCP; use dsphere-agent for browser tasks."
 metadata:
   author: "dsphere"
-  version: "1.0.4"
+  version: "1.0.5"
   specification: "https://agentskills.io/specification"
 ---
 
